@@ -13,3 +13,6 @@ OCF is released under BSD license
 
 ## Related software projects
 The ofver tool/library is used in OCF package to automate installation and upgrade procedures, and is also an outcome of WP5 activities under [OFELIA FP7](http://www.fp7-ofelia.eu) project:
+
+The [PyPElib](http://code.google.com/p/pypelib/) library is a small library to help programmers to use abstractions provided by the libary to build rule-based Policy Engine(s) within a certain scope of action.
+The [ofver](http://code.google.com/p/ofver) tool/library is used in OCF package to automate installation and upgrade procedures.
