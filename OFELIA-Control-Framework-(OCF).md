@@ -1,0 +1,19 @@
+## Software
+OFELIA Control Framework (OCF) is a set of software for testbed management, which has the mission to offer a simple yet flexible framework for automating the life-cycle of an experiment, understanding it as reservation, instantiation, configuration and uninistantiation.
+
+OCF is currently deployed in OFELIA FP7 project testbed. under development, and is under an important refactoring process. The ideas behind its architecture are inspired in the experience of other testbed management tools and SFA concepts.
+
+## Authorship
+Expedient and Opt-In Manager were adapted from software gracefully provided by Stanford University.
+
+OFELIA Control Framework is being in actively developed and used as a production CF by OFELIA FP7 project testbed. OCF is actively developed by WP5 group inside OFELIA FP7 project, and is under an important refactoring process.
+
+Features
+A: TODO
+B: TODO
+C: TODO
+Licensing
+OCF is released under BSD license
+
+## Related software projects
+The ofver tool/library is used in OCF package to automate installation and upgrade procedures, and is also an outcome of WP5 activities under OFELIA FP7 project:
