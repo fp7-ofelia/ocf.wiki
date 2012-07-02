@@ -8,11 +8,7 @@ Expedient and Opt-In Manager were adapted from software gracefully provided by S
 
 OFELIA Control Framework is being in actively developed and used as a production CF by OFELIA FP7 project testbed. OCF is actively developed by WP5 group inside OFELIA FP7 project, and is under an important refactoring process.
 
-Features
-A: TODO
-B: TODO
-C: TODO
-Licensing
+## License
 OCF is released under BSD license
 
 ## Related software projects
