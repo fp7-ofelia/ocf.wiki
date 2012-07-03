@@ -6,7 +6,7 @@ OCF is currently deployed in [OFELIA FP7](http://www.fp7-ofelia.eu) project test
 ## Authorship
 Expedient and Opt-In Manager were adapted from software gracefully provided by Stanford University.
 
-OFELIA Control Framework is being in actively developed and used as a production CF by OFELIA FP7 project testbed. OCF is actively developed by WP5 group inside [OFELIA FP7 proejct](http://www.fp7-ofelia.eu), and is under an important refactoring process.
+OFELIA Control Framework is being in actively developed and used as a production CF by OFELIA FP7 project testbed. OCF is actively developed by WP5 group inside [OFELIA FP7 project](http://www.fp7-ofelia.eu), and is under an important refactoring process.
 
 ## License
 OCF is released under BSD license
