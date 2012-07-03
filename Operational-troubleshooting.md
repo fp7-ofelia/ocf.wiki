@@ -1,5 +1,5 @@
 # Troubleshooting
-Frequent problems and errors.
+Frequent operational problems and errors.
 
 ## All Components
 ### Extremely slow performance on framework components.
