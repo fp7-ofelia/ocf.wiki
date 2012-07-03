@@ -2,26 +2,28 @@
 
 TODO
 
-## Interface details
+### Interface details
 
 All ports are with default settings.
 
-### EXPEDIENT
-Northbound Interface: WEB UI, accesible at https://EXPEDIENT_URL
-Southbound Interfaces:
-HTTPS + XMLRPC, exported to the VT Manager at https://EXPEDIENT_URL/xmlrpc/vt_am
-HTTPS + XMLRPC, exported to the Opt-in Manager at https://EXPEDIENT_URL/xmlrpc/ and https://EXPEDIENT_URL/open/xmlrpc
+#### EXPEDIENT
+**Northbound Interface:** WEB UI, accesible at https://EXPEDIENT_URL
 
-### VM MANAGER
-Northbound Interfaces:
-WEB UI, accesible at https://VT_MANAGER_URL:8445
-HTTPS + XMLRPC, accesible at https://VT_MANAGER_URL:8445/xmlrpc/plugin
-Southbound Interface: HTTPS + XMLRPC, https://VT_MANAGER_URL:8445/xmlrpc/agent
-### Agent
-Northbound Interface: HTTPS + XMLRPC, accesible at https://SERVER_URL:9229
+**Southbound Interfaces:**
+* HTTPS + XMLRPC, exported to the VT Manager at https://EXPEDIENT_URL/xmlrpc/vt_am
+* HTTPS + XMLRPC, exported to the Opt-in Manager at https://EXPEDIENT_URL/xmlrpc/ and https://EXPEDIENT_URL/open/xmlrpc
 
-### OPT-IN MANAGER:
-Northbound Interfaces:
-WEB UI, accesible at https://OPTIN_MANAGER_URL:8443
-HTTPS + XMLRPC, accesible at https://OPTIN_MANAGER_URL:8443/xmlrpc/xmlrpc
-Southbound Interface: HTTPS + XMLRPC, Not yet implemented. It will be used to attend FlowVisor callbacks
+#### VM MANAGER
+**Northbound Interfaces:**
+* WEB UI, accesible at https://VT_MANAGER_URL:8445
+* HTTPS + XMLRPC, accesible at https://VT_MANAGER_URL:8445/xmlrpc/plugin
+**Southbound Interface:** HTTPS + XMLRPC, https://VT_MANAGER_URL:8445/xmlrpc/agent
+
+#### Agent
+**Northbound Interface:** HTTPS + XMLRPC, accesible at https://SERVER_URL:9229
+
+#### OPT-IN MANAGER:
+**Northbound Interfaces:**
+* WEB UI, accesible at https://OPTIN_MANAGER_URL:8443
+* HTTPS + XMLRPC, accesible at https://OPTIN_MANAGER_URL:8443/xmlrpc/xmlrpc
+**Southbound Interface:** HTTPS + XMLRPC, Not yet implemented. It will be used to attend FlowVisor callbacks
