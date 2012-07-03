@@ -1,4 +1,3 @@
-## Software
 [OFELIA](http://www.fp7-ofelia.eu) Control Framework (OCF) is a set of software for testbed management, which has the mission to offer a simple yet flexible framework for automating the life-cycle of an experiment, understanding it as reservation, instantiation, configuration and uninistantiation.
 
 OCF is currently deployed in [OFELIA FP7](http://www.fp7-ofelia.eu) project testbed. under development, and is under an important refactoring process. The ideas behind its architecture are inspired in the experience of other testbed management tools and SFA concepts.
