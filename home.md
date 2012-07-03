@@ -13,6 +13,6 @@ The ofver tool/library is used in OCF package to automate installation and upgra
 * The [ofver](http://code.google.com/p/ofver) tool/library is used in OCF package to automate installation and upgrade procedures.
 
 ## Authorship
-Expedient and Opt-In Manager were adapted from software gracefully provided by Stanford University.
-
 OFELIA Control Framework is being in actively developed and used as the production CF by OFELIA FP7 project testbed. OCF is actively developed by WP5 group inside [OFELIA FP7 project](http://www.fp7-ofelia.eu).
+
+Expedient and Opt-In Manager were adapted from software gracefully provided by Stanford University.
