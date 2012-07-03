@@ -6,6 +6,7 @@ OCF is currently deployed in [OFELIA FP7](http://www.fp7-ofelia.eu) project test
 
 * [Installation and configuration manuals](Manuals) 
 * [Development wiki](Development) 
+* [Operational troubleshooting](Operational troubleshooting) 
 * [Issue tracker and roadmap](https://github.com/fp7-ofelia/ocf/issues) 
 
 
