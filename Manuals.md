@@ -7,11 +7,11 @@ Installation and upgrade manuals (PDF):
 ## Configuration and operation
 Setup and configuration manuals (PDF):
 * Control framework components.
-   * Frontend (Expedient)
-   * OF AM (Optin)
-   * VM AM (VT)
+   * [Frontend (Expedient)](config-frontend)
+   * [OF AM (Optin)](config-ofam)
+   * [VM AM (VTAM)](config-vtm)
 * Virtualized server configuration
-   * [XEN server ](XEN-server)
+   * [XEN server ](config-XEN-server)
 
 ### Troubleshooting
 
