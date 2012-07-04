@@ -1,5 +1,6 @@
-### Disclaimer
-The following manual assumes that installation of the whole software stack has been taken place according to the installation manual.
+[Home](home)>
+
+_**Disclaimer:**The following configuration manual assumes that installation of the whole software has been done according to the installation manual._
 
 ##Adding OpenFlow Aggregate Manager in Expedient
 Check Opt-in Manager instance is up and running and configured as explained in the previous section.
