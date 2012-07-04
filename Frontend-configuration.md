@@ -8,8 +8,10 @@ TODO
 
 ## GUI procedures
 
+Login as `root` user to the frontend to perform administrative operations.
+
 ### Adding OpenFlow Aggregate Manager in Expedient
-Check Opt-in Manager instance is up and running and configured as explained in the previous section.
+Check Opt-in Manager instance is up and running and configured as explained in [Optin configuration manual](OFAM-configuration).
 
 Make sure Optin Manager has connectivity with Flowvisor and that authentication between Flowvisor and Optin Manager is correctly set before proceeding. If Optin Manager is unable to contact Flowvisor, topology will not be imported into the GUI. Re-update the AM in Expedient to refresh/import the topology.
 
