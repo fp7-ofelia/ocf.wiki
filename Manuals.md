@@ -2,13 +2,16 @@
 
 Installation and upgrade manuals (PDF):
 * Installation manual
-   * Installation manual
 * Upgrade manual
 
 ## Configuration and operation
 Setup and configuration manuals (PDF):
-* Installation manual
-* Upgrade manual
+* Control framework components.
+   * Frontend (Expedient)
+   * OF AM (Optin)
+   * VM AM (VT)
+* Virtualized server configuration
+   * [XEN server ](XEN-server)
 
 ### Troubleshooting
 
