@@ -1,7 +1,7 @@
-# Installation
+## Installation
 
-# Configuration and operation
+## Configuration and operation
 
-##Troubleshooting
+### Troubleshooting
 
 Take a look at [Operational Troubleshooting](wiki/Operational Troubleshooting)
