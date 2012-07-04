@@ -2,6 +2,10 @@
 
 _**Disclaimer:**The following configuration manual assumes that installation of the whole software has been done according to the installation manual._
 
+##`localsettings.py` configuration options (common)
+
+TODO
+
 ##Adding OpenFlow Aggregate Manager in Expedient
 Check Opt-in Manager instance is up and running and configured as explained in the previous section.
 
