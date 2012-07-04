@@ -27,7 +27,7 @@ This wiki page is meant to encapsulate the typical configuration of a XEN server
 > 8021q
 > loop max_loop=64
 
-2. Edit xend file configuration at `/etc/xen/xend-config.sxp`, and enable (uncomment following lines):
+2. Edit xend file configuration at `/etc/xen/xend-config.sxp`, and enable (uncomment) following lines:
 
 >(xend-http-server yes)
 >(xend-port 8000)
