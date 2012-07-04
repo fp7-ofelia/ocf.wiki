@@ -1,3 +1,16 @@
 [Home](home) > [Installation and configuration manuals](manuals) > XEN server configuration
 
-##TODO
+This wiki page is meant to encapsulate the typical configuration of a XEN server to be managed by the VM AM. 
+
+##Targeted configuration
+
+##Requierements
+
+##Procedure
+
+
+
+##References
+<http://wiki.xensource.com/xenwiki/XenNet>
+`[network-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-bridge-vlan)`
+`[network-multi-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-multi-bridge-vlan)`
