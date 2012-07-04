@@ -6,9 +6,7 @@ TODO
 
 ![Architecture](http://fp7-ofelia.github.com/ocf/images/current_arch.png)
 
-### Interface details
-
-All ports are with default settings.
+Disclaimer: TCP ports shown are for a typical installation.
 
 ### EXPEDIENT
 **Northbound Interface:** WEB UI, accesible at https://EXPEDIENT_URL
