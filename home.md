@@ -3,7 +3,7 @@ OFELIA Control Framework (**OCF**) is a **set of software tools for testbed mana
 Features:
 
 * Full software stack: frontend, clearinghouse and resources managers (AMs)
-* Support for **Openflow**, **Virtual Machines** (XEN) and **Emulab resource** management.
+* Support for **Openflow**, **Virtual Machines** (currently XEN) and **Emulab resource** management.
 
 OCF is currently deployed in [OFELIA FP7](http://www.fp7-ofelia.eu) project testbed. The ideas behind its architecture are inspired in the experience of other testbed management tools and GENI architectural concepts.
 
