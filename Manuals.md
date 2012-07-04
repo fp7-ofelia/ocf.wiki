@@ -1,4 +1,4 @@
-## Installation
+[Home](home) > Installation and configuration manuals
 
 Installation and upgrade manuals (PDF):
 * Installation manual
