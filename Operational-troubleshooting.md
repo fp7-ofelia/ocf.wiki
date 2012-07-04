@@ -20,7 +20,7 @@ No info yet..
 ## Optin Manager
 No info yet..
 
-## Virtualization AM
+## VM AM
 No info yet..
 
 ### OXA (Ofelia XEN Agent).
