@@ -2,6 +2,7 @@
 
 Installation and upgrade manuals (PDF):
 * Installation manual
+   * Installation manual
 * Upgrade manual
 
 ## Configuration and operation
