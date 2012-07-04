@@ -17,8 +17,8 @@ Disclaimer: TCP ports shown are for a typical installation.
 
 ### VM MANAGER
 **Northbound Interfaces:**
-* WEB UI, accesible at https://VT_MANAGER_URL:8445
-* HTTPS + XMLRPC, accesible at https://VT_MANAGER_URL:8445/xmlrpc/plugin
+* WEB UI, accesible at https://VM_MANAGER_URL:8445
+* HTTPS + XMLRPC, accesible at https://VM_MANAGER_URL:8445/xmlrpc/plugin
 
 **Southbound Interface:** 
 * HTTPS + XMLRPC, https://VT_MANAGER_URL:8445/xmlrpc/agent
