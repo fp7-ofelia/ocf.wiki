@@ -8,11 +8,10 @@ This wiki page is meant to encapsulate the typical configuration of a XEN server
 
 ##Procedure
 
-
+1. One
+2. Two
 
 ##References
-<http://wiki.xensource.com/xenwiki/XenNet>
-
-[network-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-bridge-vlan)
-
-[network-multi-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-multi-bridge-vlan)
+* <http://wiki.xensource.com/xenwiki/XenNet>
+* [network-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-bridge-vlan)
+* [network-multi-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-multi-bridge-vlan)
