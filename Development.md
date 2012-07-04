@@ -19,6 +19,7 @@ Disclaimer: TCP ports shown are for a typical installation.
 **Northbound Interfaces:**
 * WEB UI, accesible at https://VT_MANAGER_URL:8445
 * HTTPS + XMLRPC, accesible at https://VT_MANAGER_URL:8445/xmlrpc/plugin
+
 **Southbound Interface:** HTTPS + XMLRPC, https://VT_MANAGER_URL:8445/xmlrpc/agent
 
 ### Agent
@@ -28,6 +29,7 @@ Disclaimer: TCP ports shown are for a typical installation.
 **Northbound Interfaces:**
 * WEB UI, accesible at https://OPTIN_MANAGER_URL:8443
 * HTTPS + XMLRPC, accesible at https://OPTIN_MANAGER_URL:8443/xmlrpc/xmlrpc
+
 **Southbound Interface:** HTTPS + XMLRPC, Not yet implemented. It will be used to attend FlowVisor callbacks
 
 ## ChangeLog
