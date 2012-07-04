@@ -20,7 +20,9 @@ Nothing here yet...
 Nothing here yet...
 
 ## VM AM
-Nothing here yet...
+### Requests from the Web UI do not appear as `Requests`. Were are they?
+
+Requests made through the Expedient plugin can be found in the menu `Administrate Flowspace`->`Add rule`
 
 ### OXA (Ofelia XEN Agent).
 ### 'Directory not empty' error
