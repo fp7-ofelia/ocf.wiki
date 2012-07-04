@@ -11,4 +11,4 @@ Setup and configuration manuals (PDF):
 
 ### Troubleshooting
 
-Take a look at [Operational Troubleshooting](wiki/Operational Troubleshooting)
+Take a look at [Operational Troubleshooting](wiki/Operational troubleshooting)
