@@ -4,7 +4,7 @@ TODO
 
 ## Current software architecture
 
-TODO
+![Architecture](http://fp7-ofelia.github.com/ocf/images/current_arch.png)
 
 ### Interface details
 
