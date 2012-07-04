@@ -21,7 +21,7 @@ Disclaimer: TCP ports shown are for a typical installation.
 * HTTPS + XMLRPC, accesible at https://VM_MANAGER_URL:8445/xmlrpc/plugin
 
 **Southbound Interface:** 
-* HTTPS + XMLRPC, https://VT_MANAGER_URL:8445/xmlrpc/agent
+* HTTPS + XMLRPC, https://VM_MANAGER_URL:8445/xmlrpc/agent
 
 ### Agent
 **Northbound Interface:**
