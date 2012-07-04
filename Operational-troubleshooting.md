@@ -1,4 +1,5 @@
-# Troubleshooting
+[Home](home) > Operation troubleshooting
+
 Frequent operational problems and errors.
 
 ## All Components
