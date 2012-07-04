@@ -12,5 +12,7 @@ This wiki page is meant to encapsulate the typical configuration of a XEN server
 
 ##References
 <http://wiki.xensource.com/xenwiki/XenNet>
-`[network-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-bridge-vlan)`
-`[network-multi-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-multi-bridge-vlan)`
+
+[network-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-bridge-vlan)
+
+[network-multi-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-multi-bridge-vlan)
