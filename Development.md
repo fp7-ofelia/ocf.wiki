@@ -20,17 +20,20 @@ Disclaimer: TCP ports shown are for a typical installation.
 * WEB UI, accesible at https://VT_MANAGER_URL:8445
 * HTTPS + XMLRPC, accesible at https://VT_MANAGER_URL:8445/xmlrpc/plugin
 
-**Southbound Interface:** HTTPS + XMLRPC, https://VT_MANAGER_URL:8445/xmlrpc/agent
+**Southbound Interface:** 
+* HTTPS + XMLRPC, https://VT_MANAGER_URL:8445/xmlrpc/agent
 
 ### Agent
-**Northbound Interface:** HTTPS + XMLRPC, accesible at https://SERVER_URL:9229
+**Northbound Interface:**
+* HTTPS + XMLRPC, accesible at https://SERVER_URL:9229
 
 ### OPT-IN MANAGER
 **Northbound Interfaces:**
 * WEB UI, accesible at https://OPTIN_MANAGER_URL:8443
 * HTTPS + XMLRPC, accesible at https://OPTIN_MANAGER_URL:8443/xmlrpc/xmlrpc
 
-**Southbound Interface:** HTTPS + XMLRPC, Not yet implemented. It will be used to attend FlowVisor callbacks
+**Southbound Interface:**
+* HTTPS + XMLRPC, Not yet implemented. It will be used to attend FlowVisor callbacks
 
 ## ChangeLog
 Please refer to the [ChangeLog](https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/ChangeLog) file located in the source code for details.
