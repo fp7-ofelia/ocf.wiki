@@ -6,7 +6,9 @@ _**Disclaimer:**The following configuration manual assumes that installation of 
 
 TODO
 
-##Adding OpenFlow Aggregate Manager in Expedient
+## GUI procedures
+
+### Adding OpenFlow Aggregate Manager in Expedient
 Check Opt-in Manager instance is up and running and configured as explained in the previous section.
 
 Make sure Optin Manager has connectivity with Flowvisor and that authentication between Flowvisor and Optin Manager is correctly set before proceeding. If Optin Manager is unable to contact Flowvisor, topology will not be imported into the GUI. Re-update the AM in Expedient to refresh/import the topology.
@@ -18,7 +20,7 @@ Important parameters:
 * Password: Clearinghouse password set in Opt-in Manager in previous section
 * Server URL: URL of the Opt-in Manager's XMLRPC interface. It should be https://DOMAIN_NAME:PORT/xmlrpc/xmlrpc/. Notice that DOMAIN_NAME can be an IP address as long as it matches the certificate's Common Name of the server where Opt-in Manager is running.
 
-## Adding Virtualization Aggregate Manager in Expedient 
+### Adding Virtualization Aggregate Manager in Expedient 
 
 From Administration page in the Expedient Dashboard select Virtualization Aggregate from the Aggregate Type list and click in Add Aggregate
 
