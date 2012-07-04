@@ -1,4 +1,4 @@
-[Home](home)>[Installation and configuration manuals]>Frontend configuration
+[Home](home)>[Installation and configuration manuals](manuals)>Frontend configuration
 
 _**Disclaimer:**The following configuration manual assumes that installation of the whole software has been done according to the installation manual._
 
