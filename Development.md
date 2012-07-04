@@ -4,7 +4,7 @@ TODO
 
 ## Current software architecture
 
-![Architecture](http://fp7-ofelia.github.com/ocf/images/current_arch.png)
+![Architecture](http://fp7-ofelia.github.com/ocf/images/wiki/current_arch.png)
 
 Disclaimer: TCP ports shown are for a typical installation.
 
