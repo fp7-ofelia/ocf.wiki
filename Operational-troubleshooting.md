@@ -15,13 +15,12 @@ In addition, MySQL engine _can_ be configured to avoid reverse lookups (it can i
 Remember that this change will only take effect after MySQL engine restarts
 
 ## Expedient
-No info yet..
-
+Nothing here yet...
 ## Optin Manager
-No info yet..
+Nothing here yet...
 
 ## VM AM
-No info yet..
+Nothing here yet...
 
 ### OXA (Ofelia XEN Agent).
 ### 'Directory not empty' error
