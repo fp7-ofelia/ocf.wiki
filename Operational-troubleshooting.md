@@ -16,13 +16,12 @@ Remember that this change will only take effect after MySQL engine restarts
 
 ## Expedient
 Nothing here yet...
+
 ## Optin Manager
-Nothing here yet...
+### Requests from the Web UI do not appear as `Requests`. Were are they?
+No, they don't. Requests made through the Expedient plugin can be found in the menu `Administrate Flowspace`->`Add rule` of the Optin Manager Web UI.
 
 ## VM AM
-### Requests from the Web UI do not appear as `Requests`. Were are they?
-
-No, they don't. Requests made through the Expedient plugin can be found in the menu `Administrate Flowspace`->`Add rule` of the Optin Manager Web UI.
 
 ### OXA (Ofelia XEN Agent).
 ### 'Directory not empty' error
