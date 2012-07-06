@@ -29,8 +29,7 @@ The communication between VM AM and Expedient (and also between VM AM and agent)
 
 Have a look to [Overview](Overview) for more details.
 
-### OXA (Ofelia XEN Agent).
-### 'Directory not empty' error
+### OXA (Ofelia XEN Agent): 'Directory not empty' error
 If users experience this error during VM creation:
 
     Action create on VM test failed: : [Errno 39] Directory not empty: '/tmp/oxa/hdtest_3382/'
