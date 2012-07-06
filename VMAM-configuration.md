@@ -36,6 +36,7 @@ The configuration of the Agent is performed during the installation. The only im
 Servers currently in order to create VMs MUST have one available range (pool) of MAC addresses and IPs. This, in a common configuration, means that at least one global IP and MAC range is needed to be defined. Take a look at next section for details.
 
 **Global vs. non-global ranges**
+
 By default servers use ranges tagged as global without having to do any kind of configuration to the server (subscription). In other words, if they are not subscribed to any range in particular, they will use all the global ranges to obtain MACs and IPs, in a random order.
 
 However, if the servers subscribe to one or more ranges, regardless of its nature (whether if they are global or not), VMs will be created from addresses contained only in the pool of subscribed ranges (in a random manner).
@@ -47,6 +48,7 @@ Remember that subscription to MAC ranges does not imply nor have any effect to I
 Take this into account while defining the ranges and configure the servers.
 
 **Creating the ranges...**
+
 From the UI Dashboard click on Network Settings IP4 ranges and Create range to define a new IP4 range. 
 The parameters of the IP4 Range will be used to configure the VMs networking, this is, they will use the Mask, GW and DNSs of the range which provides the IP.
 
