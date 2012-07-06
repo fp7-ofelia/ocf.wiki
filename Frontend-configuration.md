@@ -16,7 +16,7 @@ _**Disclaimer:**The following configuration manual assumes that installation of 
 |:-----------|------------:|:------------:|
 | `ROOT_USERNAME`       | String | Expedient's root username
 | `ROOT_PASSWORD`       | String | Expedient's root password
-| `ROOT_EMAIL`       | String | Expedient's root email
+| `ROOT_EMAIL`       | String | Expedient's root email. **This mail will be used to send notifications**
 
 ###Database parameters
 | FLAG | Values | Comments |
