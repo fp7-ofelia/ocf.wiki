@@ -1,5 +1,5 @@
 [Home](home) > Development
-# Development
+
 OCF project is open for external contributions. If you are willing to get involved To get involved, just contact any of the members of the team.
 
 ### Roadmap
