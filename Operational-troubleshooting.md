@@ -23,6 +23,11 @@ Nothing here yet...
 No, they don't. Requests made through the Expedient plugin can be found in the menu `Administrate Flowspace`->`Add rule` of the Optin Manager Web UI.
 
 ## VM AM
+### VMs appear in the VM AM GUI and are being created, but state in the Fronted is not updated
+
+The communication between VM AM and Expedient (and also between VM AM and agent) is fully asynchronous. Make sure there are no firewall rules between these three components and that `VTAM_IP`, `VTAM_PORT` settings in `mySettings.py` file are correctly set.
+
+Have a look to [Overview](Overview) for more details.
 
 ### OXA (Ofelia XEN Agent).
 ### 'Directory not empty' error
