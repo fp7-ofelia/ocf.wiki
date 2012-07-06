@@ -28,7 +28,7 @@
 | `DATABASE_NAME`       | String | VM AM database name.
 
 ## Configure Agent on virtualized servers
-The configuration of the Agent is performed during the installation. The only important parameter to take into account is the XMLRPC_PASSWORD, which is set during installation, and will be required when adding Servers to the Virtualization Aggregate Manager, in next section.
+The configuration of the Agent is performed during the installation. The only important parameter to take into account is the `XMLRPC_PASSWORD`, which is set during installation, and will be required when adding Servers to the Virtualization Aggregate Manager, in next section.
 
 ## VM AM GUI procedures
 
