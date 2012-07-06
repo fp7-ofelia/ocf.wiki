@@ -1,8 +1,8 @@
 [Home](home) > Installation and configuration manuals
 
 Installation and upgrade manuals (PDF):
-* Installation manual
-* Upgrade manual
+* [Installation manual](Installation manual)
+* [Upgrade manual](Upgrade manual)
 
 ## Configuration and operation
 Setup and configuration manuals (PDF):
