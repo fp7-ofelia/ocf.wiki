@@ -11,7 +11,7 @@ _**Disclaimer:**The following configuration manual assumes that installation of 
 | `ISLAND_NAME`       | String | Island/testbed name. Shown on the upper right corner of the Web frontend
 | `SITE_DOMAIN`       | String | Expedient host domain name
 
-###Root account information
+###Root (Island Manager) account information
 | FLAG | Values | Comments |
 |:-----------|------------:|:------------:|
 | `ROOT_USERNAME`       | String | Expedient's root username
@@ -58,5 +58,5 @@ From Administration page in the Expedient Dashboard select Virtualization Aggreg
 
 Important parameters:
 * Username: `ROOT_USERNAME` set in the VM Aggregate Manager settings during installation
-* Password: ROOT_PASSWORD set in the VM Aggregate Manager settings during installation
+* Password: `ROOT_PASSWORD` set in the VM Aggregate Manager settings during installation
 * Server URL: URL of the VM Aggregate Manager's XMLRPC interface is exporting to the Expedient. It should be `https://DOMAIN_NAME:PORT/xmlrpc/plugin`. Notice that DOMAIN_NAME can be an IP address as long as it matches the certificate's Common Name of the server where VM AM is running. Default port is 8445
