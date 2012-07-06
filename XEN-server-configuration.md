@@ -92,8 +92,6 @@ eth3           8000.00269005dbb7  no           peth3
 You should see the bridges defined in `/etc/xen/scripts/network-multi-bridge-vlan`. If something went wrong, and `tmpbridge` or pan0 is appearing, revise the procedure specially concerning permissions in the scripts, `/etc/xen/scripts/network-multi-bridge-vlan` configuration and `/etc/network/interfaces` configuration.
 
 ##References
-[1] <http://wiki.xensource.com/xenwiki/XenNet>
-
-[2] [network-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-bridge-vlan)
-
-[3] [network-multi-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-multi-bridge-vlan)
+* [1] <http://wiki.xensource.com/xenwiki/XenNet>
+* [2] [network-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-bridge-vlan)
+* [3] [network-multi-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-multi-bridge-vlan)
