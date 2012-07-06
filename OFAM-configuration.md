@@ -31,17 +31,17 @@ From the Manage Website button two actions should be performed:
 
 Set Clearinghouse: This sets the username/password which the Clearinghouse (Expedient) will use to authenticate against Optin Manager when it uses the XMLRPC interface. Just set:
 
-* Username
-* Password
+* _Username_
+* _Password_
 
 Remember this for username and password to setup AM in Expedient
 
 Set FlowVisor: This sets the parameters required to communicate with the FlowVisor:
 
-* FV Name: Name to identify this FlowVisor instance.
-* Username: Username to use to access the FlowVisor (set during FlowVisor installation)
-* Password: Password to use to access the FlowVisor (set during FlowVisor installation)
-* Server URL: URL of the FlowVisor's XMLRPC interface. It should be `https://DOMAIN_NAME:PORT/xmlrpc/`, default port is 8443. Notice that `DOMAIN_NAME` can be an IP address as long as it matches the certificate's Common Name of the server where FlowVisor is running.
+* _FV Name_: Name to identify this FlowVisor instance.
+* _Username_: Username to use to access the FlowVisor (set during FlowVisor installation)
+* _Password_: Password to use to access the FlowVisor (set during FlowVisor installation)
+* _Server URL_: URL of the FlowVisor's XMLRPC interface. It should be `https://DOMAIN_NAME:PORT/xmlrpc/`, default port is 8443. Notice that `DOMAIN_NAME` can be an IP address as long as it matches the certificate's Common Name of the server where FlowVisor is running.
 
 ### Handling of Expedient Flowspace requests
 
