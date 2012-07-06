@@ -4,7 +4,38 @@ _**Disclaimer:**The following configuration manual assumes that installation of 
 
 ##`localsettings.py` configuration options (common)
 
-TODO
+###General parameters
+
+| FLAG | Values | Comments |
+|:-----------|------------:|:------------:|
+| `ISLAND_NAME`       | String | Island/testbed name. Shown on the upper right corner of the Web frontend
+| `SITE_DOMAIN`       | String | Expedient host domain name
+| `SITE_IP_ADDR`       | String | Expedient host ip_addr
+
+###Root account information
+| FLAG | Values | Comments |
+|:-----------|------------:|:------------:|
+| `ROOT_USERNAME`       | String | Expedient's root username
+| `ROOT_PASSWORD`       | String | Expedient's root password
+| `ROOT_EMAIL`       | String | Expedient's root email
+
+###Database parameters
+| FLAG | Values | Comments |
+|:-----------|------------:|:------------:|
+| `DATABASE_USER`       | String | MySQL username
+| `DATABASE_PASSWORD`       | String | MySQL password
+| `DATABASE_HOST`       | String | MySQL host (e.g. 127.0.0.1)
+| `DATABASE_NAME`       | String | Expedient database name.
+
+###LDAP support
+| FLAG | Values | Comments |
+|:-----------|------------:|:------------:|
+| `ENABLE_LDAP_BACKEND`       | `True`/`False` | Enable LDAP Backend for user authentication in coexistance or not with the MySQL users. Requires `AUTH_LDAP_BIND_PASSWORD` and  `AUTH_LDAP_BIND_DN` to be correctly setup
+| `AUTH_LDAP_BIND_PASSWORD`       | String | LDAP BIND DN password
+| `AUTH_LDAP_BIND_DN`       | String | LDAP BIND DN. Example `AUTH_LDAP_BIND_DN="uid=changeme,ou=admins,dc=fp7-ofelia,dc=eu"`
+| `LDAP_STORE_PROJECTS`       | `True`/`False` | Enable LDAP project member group storage (to be used for instance by VM pam_ldap.so module). **For non-OFELIA we recommend to set it to False**
+| `ALLOW_LOCAL_REGISTRATION`       | `True`/`False` | Disables local (MySQL) user registration mechanism, usually to force users to use LDAP registration mechanisms and/or to temporally limit user registration.
+
 
 ## GUI procedures
 
