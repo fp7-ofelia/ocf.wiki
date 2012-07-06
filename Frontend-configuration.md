@@ -48,15 +48,15 @@ Make sure Optin Manager has connectivity with Flowvisor and that authentication 
 From Administration page in the Expedient Dashboard select OpenFlow Aggregate from the Aggregate Type list and click in Add Aggregate
 
 Important parameters:
-* Username: Clearinghouse user set in Opt-in Manager in previous section
-* Password: Clearinghouse password set in Opt-in Manager in previous section
-* Server URL: URL of the Opt-in Manager's XMLRPC interface. It should be `https://DOMAIN_NAME:PORT/xmlrpc/xmlrpc/`. Notice that `DOMAIN_NAME` can be an IP address as long as it matches the certificate's Common Name of the server where Opt-in Manager is running.
+* _Username_: Clearinghouse user set in Opt-in Manager in previous section
+* _Password_: Clearinghouse password set in Opt-in Manager in previous section
+* _Server URL_: URL of the Opt-in Manager's XMLRPC interface. It should be `https://DOMAIN_NAME:PORT/xmlrpc/xmlrpc/`. Notice that `DOMAIN_NAME` can be an IP address as long as it matches the certificate's Common Name of the server where Opt-in Manager is running.
 
 ### Adding Virtualization Aggregate Manager in Expedient 
 
 From Administration page in the Expedient Dashboard select Virtualization Aggregate from the Aggregate Type list and click in Add Aggregate
 
 Important parameters:
-* Username: `ROOT_USERNAME` set in the VM Aggregate Manager settings during installation
-* Password: `ROOT_PASSWORD` set in the VM Aggregate Manager settings during installation
-* Server URL: URL of the VM Aggregate Manager's XMLRPC interface is exporting to the Expedient. It should be `https://DOMAIN_NAME:PORT/xmlrpc/plugin`. Notice that DOMAIN_NAME can be an IP address as long as it matches the certificate's Common Name of the server where VM AM is running. Default port is 8445
+* _Username_: `ROOT_USERNAME` set in the VM Aggregate Manager settings during installation
+* _Password_: `ROOT_PASSWORD` set in the VM Aggregate Manager settings during installation
+* _Server URL_: URL of the VM Aggregate Manager's XMLRPC interface is exporting to the Expedient. It should be `https://DOMAIN_NAME:PORT/xmlrpc/plugin`. Notice that DOMAIN_NAME can be an IP address as long as it matches the certificate's Common Name of the server where VM AM is running. Default port is 8445
