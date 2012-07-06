@@ -1,8 +1,12 @@
 [Home](home) > [Installation and configuration manuals](manuals) > XEN server configuration
 
-This wiki page is meant to encapsulate the typical configuration of a XEN server to be managed by the VM AM. 
+This wiki page contains a step-by-setup configuration for a typical XEN server networking setup using multiple linux bridges with VLAN transparent tagging support. This configuration is roughly the one used within OFELIA for the VM service.
 
 ##Targeted configuration
+
+![XEN server bridges configuration](http://fp7-ofelia.github.com/ocf/images/wiki/bridges.png)
+
+Example will setup a bridge (eth1.999 in the example) to transparently tag/untag (VLAN 999 in the example), and the rest of the bridges(eth2..ethN in the example) to forward unmodified traffic. VMs in the, with the appropiate .conf file, can have one interface in each of the bridges. 
 
 ##Requierements
 
