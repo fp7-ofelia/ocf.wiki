@@ -29,7 +29,7 @@ Expedient and Opt-In Manager were adapted from software gracefully provided by S
 Contact { marc.sune | leonardo.bergesio | carlos.bermudo } @ i2cat.net for further information.
 
 ### Related software projects
-* The [PyPElib](http://code.google.com/p/pypelib/) library is a small library to help programmers to use abstractions provided by the libary to build rule-based Policy Engine(s) within a certain scope of action.
+* The [PyPElib](http://code.google.com/p/pypelib/) library is a small library to help to build rule-based Policy Engine(s) within a certain scope of action.
 * The [ofver](http://code.google.com/p/ofver) tool/library is used in OCF package to automate installation and upgrade procedures.
 
 ### License
