@@ -1,3 +1,83 @@
 [Home](home) > [Installation and configuration manuals](manuals) > Installation manual
 
-TODO
+The present document describes how to install the whole OFELIA Control Framework package, including Expedient, Optin manager, VM AM and XEN agent. Due to the different nature of the first three components
+
+##Requirements
+
+* One (or more) GNU/Linux Debian-like* system.
+* One (or more) GNU/Linux Debian-like* systems to be virtualized by XEN (For VM Manager installations only).
+
+Note: for none Debian-like OSs you will have to manually install components. OCF ofver-based [1] installation scripts only support Debian-like OSs currently.
+
+##Installation procedure for Expedient, Optin and VM Manager
+
+1. Install mysql server
+
+    ```
+    apt-get install mysql-server
+    ```
+
+1. For each component create (example expedient). Use strong passwords.
+
+    ```
+    mysql -p
+    ```
+    ```
+    mysql> CREATE DATABASE expedient342;
+    Query OK, 1 row affected (0.00 sec)
+    mysql> grant all on expedient342.* to userName@127.0.0.1 identified by 'password';
+    Query OK, 0 rows affected (0.00 sec)
+    ```
+
+1. If not already cloned, clone the OCF repository under folder `/opt/`:
+
+    ```
+    cd /opt
+    git clone https://github.com/fp7-ofelia/ocf.git ofelia
+    ```
+
+1. Trigger ofver[1] installation by doing for each component:
+
+    ```
+    cd /opt/ofelia/{COMPONENT_NAME}/bin
+    ./ofver install
+    ```
+Where `{COMPONENT_NAME}` is either: `expedient`, `optin` or `vt_manager`
+
+The following actions will take place: 
+* Install dependencies
+* Build Certificates (see Note 1)
+* Configure Apache
+* Set file permissions
+* Modify the localsettings.py or mySettings.py depending on the component being installed
+* Populate database
+
+When installation starts, ofver will ask if it is an OFELIA project installation or not. Select No (`N`) for non OFELIA testbeds.
+
+Note1: When installing Expedient, you will need to create the certificates for the Certification Authority (CA) first and for the Expedient/Optin/VM Manager later. Do not use the same Common Name (CN) for both of them, and make sure that the CN you use in the Expedient/Optin/VM Manager later certificate (you can use an IP) is the same you then set in the SITE_DOMAIN field in the localsettings.py file.
+
+
+##Additional steps and notes per component 
+###VM Manager
+
+In order for XEN servers to be managed you need to install the OFELIA XEN Agent Daemon (OXAD) in each an every single server. 
+
+####Procedure to install OXAD
+
+1. Create the directory and clone the repository:
+
+    ```
+    mkdir -p /opt/ofelia/oxa
+    git clone https://github.com/fp7-ofelia/ocf.git repository
+    ```
+
+    The tree should look like:
+    
+    ```
+    marc@foix:/opt/ofelia/oxa$ tree . -L 1
+    └── repository    
+    ```
+
+##References
+
+* [1] <http://code.google.com/p/pypelib/>
