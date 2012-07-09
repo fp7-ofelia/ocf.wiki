@@ -44,19 +44,19 @@ Note: for none Debian-like OSs you will have to manually install components sinc
     cd /opt/ofelia/{COMPONENT_NAME}/bin
     ./ofver install
     ```
-Where `{COMPONENT_NAME}` is either: `expedient`, `optin` or `vt_manager`
+    Where `{COMPONENT_NAME}` is either: `expedient`, `optin` or `vt_manager`
 
-The following actions will take place: 
-* Install dependencies
-* Build Certificates (see Note 1)
-* Configure Apache
-* Set file permissions
-* Modify the localsettings.py or mySettings.py depending on the component being installed
-* Populate database
+    The following actions will take place: 
+    * Install dependencies
+    * Build Certificates (see Note 1)
+    * Configure Apache
+    * Set file permissions
+    * Modify the localsettings.py or mySettings.py depending on the component being installed
+    * Populate database
+    
+    When installation starts, ofver will ask if it is an OFELIA project installation or not. Select No (`N`) for non OFELIA testbeds.
 
-When installation starts, ofver will ask if it is an OFELIA project installation or not. Select No (`N`) for non OFELIA testbeds.
-
-Note1: When installing the component, you will need to create the certificates for the Certification Authority (CA) first and for the component later. Do not use the same Common Name (CN) for both of them, and make sure that the CN you use in the component later certificate (you can use an IP) is the same you then set in the `SITE_DOMAIN` field in the `localsettings.py` file.
+    Note1: When installing the component, you will need to create the certificates for the Certification Authority (CA) first and for the component later. Do not use the same Common Name (CN) for both of them, and make sure that the CN you use in the component later certificate (you can use an IP) is the same you then set in the `SITE_DOMAIN` field in the `localsettings.py` file.
 
 
 ##Additional steps per component 
