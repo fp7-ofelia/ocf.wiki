@@ -7,7 +7,7 @@ The present document describes how to install the whole OFELIA Control Framework
 * One (or more) GNU/Linux Debian-like* system.
 * One (or more) GNU/Linux Debian-like* systems to be virtualized by XEN (For VM Manager installations only).
 
-Note: for none Debian-like OSs you will have to manually install components. OCF ofver-based [1] installation scripts only support Debian-like OSs currently.
+Note: for none Debian-like OSs you will have to manually install components since OCF ofver-based [1] installation scripts only support Debian-like OSs currently.
 
 ##Installation procedure for Expedient, Optin and VM Manager
 
