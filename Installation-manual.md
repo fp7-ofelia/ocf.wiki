@@ -17,7 +17,7 @@ Note: for none Debian-like OSs you will have to manually install components sinc
     apt-get install mysql-server
     ```
 
-1. For each component create (example expedient). Use strong passwords.
+1. For each component create (example expedient) its own database. Use strong passwords.
 
     ```
     mysql -p
