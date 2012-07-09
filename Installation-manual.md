@@ -1,6 +1,6 @@
 [Home](home) > [Installation and configuration manuals](manuals) > Installation manual
 
-The present document describes how to install the whole OFELIA Control Framework package, including Expedient, Optin manager, VM AM and XEN agent. Due to the different nature of the first three components
+The present document describes how to install the whole OFELIA Control Framework package, including Expedient, Optin manager, VM AM(including XEN agent). 
 
 ##Requirements
 
@@ -91,8 +91,7 @@ Note1: When installation starts, `ofver` will ask if it is an OFELIA project ins
 
 ##Additional notes
 
-Y
-
+Please have a look to [Manuals](Manuals) for additional information.
 
 ##References
 
