@@ -91,7 +91,9 @@ Note1: When installation starts, `ofver` will ask if it is an OFELIA project ins
 
 ##Additional notes
 
-Please have a look to [Manuals](Manuals) for additional information.
+Please have a look to [Manuals](Manuals) for further component configuration.
+
+You can use `-f` force flag on ofver to force installations/upgrades. Take a look at `./ofver -h` help information for more details.
 
 ##References
 
