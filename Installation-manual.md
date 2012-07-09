@@ -35,8 +35,10 @@ Note: for none Debian-like OSs you will have to manually install components. OCF
     cd /opt
     git clone https://github.com/fp7-ofelia/ocf.git ofelia
     ```
+   
+    Alternatively you can download the tarball and uncompress it to `/opt/`
 
-1. Trigger ofver[1] installation by doing for each component:
+1. Trigger `ofver`[1] installation by doing for each component:
 
     ```
     cd /opt/ofelia/{COMPONENT_NAME}/bin
@@ -54,7 +56,7 @@ The following actions will take place:
 
 When installation starts, ofver will ask if it is an OFELIA project installation or not. Select No (`N`) for non OFELIA testbeds.
 
-Note1: When installing Expedient, you will need to create the certificates for the Certification Authority (CA) first and for the Expedient/Optin/VM Manager later. Do not use the same Common Name (CN) for both of them, and make sure that the CN you use in the Expedient/Optin/VM Manager later certificate (you can use an IP) is the same you then set in the SITE_DOMAIN field in the localsettings.py file.
+Note1: When installing the component, you will need to create the certificates for the Certification Authority (CA) first and for the component later. Do not use the same Common Name (CN) for both of them, and make sure that the CN you use in the component later certificate (you can use an IP) is the same you then set in the `SITE_DOMAIN` field in the `localsettings.py` file.
 
 
 ##Additional steps and notes per component 
@@ -77,6 +79,20 @@ In order for XEN servers to be managed you need to install the OFELIA XEN Agent 
     marc@foix:/opt/ofelia/oxa$ tree . -L 1
     └── repository    
     ```
+
+1. Trigger `ofver`[1]:
+
+    ```
+    cd /opt/ofelia/oxa/repository/vt_manager/src/python/agent/tools
+    ./ofver install
+    ```
+
+Note1: When installation starts, `ofver` will ask if it is an OFELIA project installation or not, and accordingly `ofver` will download the VMs templates from the proper storage.
+
+##Additional notes
+
+Y
+
 
 ##References
 
