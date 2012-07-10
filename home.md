@@ -20,7 +20,7 @@ OCF is currently deployed in [OFELIA FP7](http://www.fp7-ofelia.eu) project test
 
 
 ## Authorship
-OFELIA Control Framework is being in actively developed and used as the production CF by [OFELIA FP7 project](http://www.fp7-ofelia.eu) testbed, within the framework of WP5.
+OFELIA Control Framework is being in actively developed and used as the production CF by [OFELIA FP7 project](http://www.fp7-ofelia.eu) testbed, within activities of WP5.
 
 Expedient and Opt-In Manager were adapted from software gracefully provided by Stanford University.
 
