@@ -34,7 +34,7 @@ Disclaimer: TCP ports shown are for a typical installation.
 ##OPT-IN MANAGER
 **Northbound Interfaces:**
 * WEB UI, accesible at `https://OPTIN_MANAGER_URL:8443`
-* HTTPS + XMLRPC, accesible at vhttps://OPTIN_MANAGER_URL:8443/xmlrpc/xmlrpc`
+* HTTPS + XMLRPC, accesible at `https://OPTIN_MANAGER_URL:8443/xmlrpc/xmlrpc`
 
 **Southbound Interface:**
 * HTTPS + XMLRPC, Not yet implemented. It will be used to attend FlowVisor callbacks
