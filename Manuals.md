@@ -1,11 +1,11 @@
 [Home](home) > Installation and configuration manuals
 
-Installation and upgrade manuals (PDF):
+Installation and upgrade manuals:
 * [Installation manual](Installation manual)
 * [Upgrade manual](Upgrade manual)
 
 ## Configuration and operation
-Setup and configuration manuals (PDF):
+Setup and configuration manuals:
 * Control framework components.
    * [Frontend (Expedient)](frontend-configuration)
    * [OF AM (Optin)](ofam-configuration)
