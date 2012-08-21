@@ -41,7 +41,7 @@ Set FlowVisor: This sets the parameters required to communicate with the FlowVis
 * _FV Name_: Name to identify this FlowVisor instance.
 * _Username_: Username to use to access the FlowVisor (set during FlowVisor installation)
 * _Password_: Password to use to access the FlowVisor (set during FlowVisor installation)
-* _Server URL_: URL of the FlowVisor's XMLRPC interface. It should be `https://DOMAIN_NAME:PORT/xmlrpc/`, default port is 8443. Notice that `DOMAIN_NAME` can be an IP address as long as it matches the certificate's Common Name of the server where FlowVisor is running.
+* _Server URL_: URL of the FlowVisor's XMLRPC interface. It should be `https://DOMAIN_NAME:PORT/xmlrpc/`, default port is 8080. Notice that `DOMAIN_NAME` can be an IP address as long as it matches the certificate's Common Name of the server where FlowVisor is running.
 
 ### Handling of Expedient Flowspace requests
 
