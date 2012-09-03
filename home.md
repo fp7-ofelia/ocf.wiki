@@ -13,6 +13,7 @@ OCF is currently deployed in [OFELIA FP7](http://www.fp7-ofelia.eu) project test
 * [Overview](wiki/Overview) 
 * [Installation and configuration manuals](wiki/Manuals) 
 * [Operational troubleshooting](wiki/Operational troubleshooting) 
+* [Theme Manager - Install custom themes for OCF](wiki/Theme manager)
 
 ###Contributing to OCF
 * [Development wiki](wiki/Development) 
