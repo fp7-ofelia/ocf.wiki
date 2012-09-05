@@ -15,12 +15,12 @@ When a file(static Content file or template) is loaded, Theme Manager looks for 
 
 In this example a theme called myTheme will be created in vt_manager
 
-* Edit the mySettings.py in OFELIA_DIR/vt_manager/src/python/vt_manager/mySettings.py and set the var THEME = 'myTheme'
-* Open the media dir in OFELIA_DIR/vt_manager/src/python/vt_manager/views/static/media/ and create here the directory myTheme/.
-* In OFELIA_DIR/vt_manager/src/python/vt_manager/views/static/media/myTheme create the directories css/, images/, js/ and fancybox/.
-* Open the templates dir  in OFELIA_DIR/vt_manager/src/python/vt_manager/views/templates/ and create the folder myTheme/
-* Open the directory vt_manager/src/python/vt_manager/views/templates/myTheme and create the directories networking/, policyEngine/, registration/, servers/ and users/.
-* Place the content of myTheme(images, js, htmls, css...) in the correct folder and restart apache server.
+1. Edit the mySettings.py in OFELIA_DIR/vt_manager/src/python/vt_manager/mySettings.py and set the var THEME = 'myTheme'
+2. Open the media dir in OFELIA_DIR/vt_manager/src/python/vt_manager/views/static/media/ and create here the directory myTheme/.
+3. In OFELIA_DIR/vt_manager/src/python/vt_manager/views/static/media/myTheme create the directories css/, images/, js/ and fancybox/.
+4. Open the templates dir  in OFELIA_DIR/vt_manager/src/python/vt_manager/views/templates/ and create the folder myTheme/
+5. Open the directory vt_manager/src/python/vt_manager/views/templates/myTheme and create the directories networking/, policyEngine/, registration/, servers/ and users/.
+6. Place the content of myTheme(images, js, htmls, css...) in the correct folder and restart apache server.
 
 ### Example: configure Theme Manager in expedient
 
