@@ -1,12 +1,12 @@
-Theme manager allows to use a set of custom static content files( Images, css, javascript files...) and/or templates (htmls) in different directories without overwriting or substituting any file of OCF. These custom files must be named equal than the OCF main files that are replacing. 
+Theme manager allows to use a set of custom static content files( images, css, javascript files...) and/or templates (htmls) creating a custom theme or look for OCF without overwriting or substituting any file of OCF and taking advantatge of what is already there. These custom files must be named equal than the OCF main files that are replacing. 
 
 ### How it works?
 
-When a file(Static Content file or template) is loaded, Theme Manager checks the name of the file theme dirs, if this file is founded, Theme Manager will serve this custom content, if not, Theme manager will serve this file from OCF default dirs.
+When a file(static Content file or template) is loaded, Theme Manager looks for the file in the custom theme dirs, if the file is found, Theme Manager will serve this custom content, if not, Theme manager will serve this file from OCF default dirs.
 
 ### How to use it?
 
-* First set the setting variable THEME equal to the name of your theme in localsettings/mysettings.py.
+* First set the variable THEME equal to the name of your theme in localsettings/mySettings.py.
 * Create a directory named as your theme in media path and create the subdirectories you need in order to mantain the structure of OCF.
 * Create the directory or directories named as your theme in tempalate paths and create the subdirectories you need in order to maintain the structure of OCF.
 * Add your custom files to your theme directory respecting the structure and the name as in OCF.
