@@ -25,6 +25,7 @@ Example will setup a bridge (eth1.999 in the example) to transparently tag/untag
 
     ```
     mv /etc/grub.d/10_linux /etc/grub.d/50_linux
+    update-grub2
     reboot
     ```
 
