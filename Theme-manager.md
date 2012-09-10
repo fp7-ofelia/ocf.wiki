@@ -3,7 +3,7 @@ Theme manager allows to use a set of custom static content files( images, css, j
 ### OCF Static Content and Templates Overview
 
 ##### Static Content
-Ofelia Control Framwork's static content is distributed in the three main modules(vt_manger,expedient, optin_manager). Every module has it's static content distributed in static path like this:
+Ofelia Control Framework's static content is distributed in the three main modules(vt_manger,expedient, optin_manager). Every module has it's static content distributed in static path like this:
 
 `OCF_MEDIA_PATH/static/path/to_media/media/`
 
