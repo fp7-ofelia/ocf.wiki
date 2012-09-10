@@ -1,16 +1,16 @@
-Theme manager allows to use a set of custom static content files( images, css, javascript files...) and/or templates (HTMLs) creating a custom theme or look for OCF without overwriting or substituting any file of OCF and taking advantatge of what is already there. These custom files must be named equal than the OCF main files that are replacing. 
+Theme manager allows to use a set of custom static content files(images, css, javascript files...) and/or templates (HTMLs) creating a custom theme or look for OCF without overwriting or substituting any file of OCF and taking advantatge of what is already there. These custom files must be named equal than the OCF main files that are replacing. 
 
 ### OCF Static Content and Templates Overview
 
 ##### Static Content
-Ofelia Control Framework's static content is distributed in the three main modules(vt_manger,expedient, optin_manager). Every module has it's static content distributed in static path like this:
+Ofelia Control Framework's static content is distributed in the three main modules(vt_manger, expedient, optin_manager). Every module has its static content distributed in static paths like this one:
 
 `OCF_MEDIA_PATH/static/path/to_media/media/`
 
 In media directory there is the folder _default_. Here there are all the images and css and javascripts main files of OCF. Usually the static content is organized in subdirectories sepparating the different static content files type.
 
 ##### Templates
-The Django templates have a similar static content distribution, also separeted in the three main modules and using a path like this:
+The Django templates have a similar static content distribution, also separated in the three main modules and using a path like this:
 
 `OCF_TEMPLATE_PATH/templates/`
 
