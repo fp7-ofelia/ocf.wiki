@@ -8,7 +8,7 @@ This wiki page contains a step-by-setup configuration for a typical XEN server n
 
 Example will setup a bridge (eth1.999 in the example) to transparently tag/untag (VLAN 999 in the example), and the rest of the bridges(eth2..ethN in the example) to forward unmodified traffic. VMs in the, with the appropiate .conf file, can have one interface in each of the bridges. 
 
-##Requierements
+##Requirements
 
 * GNU/Linux physical dedicated Server
 * Following packages are required (Debian-like OSs): 
