@@ -3,7 +3,7 @@ Theme manager allows to use a set of custom static content files (images, css, j
 ### OCF Static Content and Templates Overview
 
 ##### Static Content
-Ofelia Control Framework's static content is distributed in the three main modules (vt_manger, expedient, optin_manager). Every module has its static content distributed in static paths like this one:
+Ofelia Control Framework's static content is distributed in the three main modules (vt_manager, expedient, optin_manager). Every module has its static content distributed in static paths like this one:
 
 `OCF_MEDIA_PATH/static/path/to_media/media/`
 
@@ -22,12 +22,12 @@ Theme Manager takes advantage of static content and template dirs disposition, o
 ##### Example
 The theme _myTheme_ is running and the only diference with OCF is the main logo in vtmanager. The first thing is check that the setting variable THEME is equal to _myTheme_ and then check the media paths.
 
-The main logo of vt_manger in OCF is in `OCF_MEDIA_PATH/static/path/to_media/media/default/img/vm_logo.png`.
+The main logo of vt_manager in OCF is in `OCF_MEDIA_PATH/static/path/to_media/media/default/img/vm_logo.png`.
 So to use the custom logo, the new logo (called vm_logo.png too) must be in `OCF_MEDIA_PATH/static/path/to_media/media/myTheme/img/vm_logo.png`
 
-### How it works?
+### How does it work?
 
-When a file (static Content file or template) is loaded, Theme Manager looks for the file in the custom theme dirs, if the file is found, Theme Manager will serve this custom content, if not, Theme manager will serve this file from OCF default dirs.
+When a file (static Content file or template) is loaded, Theme Manager looks for the file in the custom theme dirs, if the file is found, Theme Manager will serve this custom content; if not, Theme manager will serve this file from OCF default dirs.
 
 ### How to use it?
 
@@ -65,12 +65,12 @@ In this example a theme called myTheme will be created in optin_manager
 
 1. Edit localsettings.py in OFELIA_DIR/optin_manager/src/python/openflow/optin_manager/ and set the var THEME = 'myTheme'
 2. Open the the media dir in OFELIA_DIR/optin_manager/src/static/openflow/optin_manager/media/ and create the directory myTheme/.
-3. create the directory js/ * in OFELIA_DIR/optin_manager/src/static/openflow/optin_manager/media/myTheme/
+3. Create the directory js/ * in OFELIA_DIR/optin_manager/src/static/openflow/optin_manager/media/myTheme/
 4. Open the template dir in OFELIA_DIR/optin_manager/src/templates/default/openflow/optin_manager/ and create the directory myTheme
 5. Create the necessary directories in OFELIA_DIR/optin_manager/src/templates/default/openflow/optin_manager/myTheme to obtain the same structure as in OFELIA_DIR/optin_manager/src/templates/default/openflow/optin_manager/deafult *.
 6. Place the content of myTheme (images, js, css, HTMLs...) in the correct folder and restart apache server.
  
-### *NOTE: Please note that you only need to create the directories, or paths, of files you want to replace from the custom theme. I.e. if you only need to replace the logo of the OCF in Expedient, then you would only need to create the img dir path and place there the new logo with the name logo-expedient.png .
+### *NOTE: Please note that you only need to create the directories, or paths, of files you want to replace from the custom theme. I.e. if you only need to replace the logo of the OCF in Expedient, then you would only need to create the img dir path and place there the new logo with the name logo-expedient.png.
 
 
 
