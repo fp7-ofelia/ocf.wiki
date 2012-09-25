@@ -5,7 +5,7 @@ OCF project is open for external contributions. If you are willing to get involv
 ### Roadmap
 Roadmap can be found [here](https://github.com/fp7-ofelia/ocf/issues/milestones)
 ### ChangeLog
-Please refer to the [ChangeLog](https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/ChangeLog) file located in the source code for details.
+Please refer to the [CHANGELOG](https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/CHANGELOG) file located in the source code for details.
 
 #Current software architecture
 ![Architecture](http://fp7-ofelia.github.com/ocf/images/wiki/current_arch.png)
