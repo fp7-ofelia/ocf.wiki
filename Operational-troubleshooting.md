@@ -16,13 +16,32 @@ In addition, MySQL engine _can_ be configured to avoid reverse lookups (it can i
 Remember that this change will only take effect after MySQL engine restarts
 
 ## Expedient
-Nothing here yet...
+### (v0.3) I get this error: 'AttributeError: 'module' object has no attribute 'XMLField' before getting a fatal error.'
+The XMLField class in Django has been deprecated as of version 1.3. Please install Django 1.2.7 as follows:
+
+    gpg --keyserver pgp.mit.edu --recv-key 0x8C8B2AE1
+    gpg --verify Django-1.2.7.checksum.txt
+    wget http://www.djangoproject.com/m/releases/1.2/Django-1.2.7.tar.gz
+    tar xzvf Django-1.2.7.tar.gz
+    cd Django-1.2.7/
+    python setup.py install 
+
+More info at https://docs.djangoproject.com/en/dev/topics/install/
 
 ## Optin Manager
+### (v0.3) I get this error: 'django.core.exceptions.ImproperlyConfigured: settings.DATABASES is improperly configured. Please supply the ENGINE value. Check settings documentation for more details.'
+See that the configuration file at `optin_manager/src/python/openflow/optin_manager/localsettings.py` is properly configured. If it is, it may be that your Python version does not have the pypelib module. Please make a symbolic link to the pypelib library from your current version (e.g. 2.7) to the 2.6:
+
+    ln -s /usr/lib/python2.6/pypelib/ /usr/lib/python2.7/
+
 ### Requests from the Web UI do not appear as `Requests`. Were are they?
 No, they don't. Requests made through the Expedient plugin can be found in the menu `Administrate Flowspace`->`Add rule` of the Optin Manager Web UI.
 
 ## VM AM
+### (v0.3) I get a 'SyntaxError' in a settings file.
+This is due to an uncommented line in the file vt_manager/src/python/vt_manager/mySettings.py.
+Please make sure this line `ES_DIR:  [networking, policyEngine, users, ...] in SRC_DIR/python/vt_manager/views/templates/theme_name as needed.` is commented
+
 ### VMs appear in the VM AM GUI and are being created, but state in the Fronted is not updated
 
 The communication between VM AM and Expedient (and also between VM AM and agent) is fully asynchronous. Make sure there are no firewall rules between these three components and that `VTAM_IP`, `VTAM_PORT` settings in `mySettings.py` file are correctly set.
