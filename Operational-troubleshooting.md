@@ -39,8 +39,12 @@ No, they don't. Requests made through the Expedient plugin can be found in the m
 
 ## VM AM
 ### (v0.3) I get a 'SyntaxError' in a settings file.
-This is due to an uncommented line in the file vt_manager/src/python/vt_manager/mySettings.py.
-Please make sure this line `ES_DIR:  [networking, policyEngine, users, ...] in SRC_DIR/python/vt_manager/views/templates/theme_name as needed.` is commented
+This is due to an uncommented line in the file `vt_manager/src/python/vt_manager/mySettings.py`.
+Please make sure the line
+
+    ES_DIR:  [networking, policyEngine, users, ...] in SRC_DIR/python/vt_manager/views/templates/theme_name as needed.
+
+is commented.
 
 ### VMs appear in the VM AM GUI and are being created, but state in the Fronted is not updated
 
