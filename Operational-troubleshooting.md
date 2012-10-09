@@ -39,9 +39,9 @@ If it's the first time you install OCF this means that you probably do not have 
 
 ## Optin Manager
 ### (v0.3) I get this error: 'django.core.exceptions.ImproperlyConfigured: settings.DATABASES is improperly configured. Please supply the ENGINE value. Check settings documentation for more details.'
-See that the configuration file at `optin_manager/src/python/openflow/optin_manager/localsettings.py` is properly configured. If it is, it may be that your Python version does not have the pypelib module. Please make a symbolic link to the pypelib library from your current version (e.g. 2.7) to the 2.6:
+See that the configuration file at `optin_manager/src/python/openflow/optin_manager/localsettings.py` is properly configured. If it already is, it may be that your Python version does not have the pypelib module. Please make a symbolic link to the pypelib library from your current version (e.g. 2.7) to the 2.6:
 
-    ln -s /usr/lib/python2.6/pypelib/ /usr/lib/python2.7/
+    ln -s /usr/lib/python2.6/pypelib/ /usr/lib/python2.7/pypelib
 
 ### Requests from the Web UI do not appear as `Requests`. Were are they?
 No, they don't. Requests made through the Expedient plugin can be found in the menu `Administrate Flowspace`->`Add rule` of the Optin Manager Web UI.
@@ -54,6 +54,12 @@ Please make sure the line
     ES_DIR:  [networking, policyEngine, users, ...] in SRC_DIR/python/vt_manager/views/templates/theme_name as needed.
 
 is commented.
+
+### When trying to access the GUI I find this in the Apache VM AM's log: 'ImportError: No module named pypelib.persistence.backends.django'
+
+This happens because the pyPElib library is not installed for your default Python version. To correct this you may check your Python version with `python -V` and then create a symbolic link from a subfolder here to the pyPElib library. For example, if you use Python 2.7 and pyPElib is installed on Python 2.6's folder:
+
+    ln -s /usr/lib/python2.6/pypelib/ /usr/lib/python2.7/pypelib
 
 ### VMs appear in the VM AM GUI and are being created, but state in the Fronted is not updated
 
