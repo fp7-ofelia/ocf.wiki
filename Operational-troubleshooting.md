@@ -28,6 +28,15 @@ The XMLField class in Django has been deprecated as of version 1.3. Please insta
 
 More info at https://docs.djangoproject.com/en/dev/topics/install/
 
+### (v0.3) When trying to install I get the following: 'ImportError: No module named pypelib.Ruletable'
+
+If it's the first time you install OCF this means that you probably do not have the pyPElib library. To overcome this please execute the following code in a shell:
+
+    /usr/bin/apt-get -y install python-pyparsing
+    /usr/bin/wget http://pypelib.googlecode.com/files/pypelib_latest_all.deb
+    /usr/bin/dpkg -i pypelib_latest_all.deb
+    rm pypelib_latest_all.deb
+
 ## Optin Manager
 ### (v0.3) I get this error: 'django.core.exceptions.ImproperlyConfigured: settings.DATABASES is improperly configured. Please supply the ENGINE value. Check settings documentation for more details.'
 See that the configuration file at `optin_manager/src/python/openflow/optin_manager/localsettings.py` is properly configured. If it is, it may be that your Python version does not have the pypelib module. Please make a symbolic link to the pypelib library from your current version (e.g. 2.7) to the 2.6:
