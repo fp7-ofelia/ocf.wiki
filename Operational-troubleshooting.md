@@ -13,7 +13,7 @@ In addition, MySQL engine _can_ be configured to avoid reverse lookups (it can i
     #Skip name resolv
     skip-name-resolve
 
-Remember that this change will only take effect after MySQL engine restarts
+Remember that this change will only take effect after MySQL engine restarts.
 
 ## Expedient
 ### (v0.3) I get this error: 'AttributeError: 'module' object has no attribute 'XMLField' before getting a fatal error.'
@@ -37,13 +37,17 @@ If it's the first time you install OCF this means that you probably do not have 
     /usr/bin/dpkg -i pypelib_latest_all.deb
     rm pypelib_latest_all.deb
 
+### I try to add an Openflow Aggregate Manager and get this error: 'user X is not a clearinghouse user'.
+That means that user 'X' was not set in the clearinghouse.
+Please take a look at the **Configuring connection with Expedient** section at [[ofam-configuration]].
+
 ## Optin Manager
 ### (v0.3) I get this error: 'django.core.exceptions.ImproperlyConfigured: settings.DATABASES is improperly configured. Please supply the ENGINE value. Check settings documentation for more details.'
 See that the configuration file at `optin_manager/src/python/openflow/optin_manager/localsettings.py` is properly configured. If it already is, it may be that your Python version does not have the pypelib module. Please make a symbolic link to the pypelib library from your current version (e.g. 2.7) to the 2.6:
 
     ln -s /usr/lib/python2.6/pypelib/ /usr/lib/python2.7/pypelib
 
-### Requests from the Web UI do not appear as `Requests`. Were are they?
+### Requests from the Web UI do not appear as `Requests`. Where are they?
 No, they don't. Requests made through the Expedient plugin can be found in the menu `Administrate Flowspace`->`Add rule` of the Optin Manager Web UI.
 
 ## VM AM
