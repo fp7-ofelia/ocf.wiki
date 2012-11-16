@@ -10,10 +10,15 @@ OCF is currently deployed in [OFELIA FP7](http://www.fp7-ofelia.eu) project test
 ## Wiki contents
 
 ###Using OCF
-* [Overview](wiki/Overview) 
-* [Installation and configuration manuals](wiki/Manuals) 
-* [Operational troubleshooting](wiki/Operational troubleshooting) 
-* [Theme Manager - Install custom themes for OCF](wiki/Theme manager)
+* [Overview](wiki/Overview)
+
+ ####as an administrator
+ * [Installation and configuration manuals](wiki/Manuals) 
+ * [Operational troubleshooting](wiki/Operational troubleshooting) 
+ * [Theme Manager - Install custom themes for OCF](wiki/Theme manager)
+
+ ####as an experimenter
+ * [User guide](https://alpha.fp7-ofelia.eu/doc/index.php/Working_with_the_OFELIA_Control_Framework)
 
 ###Contributing to OCF
 * [Development wiki](wiki/Development) 
