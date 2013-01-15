@@ -15,10 +15,6 @@ In addition, MySQL engine _can_ be configured to avoid reverse lookups (it can i
 
 Remember that this change will only take effect after MySQL engine restarts.
 
-### Expedient component: python-pyparsing dependency not showing
-
-To solve the not found dependency with the python-pyparsing library, it should be installed before running ofver script using apt-get install python-pyparsing, also making sure that your default Python path points to Python-2.6.
-
 ## Expedient
 ### (v0.3) I get this error: 'AttributeError: 'module' object has no attribute 'XMLField' before getting a fatal error.'
 The XMLField class in Django has been deprecated as of version 1.3. Please install Django 1.2.7 as follows:
@@ -44,6 +40,10 @@ If it's the first time you install OCF this means that you probably do not have 
 ### I try to add an Openflow Aggregate Manager and get this error: 'user X is not a clearinghouse user'.
 That means that user 'X' was not set in the clearinghouse.
 Please take a look at the **Configuring connection with Expedient** section at [[ofam-configuration]].
+
+### python-pyparsing dependency not showing
+
+To solve the not found dependency with the python-pyparsing library, it should be installed before running ofver script using apt-get install python-pyparsing, also making sure that your default Python path points to Python-2.6.
 
 ## Optin Manager
 ### (v0.3) I get this error: 'django.core.exceptions.ImproperlyConfigured: settings.DATABASES is improperly configured. Please supply the ENGINE value. Check settings documentation for more details.'
