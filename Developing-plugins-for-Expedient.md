@@ -1,6 +1,6 @@
 This manual is intended for AM developers that want to integrate the data returned by the Aggregate with the Expedient GUI.
 
-*Note: Expedient plugin system will be shipped along with OCF v0.5*
+*Note: Expedient plugin system will be shipped along with OCF v0.5.*
 
 # The idea
 
@@ -157,8 +157,8 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
 # How to try the sample plugin
 
 1. Move the code from `/opt/ofelia/expedient/doc/plugins/samples/` as following:
-  1. Move `sample_resource` under `/opt/ofelia/expedient/src/python/plugins/`
-  2. Move `sr_manager` under `/opt/ofelia/`
+  1. Move plugin (`plugin/sample_resource`) under `/opt/ofelia/expedient/src/python/plugins/`
+  2. Move AM (`aggregate/sr_manager`) under `/opt/ofelia/`
 2. Synchronize database:
 ```
    cd /opt/ofelia/expedient/src/python/expedient/clearinghouse
