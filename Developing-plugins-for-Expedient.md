@@ -152,7 +152,11 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
 
 * The templates for every plugin are tried in order from the paths defined in the Django setting `TEMPLATE_DIRS`, so if two templates with the same name exist in different plugins only the one in the first path will be loaded. To avoid this and to establish a common style, **prepend your plugin name to every template** (e.g. plugin "sample_resource" with template "add_resources.html" would be renamed to "sample_resource_add_resources.html")
 
+## TODO list
 
+* Improve plugin setting loading (plugin settings should be accessible at any time)
+* Integrate with [Theme Manager](wiki/Theme manager) to allow different templates
+* Establish a generic format for links between nodes - without differentiating between "simple" (OF switches) and "complex" (servers) nodes (see [Link explanation](wiki/Developing plugins for Expedient#method-get_ui_dataslice))
 
 # Testing with the sample plugin
 
