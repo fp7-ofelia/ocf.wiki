@@ -6,7 +6,7 @@ This wiki page contains a step-by-setup configuration for a typical XEN server n
 
 ![XEN server bridges configuration](http://fp7-ofelia.github.com/ocf/images/wiki/bridges.png)
 
-Example will setup a bridge (eth1.999 in the example) to transparently tag/untag (VLAN 999 in the example), and the rest of the bridges(eth2..ethN in the example) to forward unmodified traffic. VMs in the, with the appropiate .conf file, can have one interface in each of the bridges. 
+Example will setup a bridge (eth1.999 in the example) to transparently tag/untag (VLAN 999 in the example), and the rest of the bridges (eth2..ethN in the example) to forward unmodified traffic. VMs in the server, with the appropriate .conf file, can have one interface in each of the bridges. 
 
 ##Requirements
 
