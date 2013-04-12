@@ -155,8 +155,8 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
 ## TODO list
 
 * Improve plugin setting loading (plugin settings should be accessible at any time)
-* Integrate with [Theme Manager](wiki/Theme manager) to allow different templates
-* Establish a generic format for links between nodes - without differentiating between "simple" (OF switches) and "complex" (servers) nodes (see [Link explanation](wiki/Developing plugins for Expedient#method-get_ui_dataslice))
+* Integrate with [Theme Manager](Theme manager) to allow different templates
+* Establish a generic format for links between nodes - without differentiating between "simple" (OF switches) and "complex" (servers) nodes (see [Link explanation](Developing plugins for Expedient#method-get_ui_dataslice))
 
 # Testing with the sample plugin
 
