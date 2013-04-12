@@ -154,7 +154,9 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
 
 
 
-# How to try the sample plugin
+# Testing with the sample plugin
+
+## How to enable it
 
 1. Move the code from `/opt/ofelia/expedient/doc/plugins/samples/` as following:
   1. Move plugin (`plugin/sample_resource`) under `/opt/ofelia/expedient/src/python/plugins/`
@@ -196,7 +198,14 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
 
 4. Create a SampleResource aggregate in Expedient, add id to a project and then to a slice inside. You should find now five "sensors" conforming a pentagon-shaped topology
 
+## How to disable it
 
+1. Delete any AM of the "SampleResource" type (via the Expedient welcome page, in the AM list). This shall delete also any SampleResource associated to it
+2. Stop the SR AM server
+3. Synchronize database (to remove *future* stale tables)
+4. Move the code back into their corresponding folders, under `/opt/ofelia/expedient/doc/plugins/samples/`
+
+*Note: if you do not follow the previous steps __before__ moving the sample plugin code you may find that the AM list in the Expedient welcome page is not loading. If so, place the code back in the plugin folder and follow these steps.*
 
 [1]: https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/expedient/src/python/expedient/common/utils/plugins/resources/node.py
 [2]: https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/expedient/src/python/expedient/common/utils/plugins/resources/link.py
