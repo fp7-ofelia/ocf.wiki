@@ -1,6 +1,6 @@
 This manual is intended for AM developers that want to integrate the data returned by the Aggregate with the Expedient GUI.
 
-*Note: Expedient plugin system will be shipped along with OCF v0.5.*
+*Note: Expedient plugin system will be released along with OCF v0.5.*
 
 # The idea
 
@@ -10,7 +10,7 @@ The plugin system is a way to ease development of new Aggregate Managers and its
 
 Therefore, a developer may write a plugin to see the AM resources within the Expedient topology (the slice detail page).
 
-The communication between a plugin and its AM is as follows:
+The communication between Expedient, the plugins and their corresponding AM is as follows:
 
 ```
 
@@ -142,6 +142,10 @@ Link(
      value = "rsc_id_251-rsc_id_252"
     )
 ```
+
+### File: urls.py
+
+Fill this as in every URLs file for a Django package: urls to create/edit/delete both aggregate and resources, etc.
 
 ### Everything else
 
