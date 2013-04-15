@@ -215,5 +215,11 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
 
 *Note: if you do not follow the previous steps __before__ moving the sample plugin code you may find that the AM list in the Expedient welcome page is not loading. If so, place the code back in the plugin folder and follow these steps.*
 
+# Troubleshooting
+
+### Error `ImportError: No module named urls`
+
+You might still have the old plugins (`openflow`, `vt_plugin`) under `/opt/ofelia/expedient/src/python`. Backup these into another directory or delete them, as you wish. Then reload Apache and try again.
+
 [1]: https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/expedient/src/python/expedient/common/utils/plugins/resources/node.py
 [2]: https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/expedient/src/python/expedient/common/utils/plugins/resources/link.py
