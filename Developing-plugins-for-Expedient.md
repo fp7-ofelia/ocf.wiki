@@ -1,7 +1,5 @@
 This manual is intended for AM developers that want to integrate the data returned by the Aggregate with the Expedient GUI.
 
-*Note: Expedient plugin system will be released along with OCF v0.5.*
-
 # The idea
 
 The plugin system is a way to ease development of new Aggregate Managers and its interaction with the GUI (Expedient).
@@ -26,6 +24,8 @@ The communication between Expedient, the plugins and their corresponding AM is a
      ------------  ------------    -------------
 
 ```
+
+*The plugin system was first released along with OCF 0.5.*
 
 
 # How to develop a plugin
