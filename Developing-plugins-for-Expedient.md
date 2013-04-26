@@ -12,20 +12,19 @@ The communication between Expedient, the plugins and their corresponding AM is a
 
 ```
 
-    ---------------------------------------------
-    |               Expedient                   |
-    ---------------------------------------------
-          ^             ^               ^
-          |             |               | <------ (get_ui_data)
-          v             v               v
-    ------------- ------------- -----------------
-    | plugin<vt> | plugin <of> | plugin <yours> |
-    ------------- ------------- -----------------
-          ^             ^               ^
-          |             |               | <------ (each AM method to get nodes and links)
-     ------------  ------------    ------------
-     |   VT AM  |  |   OF AM  |    |  your AM  |
-     ------------  ------------    -------------
+    ---------------------------------------------------------------- <- [3] translates node and link structures to show topology
+    |                         Expedient                            | 
+    ----------------------------------------------------------------          
+          |                     |                        | <----------- [1] calls to each AM plugin method (get_ui_data) to
+          v                     v                        v                   retrieve data
+    --------------        ---------------         -----------------
+    | plugin<vt> |        | plugin <of> |         | plugin <yours> |
+    --------------        ---------------          -----------------
+          ^                     ^                        ^
+          |                     |                        | <----------- [2] each AM returns nodes and links through its internal
+     ------------          ------------             ------------             implementation
+     |   VT AM  |          |   OF AM  |             |  your AM  |
+     ------------          ------------             -------------
 
 ```
 
