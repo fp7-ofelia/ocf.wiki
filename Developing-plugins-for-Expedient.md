@@ -15,10 +15,14 @@ The communication between Expedient, the plugins and their corresponding AM is a
     ---------------------------------------------
     |               Expedient                   |
     ---------------------------------------------
+          ^             ^               ^
+          |             |               | <------ (get_ui_data)
+          v             v               v
+    ------------- ------------- -----------------
     | plugin<vt> | plugin <of> | plugin <yours> |
     ------------- ------------- -----------------
           ^             ^               ^
-          |             |               | <------ (get_ui_data)
+          |             |               | <------ (each AM method to get nodes and links)
      ------------  ------------    ------------
      |   VT AM  |  |   OF AM  |    |  your AM  |
      ------------  ------------    -------------
