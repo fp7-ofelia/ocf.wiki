@@ -55,7 +55,7 @@ See that the configuration file at `optin_manager/src/python/openflow/optin_mana
 No, they don't. Requests made through the Expedient plugin can be found in the menu `Administrate Flowspace`->`Add rule` of the Optin Manager Web UI.
 
 ## VM AM
-### (v0.3) I get a 'SyntaxError' in a settings file.
+### (v0.3) I get a 'SyntaxError' in a settings file
 This is due to an uncommented line in the file `vt_manager/src/python/vt_manager/mySettings.py`.
 Please make sure the line
 
@@ -69,13 +69,29 @@ This happens because the pyPElib library is not installed for your default Pytho
 
     ln -s /usr/lib/python2.6/pypelib/ /usr/lib/python2.7/pypelib
 
+### VMs are not created and the log complains about a refused connection
+
+If your VM log shows this:
+
+    XMLRPC Client error: can't connect to method send at https://***:9229/ [Errno 111] Connection refused
+
+then make sure that the server in which you try to create your VM has its agent up and running:
+
+    ps aux | grep "OfeliaAgent" | grep -v "grep"
+
+and if it is not, start it with
+
+    service oxad start
+
 ### VMs appear in the VM AM GUI and are being created, but state in the Fronted is not updated
 
 The communication between VM AM and Expedient (and also between VM AM and agent) is fully asynchronous. Make sure there are no firewall rules between these three components and that `VTAM_IP`, `VTAM_PORT` settings in `mySettings.py` file are correctly set.
 
-Have a look to [Overview](Overview) for more details.
+Have a look to the [Manuals](manuals) for more details on configuration.
 
-### OXA (Ofelia XEN Agent): 'Directory not empty' error
+##OXA (Ofelia XEN Agent) and XEN server
+
+### OXA: 'Directory not empty' error
 If users experience this error during VM creation:
 
     Action create on VM test failed: : [Errno 39] Directory not empty: '/tmp/oxa/hdtest_3382/'
