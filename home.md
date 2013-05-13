@@ -25,9 +25,8 @@ OCF is currently deployed in [OFELIA FP7](http://www.fp7-ofelia.eu) project test
 * [Issue tracker](issues) and [Roadmap](wiki/roadmap)
 * [Plugin development for Expedient](wiki/Developing plugins for Expedient)
 
-
 ## Authorship
-OFELIA Control Framework is being in actively developed and used as the production CF by [OFELIA FP7 project](http://www.fp7-ofelia.eu) testbed, within activities of WP5.
+OFELIA Control Framework is being actively developed and used as the production CF by [OFELIA FP7 project](http://www.fp7-ofelia.eu) testbed, within the WP5 activities.
 
 Expedient and Opt-In Manager were adapted from software gracefully provided by Stanford University.
 
@@ -40,4 +39,4 @@ Contact { marc.sune | leonardo.bergesio | carlos.bermudo | carolina.fernandez } 
 * The [ofver](http://code.google.com/p/ofver) tool/library is used in OCF package to automate installation and upgrade procedures.
 
 ### License
-OCF is released under BSD license
+OCF is released under [BSD license](https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/LICENSE)
