@@ -1,6 +1,10 @@
+> [Home](home) > Developing plugins for Expedient
+
+---
+
 This manual is intended for AM developers that want to integrate the data returned by the Aggregate with the Expedient GUI.
 
-# The idea
+## The idea
 
 The plugin system is a way to ease development of new Aggregate Managers and its interaction with the GUI (Expedient).
 * Aggregate Manager (AM): manages resources of a given kind
@@ -31,15 +35,15 @@ The communication between Expedient, the plugins and their corresponding AM is a
 *The plugin system was first released along with OCF 0.5.*
 
 
-# How to develop a plugin
+## How to develop a plugin
 
-## Folder location
+### Folder location
 
 Folder must be placed under /opt/ofelia/expedient/src/python/plugins/
 
 The folder's name will be used to designate the plugin name.
 
-## Folder structure
+### Folder structure
 
 Plugins follow a minimal folder structure that allows the PluginLoader to retrieve the data 
 
@@ -49,9 +53,9 @@ Plugins follow a minimal folder structure that allows the PluginLoader to retrie
     |   `-- urls.py             URLs file (as in any Django package)
 ```
 
-## What to fill
+### What to fill
 
-### File: settings.conf
+#### File: settings.conf
 
 The settings file contains a number of settings to be read from Expedient that you will have to configure to your own needs. You may also add new settings and use these within your plugin.
 
@@ -85,7 +89,7 @@ An explanation of each setting follows:
                            under the "computation" category, while switches will fall under "network")
 ```
 
-### Method: get_ui_data(slice)
+#### Method: get_ui_data(slice)
 
 Each plugin has to implement the method "get_ui_data(slice)" and "link" the file where it is contained through the settings.conf file.
 
@@ -146,28 +150,28 @@ Link(
     )
 ```
 
-### File: urls.py
+#### File: urls.py
 
 Fill this as in every URLs file for a Django package: urls to create/edit/delete both aggregate and resources, etc.
 
-### Everything else
+#### Everything else
 
 You can add any other file and logic to your plugin. Just keep in mind to fill the gaps as stated to enable the communication. Everything else is up to you :)
 
 
-## Known limitations
+### Known limitations
 
 * The templates for every plugin are tried in order from the paths defined in the Django setting `TEMPLATE_DIRS`, so if two templates with the same name exist in different plugins only the one in the first path will be loaded. To avoid this and to establish a common style, **prepend your plugin name to every template** (e.g. plugin "sample_resource" with template "add_resources.html" would be renamed to "sample_resource_add_resources.html")
 
-## TODO list
+### TODO list
 
 * Improve plugin setting loading (plugin settings should be accessible at any time)
 * Integrate with [Theme Manager](Theme manager) to allow different templates
 * Establish a generic format for links between nodes - without differentiating between "simple" (OF switches) and "complex" (servers) nodes (see [Link explanation](Developing plugins for Expedient#method-get_ui_dataslice))
 
-# Testing with the sample plugin
+## Testing with the sample plugin
 
-## How to enable it
+### How to enable it
 
 1. Move the code from `/opt/ofelia/expedient/doc/plugins/samples/` as following:
   1. Move plugin (`plugin/sample_resource`) under `/opt/ofelia/expedient/src/python/plugins/`
@@ -209,7 +213,7 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
 
 4. Create a SampleResource aggregate in Expedient, add id to a project and then to a slice inside. You should find now five "sensors" conforming a pentagon-shaped topology
 
-## How to disable it
+### How to disable it
 
 1. Delete any AM of the "SampleResource" type (via the Expedient welcome page, in the AM list). This shall delete also any SampleResource associated to it
 2. Stop the SR AM server
@@ -218,9 +222,9 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
 
 *Note: if you do not follow the previous steps __before__ moving the sample plugin code you may find that the AM list in the Expedient welcome page is not loading. If so, place the code back in the plugin folder and follow these steps.*
 
-# Troubleshooting
+## Troubleshooting
 
-### Error `ImportError: No module named urls`
+#### Error `ImportError: No module named urls`
 
 You might still have the old plugins (`openflow`, `vt_plugin`) under `/opt/ofelia/expedient/src/python`. Backup these into another directory or delete them, as you wish. Then reload Apache and try again.
 
