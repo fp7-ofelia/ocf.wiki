@@ -13,7 +13,3 @@
    * [VM AM (VTAM)](vmam-configuration)
 * Virtualized server configuration
    * [XEN server ](XEN-server-configuration)
-
-### Troubleshooting
-
-Take a look at [Operational Troubleshooting](Operational troubleshooting)
