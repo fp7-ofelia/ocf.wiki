@@ -1,22 +1,24 @@
-[Home](home) > Operation troubleshooting
+> [Home](home) > Operational troubleshooting
+
+---
 
 Frequent operational problems and errors.
 
-## All Components
-### Extremely slow performance on framework components.
+## All components
+#### Extremely slow performance on framework components.
 Problem usually is that the MySQL engine is trying to make a reverse lookup for each and every external connection (especially for external MySQL servers), when for some reason DNSs are down or not able to do the reverse lookups.
 
 To solve this issue, first check for appropiate DNSes under `/etc/resolv.conf`; primary and secondary.
 
 In addition, MySQL engine _can_ be configured to avoid reverse lookups (it can increase a little bit performance on external MySQL queries). Adding the following at the end of `/etc/mysql/my.cfg`:
  
-    #Skip name resolv
+    #Skip name resolve
     skip-name-resolve
 
 Remember that this change will only take effect after MySQL engine restarts.
 
 ## Expedient
-### (v0.3) I get this error: 'AttributeError: 'module' object has no attribute 'XMLField' before getting a fatal error.'
+#### (v0.3) I get this error: 'AttributeError: 'module' object has no attribute 'XMLField' before getting a fatal error.'
 The XMLField class in Django has been deprecated as of version 1.3. Please install Django 1.2.7 as follows:
 
     gpg --keyserver pgp.mit.edu --recv-key 0x8C8B2AE1
@@ -28,7 +30,7 @@ The XMLField class in Django has been deprecated as of version 1.3. Please insta
 
 More info at https://docs.djangoproject.com/en/dev/topics/install/
 
-### (v0.3) When trying to install I get the following: 'ImportError: No module named pypelib.Ruletable'
+#### (v0.3) When trying to install I get the following: 'ImportError: No module named pypelib.Ruletable'
 
 If it's the first time you install OCF this means that you probably do not have the pyPElib library. To overcome this please execute the following code in a shell:
 
@@ -37,39 +39,37 @@ If it's the first time you install OCF this means that you probably do not have 
     /usr/bin/dpkg -i pypelib_latest_all.deb
     rm pypelib_latest_all.deb
 
-### I try to add an Openflow Aggregate Manager and get this error: 'user X is not a clearinghouse user'.
+#### I try to add an Openflow Aggregate Manager and get this error: 'user X is not a clearinghouse user'.
 That means that user 'X' was not set in the clearinghouse.
 Please take a look at the **Configuring connection with Expedient** section at [[ofam-configuration]].
 
-### python-pyparsing dependency not showing
+#### python-pyparsing dependency not showing
 
-To solve the not found dependency with the python-pyparsing library, it should be installed before running ofver script using apt-get install python-pyparsing, also making sure that your default Python path points to Python-2.6.
+To solve the _not found dependency_ with the `python-pyparsing` library, it should be installed before running OFVER script using apt-get install `python-pyparsing`, also making sure that your default Python path points to `python-2.6`.
 
 ## Optin Manager
-### (v0.3) I get this error: 'django.core.exceptions.ImproperlyConfigured: settings.DATABASES is improperly configured. Please supply the ENGINE value. Check settings documentation for more details.'
+#### (v0.3) I get this error: 'django.core.exceptions.ImproperlyConfigured: settings.DATABASES is improperly configured. Please supply the ENGINE value. Check settings documentation for more details.'
 See that the configuration file at `optin_manager/src/python/openflow/optin_manager/localsettings.py` is properly configured. If it already is, it may be that your Python version does not have the pypelib module. Please make a symbolic link to the pypelib library from your current version (e.g. 2.7) to the 2.6:
 
     ln -s /usr/lib/python2.6/pypelib/ /usr/lib/python2.7/pypelib
 
-### Requests from the Web UI do not appear as `Requests`. Where are they?
+#### Requests from the Web UI do not appear as `Requests`. Where are they?
 No, they don't. Requests made through the Expedient plugin can be found in the menu `Administrate Flowspace`->`Add rule` of the Optin Manager Web UI.
 
 ## VM AM
-### (v0.3) I get a 'SyntaxError' in a settings file
+#### (v0.3) I get a 'SyntaxError' in a settings file
 This is due to an uncommented line in the file `vt_manager/src/python/vt_manager/mySettings.py`.
-Please make sure the line
+Please make sure the following line is commented:
 
     ES_DIR:  [networking, policyEngine, users, ...] in SRC_DIR/python/vt_manager/views/templates/theme_name as needed.
 
-is commented.
-
-### When trying to access the GUI I find this in the Apache VM AM's log: 'ImportError: No module named pypelib.persistence.backends.django'
+#### When trying to access the GUI I find this in the Apache VM AM's log: 'ImportError: No module named pypelib.persistence.backends.django'
 
 This happens because the pyPElib library is not installed for your default Python version. To correct this you may check your Python version with `python -V` and then create a symbolic link from a subfolder here to the pyPElib library. For example, if you use Python 2.7 and pyPElib is installed on Python 2.6's folder:
 
     ln -s /usr/lib/python2.6/pypelib/ /usr/lib/python2.7/pypelib
 
-### VMs are not created and the log complains about a refused connection
+#### VMs are not created and the log complains about a refused connection
 
 If your VM log shows this:
 
@@ -83,7 +83,7 @@ and if it is not, start it with
 
     service oxad start
 
-### VMs appear in the VM AM GUI and are being created, but state in the Fronted is not updated
+#### VMs appear in the VM AM GUI and are being created, but state in the Fronted is not updated
 
 The communication between VM AM and Expedient (and also between VM AM and agent) is fully asynchronous. Make sure there are no firewall rules between these three components and that `VTAM_IP`, `VTAM_PORT` settings in `mySettings.py` file are correctly set.
 
@@ -91,7 +91,7 @@ Have a look to the [Manuals](manuals) for more details on configuration.
 
 ##OXA (Ofelia XEN Agent) and XEN server
 
-### OXA: 'Directory not empty' error
+#### OXA: 'Directory not empty' error
 If users experience this error during VM creation:
 
     Action create on VM test failed: : [Errno 39] Directory not empty: '/tmp/oxa/hdtest_3382/'
@@ -110,7 +110,7 @@ It is most likely due to a wrong configuration of the server, specially `/etc/mo
 
 Remember that changes in `/etc/modules` will not take effect until you reboot the system
 
-### XEN server networking: interconnection between two VMs in the same server through data-path is possible, without any OF rule.
+#### XEN server networking: interconnection between two VMs in the same server through data-path is possible, without any OF rule.
 Although not _desired_, this is known limitation of the current XEN server network configuration. This is due to the fact that XEN bridges(one per physical interface) are shared among the VMs and are normal Linux bridges (learning switches).
 
 There are plans to deploy openvswitch to do some l2 filtering / enable OF in those bridges, as well as to prevent spoofing, but this is still under discussion inside of OFELIA.
