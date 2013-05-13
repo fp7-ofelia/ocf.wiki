@@ -1,4 +1,6 @@
-[Home](home) > [Installation and configuration manuals](manuals) > XEN server configuration
+> [Home](home) > [Installation and configuration manuals](manuals) > XEN server configuration
+
+---
 
 This wiki page contains a step-by-setup configuration for a typical XEN server networking setup using multiple linux bridges with VLAN transparent tagging support. This configuration is roughly the one used within OFELIA for the VM service.
 
