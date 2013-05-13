@@ -86,7 +86,7 @@ In order for XEN servers to be managed you need to install the OFELIA XEN Agent 
     └── repository    
     ```
 
-1. Trigger `OFVER`[1]:
+1. Trigger `OFVER`[1] upgrade by performing the following as a root user:
 
     ```
     cd /opt/ofelia/oxa/repository/vt_manager/src/python/agent/tools
@@ -99,7 +99,7 @@ Note1: When installation starts, `ofver` will ask if it is an OFELIA project ins
 
 Please have a look to [Manuals](Manuals) for further component configuration.
 
-You can use `-f` force flag on ofver to force installations/upgrades. Take a look at `./ofver -h` for more details.
+You can use `-f` force flag on OFVER to force installations/upgrades. Take a look at `./ofver -h` for more details.
 
 ##References
 
