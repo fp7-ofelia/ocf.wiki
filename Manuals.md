@@ -1,12 +1,13 @@
-[Home](home) > Installation and configuration manuals
+> [Home](home) > Installation and configuration manuals
 
-Installation and upgrade manuals:
+---
+
+### Installation and upgrade
 * [Installation manual](Installation manual)
 * [Upgrade manual](Upgrade manual)
 
-## Configuration and operation
-Setup and configuration manuals:
-* Control framework components.
+### Setup, operation and configuration
+* Control framework components
    * [Frontend (Expedient)](frontend-configuration)
    * [OF AM (Optin)](ofam-configuration)
    * [VM AM (VTAM)](vmam-configuration)
