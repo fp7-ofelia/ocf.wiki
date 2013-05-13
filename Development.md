@@ -1,25 +1,22 @@
-[Home](home) > Development
+> [Home](home) > Development wiki
+
+---
 
 OCF project is open for external contributions. If you are willing to get involved To get involved, just contact any of the members of the team.
 
-### Roadmap
-Roadmap can be found [here](https://github.com/fp7-ofelia/ocf/issues/milestones)
-### ChangeLog
-Please refer to the [CHANGELOG](https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/CHANGELOG) file located in the source code for details.
-
-#Current software architecture
+##Current software architecture
 ![Architecture](http://fp7-ofelia.github.com/ocf/images/wiki/current_arch.png)
 
 Disclaimer: TCP ports shown are for a typical installation.
 
-##EXPEDIENT
+###Expedient
 **Northbound Interface:** WEB UI, accesible at `https://EXPEDIENT_URL`
 
 **Southbound Interfaces:**
 * HTTPS + XMLRPC, exported to the VT Manager at `https://EXPEDIENT_URL/xmlrpc/vt_am`
 * HTTPS + XMLRPC, exported to the Opt-in Manager at `https://EXPEDIENT_URL/xmlrpc/` and `https://EXPEDIENT_URL/open/xmlrpc`
 
-##VM MANAGER
+###VM manager
 **Northbound Interfaces:**
 * WEB UI, accesible at `https://VM_MANAGER_URL:8445`
 * HTTPS + XMLRPC, accesible at `https://VM_MANAGER_URL:8445/xmlrpc/plugin`
@@ -27,11 +24,11 @@ Disclaimer: TCP ports shown are for a typical installation.
 **Southbound Interface:** 
 * HTTPS + XMLRPC, `https://VM_MANAGER_URL:8445/xmlrpc/agent`
 
-###Agent
+####Agent
 **Northbound Interface:**
 * HTTPS + XMLRPC, accesible at  `https://SERVER_URL:9229`
 
-##OPT-IN MANAGER
+###Opt-in manager
 **Northbound Interfaces:**
 * WEB UI, accesible at `https://OPTIN_MANAGER_URL:8443`
 * HTTPS + XMLRPC, accesible at `https://OPTIN_MANAGER_URL:8443/xmlrpc/xmlrpc`
