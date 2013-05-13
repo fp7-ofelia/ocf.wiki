@@ -1,4 +1,6 @@
-[Home](home) > [Installation and configuration manuals](manuals) > OFAM configuration
+> [Home](home) > [Installation and configuration manuals](manuals) > OFAM configuration
+
+---
 
 ##`localsettings.py` configuration options (common)
 
@@ -34,7 +36,7 @@ Set Clearinghouse: This sets the username/password which the Clearinghouse (Expe
 * _Username_
 * _Password_
 
-Remember this for username and password to setup AM in Expedient
+Remember the previous data to set the username and password for the AM in Expedient
 
 Set FlowVisor: This sets the parameters required to communicate with the FlowVisor:
 
@@ -43,6 +45,6 @@ Set FlowVisor: This sets the parameters required to communicate with the FlowVis
 * _Password_: Password to use to access the FlowVisor (set during FlowVisor installation)
 * _Server URL_: URL of the FlowVisor's XMLRPC interface. It should be `https://DOMAIN_NAME:PORT/xmlrpc/`, default port is 8080. Notice that `DOMAIN_NAME` can be an IP address as long as it matches the certificate's Common Name of the server where FlowVisor is running.
 
-### Handling of Expedient Flowspace requests
+### Handling Expedient Flowspace requests
 
-If properly configured, Optin manager will send an email to the Root email once a new request comes from the Expedient. Requests comming from Expedient do **NOT** appear on the "Request list". To see them you have to go to _Administrate Flowspace_>_Add rule_.
+If properly configured, Optin manager will send an email to the Root email once a new request comes from the Expedient. Requests coming from Expedient do **NOT** appear on the "Request list". To see them you have to go to _Administrate Flowspace_ > _Add rule_.
