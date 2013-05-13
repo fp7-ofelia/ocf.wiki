@@ -35,6 +35,15 @@ _**Disclaimer:**The following configuration manual assumes that installation of 
 | `LDAP_STORE_PROJECTS`       | `True`/`False` | Enable LDAP project member group storage (to be used for instance by VM pam_ldap.so module). **For non-OFELIA we recommend to set it to `False`**
 | `ALLOW_LOCAL_REGISTRATION`       | `True`/`False` | Disables local (MySQL) user registration mechanism, usually to force users to use LDAP registration mechanisms and/or to temporally limit user registration.
 
+##`ldapSettings.py` configuration options
+
+When **setting your own LDAP server** you should also take a look to the [`defaultsettings/ldapSettings.py`](https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/expedient/src/python/expedient/clearinghouse/defaultsettings/ldapSettings.py) file and update it accordingly. Some values are as follows:
+
+| FLAG | Values | Comments |
+|:-----------|------------:|:------------:|
+| `AUTH_LDAP_SERVER_URI`       | String | The URI for your LDAP server. You may use a normal IP, a registered domain or use your own identifying string (setting the equivalence under `/etc/hosts`). Example: `AUTH_LDAP_SERVER_URI = "ldap://ldap.your-organization.eu:389"`
+| `AUTH_LDAP_USER_SEARCH`       | LDAPSearch with DN | Triplet that defines: <ol><li>*LDAP path* (DN) to search within (e.g. "ou=users,dc=your-organization,dc=eu")</li><li>search scope</li><li>filter to look for each user (e.g. `"(uid=%(user)s)"`)</li></ol>
+
 
 ## GUI procedures
 
