@@ -9,8 +9,6 @@ OCF project is open to external contributions. If you are willing to get involve
   <img src="http://fp7-ofelia.github.com/ocf/images/wiki/current_arch.png" alt="Architecture" title="Architecture" />
 </p>
 
-Disclaimer: TCP ports shown are for a typical installation.
-
 ### Expedient
 
 **Northbound Interface:** WEB UI, accesible at `https://<EXPEDIENT_URL>`
@@ -18,7 +16,7 @@ Disclaimer: TCP ports shown are for a typical installation.
 **Southbound Interfaces:**
 
 * HTTPS + XMLRPC, exported to the VT Manager at `https://<EXPEDIENT_URL>/xmlrpc/vt_am/`
-* HTTPS + XMLRPC, exported to the Opt-in Manager at `https://<EXPEDIENT_URL>/xmlrpc/` and `https://EXPEDIENT_URL/open/xmlrpc/`
+* HTTPS + XMLRPC, exported to the Opt-in Manager at `https://<EXPEDIENT_URL>/xmlrpc/` and `https://<EXPEDIENT_URL>/open/xmlrpc/`
 
 ### VM manager
 
@@ -43,3 +41,5 @@ Disclaimer: TCP ports shown are for a typical installation.
 
 * WEB UI, accesible at `https://<OPTIN_MANAGER_URL>:8443`
 * HTTPS + XMLRPC, accesible at `https://<OPTIN_MANAGER_URL>:8443/xmlrpc/xmlrpc/`
+
+**Note**: TCP ports shown are for a typical installation.
