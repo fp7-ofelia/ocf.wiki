@@ -2,13 +2,13 @@
 
 ---
 
-1)git clone the ocf github repo in a folder named "foam_repo"
+1)git clone the ocf github repo in a folder named e.g. "foam_repo"
 
 2)git checkout foamintegration
 
 3)cd foam_repo/ocf/
 
-4)you will now see the foam folder if the checkout was successful
+4)you will now see the main foam folder if the checkout was successful
 
 5)now run: sudo install.py
 
