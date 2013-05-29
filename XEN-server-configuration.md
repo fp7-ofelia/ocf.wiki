@@ -127,6 +127,10 @@ Leave this at it is if you don't need to add an specific interface as a bridge o
 ```
 
 ##### ~$ ifconfig -a
+After the reboot you may type this command to check how many interfaces are up and its data.
+
+Note the `peth*` interfaces added by XEN.
+
 ```
 eth0      Link encap:Ethernet  HWaddr 08:00:27:f6:7d:0e  
           inet6 addr: fe80::a00:27ff:fef6:7d0e/64 Scope:Link
