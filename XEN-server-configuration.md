@@ -13,7 +13,7 @@ Example will setup a bridge (eth1.999 in the example) to transparently tag/untag
 ##Requirements
 
 * GNU/Linux physical dedicated Server
-* Following packages are required (Debian-like OSs): 
+* Following packages are required (Debian-based distros): 
   
   `apt-get install xen-linux-system-2.6-xen-amd64 vlan python-libvirt libvirt-dev` 
      
@@ -45,12 +45,6 @@ Example will setup a bridge (eth1.999 in the example) to transparently tag/untag
     (xend-port 8000)
     #...
     (network-script 'network-multi-bridge-vlan')
-    ```
-
-1. Make sure all the scripts under /etc/xen/scripts/ do have execution permission:
-
-    ```
-    chmod +x /etc/xen/scripts/*
     ```
 
 1. Copy `network-bridge-vlan` and `network-multi-bridge-vlan` [2][3] to `/etc/xen/scripts`.
@@ -92,7 +86,114 @@ eth3           8000.00269005dbb7  no           peth3
 ```
 
 
-You should see the bridges defined in `/etc/xen/scripts/network-multi-bridge-vlan`. If something went wrong, and `tmpbridge` or pan0 is appearing, revise the procedure specially concerning permissions in the scripts, `/etc/xen/scripts/network-multi-bridge-vlan` configuration and `/etc/network/interfaces` configuration.
+You should see the bridges defined in `/etc/xen/scripts/network-multi-bridge-vlan`.
+
+### Something went wrong?
+When `tmpbridge` or pan0 appear, revise the procedure specially concerning permissions in the scripts
+* `/etc/xen/scripts/network-multi-bridge-vlan` configuration
+* `/etc/network/interfaces` configuration.
+
+### A sample configuration might shed some light on
+
+But nevertheless note that this is just a configuration suited for some testing needs and may not reflect what you need.
+
+##### /etc/xen/scripts/network-multi-bridge-vlan
+
+Leave this at it is if you don't need to add an specific interface as a bridge other than eth1..3
+
+##### /etc/network/interfaces
+```
+    auto lo
+    iface lo inet loopback
+
+    auto eth0
+
+    auto eth1
+    iface eth1 inet static
+        address 192.168.1.160
+        broadcast 192.168.1.255
+        netmask 255.255.255.0
+
+    auto eth1.999
+    iface eth1.999 inet manual
+
+    auto eth1.1000
+    iface eth1.1000 inet static
+        address 192.168.1.180
+        netmask 255.255.255.0
+        vlan_raw_device eth1
+
+    auto eth2
+```
+
+##### ~$ ifconfig -a
+```
+eth0      Link encap:Ethernet  HWaddr 08:00:27:f6:7d:0e  
+          inet6 addr: fe80::a00:27ff:fef6:7d0e/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:10369 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:689 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:1277854 (1.2 MB)  TX bytes:137424 (137.4 KB)
+
+eth1      Link encap:Ethernet  HWaddr 08:00:27:81:81:b8  
+          inet addr:192.168.1.160  Bcast:192.168.1.255  Mask:255.255.255.0
+          inet6 addr: fe80::a00:27ff:fe81:81b8/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:4667 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:333 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:680901 (680.9 KB)  TX bytes:55933 (55.9 KB)
+
+eth2      Link encap:Ethernet  HWaddr 92:40:0b:20:19:b7  
+          inet6 addr: fe80::9040:bff:fe20:19b7/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:64 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:0 (0.0 B)  TX bytes:8848 (8.8 KB)
+
+eth1.999  Link encap:Ethernet  HWaddr 7e:2f:db:86:2d:e4  
+          inet6 addr: fe80::7c2f:dbff:fe86:2de4/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:64 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:0 (0.0 B)  TX bytes:8364 (8.3 KB)
+
+eth1.1000 Link encap:Ethernet  HWaddr 08:00:27:81:81:b8  
+          inet addr:192.168.1.180  Bcast:0.0.0.0  Mask:255.255.255.0
+          inet6 addr: fe80::a00:27ff:fe81:81b8/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:59 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:0 (0.0 B)  TX bytes:11535 (11.5 KB)
+
+lo        Link encap:Local Loopback  
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:16436  Metric:1
+          RX packets:27 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:27 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:2020 (2.0 KB)  TX bytes:2020 (2.0 KB)
+
+peth2     Link encap:Ethernet  HWaddr 08:00:27:74:95:88  
+          BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:27 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:6198 (6.1 KB)
+
+peth1.999 Link encap:Ethernet  HWaddr 08:00:27:81:81:b8  
+          inet6 addr: fe80::a00:27ff:fe81:81b8/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:33 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:0 (0.0 B)  TX bytes:6264 (6.2 KB)
+```
 
 ##References
 * [1] <http://wiki.xensource.com/xenwiki/XenNet>
