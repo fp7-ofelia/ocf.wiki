@@ -2,12 +2,13 @@
 
 ---
 
-The present document describes how to install the whole OFELIA Control Framework package, including Expedient, Optin manager, VM AM(including XEN agent). 
+The present document describes how to install the whole OFELIA Control Framework package, including Expedient, Opt-in manager, VT AM (including XEN agent). 
 
 ##Requirements
 
 * One (or more) GNU/Linux Debian-based distros
 * One (or more) GNU/Linux Debian-based distros to be virtualized by XEN (Virtualization Manager installations only)
+* FlowVisor 0.8.1 (in any case **must be < 1.0**) to obtain the switches topology (Opt-in Manager installations only)
 * The following packages:
   * Python 2.6
   * Django 1.2.3
@@ -103,4 +104,4 @@ You can use `-f` force flag on OFVER to force installations/upgrades. Take a loo
 
 ##References
 
-* [1] <http://code.google.com/p/pypelib/>
+* [1] <https://github.com/fp7-ofelia/pypelib/wiki/>
