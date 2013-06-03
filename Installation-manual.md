@@ -63,7 +63,7 @@ Note: for non Debian-based distros you shall install components manually since t
     
     When installation starts, ofver will ask if it is an OFELIA project installation or not. Select No (`N`) for non OFELIA testbeds.
 
-    _Note1: When installing the component, you will need to create the certificates for the Certification Authority (CA) first and for the component later. Do not use the same Common Name (CN) for both of them, and make sure that the CN you use in the component later certificate (you can use an IP) is the same you then set in the `SITE_DOMAIN` field in the `localsettings.py` file._
+    _Note1: When installing the component, you will need to create the certificates for the Certification Authority (CA) first and for the server later. Do not use the same Common Name (CN) for both of them, and make sure that the CN you use in the server later certificate (you can use an IP) is the same you then set in the `SITE_DOMAIN` field in the `localsettings.py` file._
 
 
 ##Additional steps per component 
