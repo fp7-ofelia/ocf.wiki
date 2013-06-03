@@ -18,6 +18,22 @@ In addition, MySQL engine _can_ be configured to avoid reverse lookups (it can i
 Remember that this change will only take effect after MySQL engine restarts.
 
 ## Expedient
+#### (v0.5) I have just installed OCF and see that the log error shows that some tables do not exist. 
+If you got an error similar to this:
+```
+DatabaseError: (1146, "Table 'expedient.vt_plugin_xmlrpcserverproxy' doesn't exist")
+```
+it may be that the models from the plugins are not being properly synchronized when the `manage.py syncdb` command is used during the installation.
+
+To solve it type the following:
+```
+# uncomment lines no. 182, 188, 189, 190, that is:
+# ('openflow.plugin', 'vt_plugin', 'vt_plugin.communication', 'openflow.dummyom')
+vim /opt/ofelia/expedient/src/python/expedient/clearinghouse/defaultsettings/django.py
+service apache2 restart
+python manage.py syncdb
+```
+
 #### (v0.3) I get this error: 'AttributeError: 'module' object has no attribute 'XMLField' before getting a fatal error.'
 The XMLField class in Django has been deprecated as of version 1.3. Please install Django 1.2.7 as follows:
 
@@ -56,7 +72,7 @@ See that the configuration file at `optin_manager/src/python/openflow/optin_mana
 #### Requests from the Web UI do not appear as `Requests`. Where are they?
 No, they don't. Requests made through the Expedient plugin can be found in the menu `Administrate Flowspace`->`Add rule` of the Optin Manager Web UI.
 
-## VM AM
+## VT AM
 #### (v0.3) I get a 'SyntaxError' in a settings file
 This is due to an uncommented line in the file `vt_manager/src/python/vt_manager/mySettings.py`.
 Please make sure the following line is commented:
