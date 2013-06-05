@@ -100,7 +100,10 @@ sudo service foam start
 11. if everything went ok you should be able to see foam running: sudo service foam status will return that foam is running
 
 12. now you can use the foamctl tool/cli to control foam, slice-allocation etc.
-for foamctl: just run foamctl and check the available calls. You can use it to set flowvisor-info for your island, etc.
+for foamctl: just run foamctl and check the available calls. You can use it to set flowvisor-info for your island, etc. To access a configuration value: foamctl config:get-value --key ...
+To set a configuration value: foamctl config:set-value --key ... --value ...
+To start with, you need to edit the geni.site-tag value as follows:
+foamctl config:set-value --key geni.site-tag --value fp7-ofelia.eu:ocf
 
 13. for more configuration options: https://openflow.stanford.edu/display/FOAM/Configuration+Options
 
