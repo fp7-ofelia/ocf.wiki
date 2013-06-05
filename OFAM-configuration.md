@@ -116,6 +116,7 @@ SMTP Server:
 From: 
 Reply-To:
 
-**NOTE: Make sure port 3626 is reachable by experimenters (i.e. isn't blocked by network firewalls, iptables, etc).**
+**NOTE: Make sure port 3626 is reachable by experimenters (i.e. isn't blocked by network firewalls, iptables, etc). In case of problems, first check the log files under /opt/foam/log, especially the foam.log. If needed, deletion of the /opt/foam repository and re-installation starting from step 5 will
+fix most major issues (/opt/foam/db backup is strongly recommended beforehand)**
 
 **MAIN FOAM home: https://openflow.stanford.edu/display/FOAM/Home**
