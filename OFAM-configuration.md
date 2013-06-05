@@ -10,7 +10,7 @@
 
 | FLAG | Values | Comments |
 |:-----------|------------:|:------------:|
-| `SITE_DOMAIN`       | String | Expedient host domain name
+| `SITE_DOMAIN`       | String | Opt-in host domain name
 
 ###Root (Island Manager) account information
 | FLAG | Values | Comments |
