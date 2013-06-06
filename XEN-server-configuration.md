@@ -47,7 +47,7 @@ Example will setup a bridge (eth1.999 in the example) to transparently tag/untag
     (network-script 'network-multi-bridge-vlan')
     ```
 
-1. Copy `network-bridge-vlan` and `network-multi-bridge-vlan` [2][3] to `/etc/xen/scripts`.
+1. Copy [`network-bridge-vlan`][3] and [`network-multi-bridge-vlan`][4] to `/etc/xen/scripts`.
 
 1. Grant execution permissions to all scripts under `/etc/xen/scripts`
 
@@ -59,7 +59,7 @@ Example will setup a bridge (eth1.999 in the example) to transparently tag/untag
   * Specify your control (called management in the script) interfaces (eth1.999 in the example).
   * Add your data or experimental interfaces (eth2..ethN in the example).
 
-1. If some of those dom0 interfaces should have an IP, simply edit `/etc/network/interfaces` normally (note that renaming on interfaces according to [1], e.g. eth1->peth1, is applied **after** `/etc/network/interfaces` configuration is set).
+1. If some of those dom0 interfaces should have an IP, simply edit `/etc/network/interfaces` normally (note that [renaming on interfaces][1], e.g. eth1->peth1, is applied **after** `/etc/network/interfaces` configuration is set).
 
 1. [optional] You **can** disable VM state saving/restore at boot time if you desire, by editing file: `/etc/defaults/domains`, and disable `XENDOMAINS_SAVE`, and put false value to `XENDOMAINS_RESTORE`
 
@@ -268,7 +268,9 @@ vif<A>.2   Link encap:Ethernet  HWaddr fe:ff:ff:ff:ff:ff
 * There may be several `vif*` interfaces, but here it is shown only one
 * There may be more interfaces than the ones at `/etc/xen/scripts/network-multi-bridge-vlan`. However, only the interfaces at this script will have its `peth` equivalent after XEN system is rebooted
 
-##References
-* [1] <http://wiki.xensource.com/xenwiki/XenNet>
-* [2] [network-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-bridge-vlan)
-* [3] [network-multi-bridge-vlan](https://github.com/downloads/fp7-ofelia/ocf/network-multi-bridge-vlan)
+If this didn't solve your problem you might be interested in checking [networking examples from XEN website][2].
+
+[1]: http://wiki.xenproject.org/wiki/Xen_Networking
+[2]: http://wiki.xenproject.org/wiki/Host_Configuration/Networking
+[3]: https://github.com/downloads/fp7-ofelia/ocf/network-bridge-vlan
+[4]: https://github.com/downloads/fp7-ofelia/ocf/network-multi-bridge-vlan
