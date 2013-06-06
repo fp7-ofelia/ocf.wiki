@@ -79,12 +79,14 @@ Example will setup a bridge (eth1.999 in the example) to transparently tag/untag
 As root, issue `brctl show` command:
 
 ```
-bridge name    bridge id          STP enabled  interfaces
-eth1.999       8000.00269005db67  no           peth1.999
-eth2           8000.00269005dbe7  no           peth2
-eth3           8000.00269005dbb7  no           peth3
+bridge name         bridge id       STP enabled         interfaces
+eth1.999	8000.00259031a9e3	no		peth1.999
+							vif<A>.0 # More vif* interfaces may follow below
+eth2		8000.00259033b3ff	no		peth2
+							vif<A>.1 # More vif* interfaces may follow below
+eth3		8000.00259033b3fe	no		peth3
+							vif<A>.2 # More vif* interfaces may follow below
 ```
-
 
 You should see the bridges defined in `/etc/xen/scripts/network-multi-bridge-vlan`.
 
@@ -103,27 +105,29 @@ Leave this at it is if you don't need to add an specific interface as a bridge o
 
 ##### /etc/network/interfaces
 ```
-    auto lo
-    iface lo inet loopback
+# This file describes the network interfaces available on your system
+# and how to activate them. For more information, see interfaces(5).
 
-    auto eth0
+# The loopback network interface
+auto lo
+iface lo inet loopback
 
-    auto eth1
-    iface eth1 inet static
-        address 192.168.1.160
-        broadcast 192.168.1.255
-        netmask 255.255.255.0
+# The primary network interface
+allow-hotplug eth0
+iface eth0 inet dhcp
 
-    auto eth1.999
-    iface eth1.999 inet manual
+auto eth1
+auto eth2
+auto eth3
 
-    auto eth1.1000
-    iface eth1.1000 inet static
-        address 192.168.1.180
-        netmask 255.255.255.0
+auto eth1.999
+iface eth1.999 inet manual
+
+auto eth1.1000
+iface eth1.1000 inet static
+        address www.xxx.yyy.zzz # Set your own IP
+        netmask www3.xxx3.yyy3.zzz3 # Set your own network mask
         vlan_raw_device eth1
-
-    auto eth2
 ```
 
 ##### ~$ ifconfig -a
@@ -132,72 +136,137 @@ After the reboot you may type this command to check how many interfaces are up a
 Note the `peth*` interfaces added by XEN.
 
 ```
-eth0      Link encap:Ethernet  HWaddr 08:00:27:f6:7d:0e  
-          inet6 addr: fe80::a00:27ff:fef6:7d0e/64 Scope:Link
+eth0      Link encap:Ethernet  HWaddr 00:25:90:31:a9:e2  
+          inet addr:aaa.bbb.ccc.ddd  Bcast:aaa2.bbb2.ccc2.ddd2  Mask:aaa3.bbb3.ccc3.ddd3
+          inet6 addr: fe80::225:90ff:fe31:a9e2/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:10369 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:689 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:9360735 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:13516181 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:1000 
-          RX bytes:1277854 (1.2 MB)  TX bytes:137424 (137.4 KB)
+          RX bytes:2031758077 (1.8 GiB)  TX bytes:19308060049 (17.9 GiB)
+          Interrupt:16 Memory:fbce0000-fbd00000 
 
-eth1      Link encap:Ethernet  HWaddr 08:00:27:81:81:b8  
-          inet addr:192.168.1.160  Bcast:192.168.1.255  Mask:255.255.255.0
-          inet6 addr: fe80::a00:27ff:fe81:81b8/64 Scope:Link
+eth1      Link encap:Ethernet  HWaddr 00:25:90:31:a9:e3  
+          inet6 addr: fe80::225:90ff:fe31:a9e3/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:4667 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:333 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:59604947 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:54030695 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:1000 
-          RX bytes:680901 (680.9 KB)  TX bytes:55933 (55.9 KB)
+          RX bytes:6285647485 (5.8 GiB)  TX bytes:5648916109 (5.2 GiB)
+          Interrupt:17 Memory:fbde0000-fbe00000 
 
-eth2      Link encap:Ethernet  HWaddr 92:40:0b:20:19:b7  
-          inet6 addr: fe80::9040:bff:fe20:19b7/64 Scope:Link
+eth2      Link encap:Ethernet  HWaddr 00:25:90:33:b3:ff  
+          inet6 addr: fe80::225:90ff:fe33:b3ff/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:64 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:979069 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:6 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:0 (0.0 B)  TX bytes:8848 (8.8 KB)
+          RX bytes:83604043 (79.7 MiB)  TX bytes:468 (468.0 B)
 
-eth1.999  Link encap:Ethernet  HWaddr 7e:2f:db:86:2d:e4  
-          inet6 addr: fe80::7c2f:dbff:fe86:2de4/64 Scope:Link
+eth3      Link encap:Ethernet  HWaddr 00:25:90:33:b3:fe  
+          inet6 addr: fe80::225:90ff:fe33:b3fe/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:64 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:973969 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:6 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:0 (0.0 B)  TX bytes:8364 (8.3 KB)
+          RX bytes:82536874 (78.7 MiB)  TX bytes:468 (468.0 B)
 
-eth1.1000 Link encap:Ethernet  HWaddr 08:00:27:81:81:b8  
-          inet addr:192.168.1.180  Bcast:0.0.0.0  Mask:255.255.255.0
-          inet6 addr: fe80::a00:27ff:fe81:81b8/64 Scope:Link
-          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+eth4      Link encap:Ethernet  HWaddr 00:25:90:33:b3:fd  
+          BROADCAST MULTICAST  MTU:1500  Metric:1
           RX packets:0 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:59 errors:0 dropped:0 overruns:0 carrier:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+          Memory:fad60000-fad80000 
+
+eth5      Link encap:Ethernet  HWaddr 00:25:90:33:b3:fc  
+          BROADCAST MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+          Memory:fade0000-fae00000 
+
+eth1.999  Link encap:Ethernet  HWaddr 00:25:90:31:a9:e3  
+          inet6 addr: fe80::225:90ff:fe31:a9e3/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:16456594 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:6 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:0 (0.0 B)  TX bytes:11535 (11.5 KB)
+          RX bytes:691796579 (659.7 MiB)  TX bytes:468 (468.0 B)
+
+eth1.1000 Link encap:Ethernet  HWaddr 00:25:90:31:a9:e3  
+          inet addr:www.xxx.yyy.zzz  Bcast:www2.xxx2.yyy2.zzz2  Mask:www3.xxx3.yyy3.zzz3
+          inet6 addr: fe80::225:90ff:fe31:a9e3/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:92008 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:48930 errors:0 dropped:3 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:26617770 (25.3 MiB)  TX bytes:8756491 (8.3 MiB)
 
 lo        Link encap:Local Loopback  
           inet addr:127.0.0.1  Mask:255.0.0.0
           inet6 addr: ::1/128 Scope:Host
           UP LOOPBACK RUNNING  MTU:16436  Metric:1
-          RX packets:27 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:27 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:2207 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:2207 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:2020 (2.0 KB)  TX bytes:2020 (2.0 KB)
+          RX bytes:205580 (200.7 KiB)  TX bytes:205580 (200.7 KiB)
 
-peth2     Link encap:Ethernet  HWaddr 08:00:27:74:95:88  
-          BROADCAST MULTICAST  MTU:1500  Metric:1
-          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:27 errors:0 dropped:0 overruns:0 carrier:0
+peth2     Link encap:Ethernet  HWaddr 00:25:90:33:b3:ff  
+          inet6 addr: fe80::225:90ff:fe33:b3ff/64 Scope:Link
+          UP BROADCAST RUNNING PROMISC MULTICAST  MTU:1500  Metric:1
+          RX packets:979068 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:12 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:1000 
-          RX bytes:0 (0.0 B)  TX bytes:6198 (6.1 KB)
+          RX bytes:97310918 (92.8 MiB)  TX bytes:936 (936.0 B)
+          Memory:fae60000-fae80000 
 
-peth1.999 Link encap:Ethernet  HWaddr 08:00:27:81:81:b8  
-          inet6 addr: fe80::a00:27ff:fe81:81b8/64 Scope:Link
-          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:33 errors:0 dropped:0 overruns:0 carrier:0
+peth3     Link encap:Ethernet  HWaddr 00:25:90:33:b3:fe  
+          inet6 addr: fe80::225:90ff:fe33:b3fe/64 Scope:Link
+          UP BROADCAST RUNNING PROMISC MULTICAST  MTU:1500  Metric:1
+          RX packets:1026888 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:105 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:102890458 (98.1 MiB)  TX bytes:15478 (15.1 KiB)
+          Memory:faee0000-faf00000 
+
+peth1.999 Link encap:Ethernet  HWaddr 00:25:90:31:a9:e3  
+          inet6 addr: fe80::225:90ff:fe31:a9e3/64 Scope:Link
+          UP BROADCAST RUNNING PROMISC MULTICAST  MTU:1500  Metric:1
+          RX packets:59512939 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:53939858 errors:0 dropped:3 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:0 (0.0 B)  TX bytes:6264 (6.2 KB)
+          RX bytes:5424560457 (5.0 GiB)  TX bytes:5637142278 (5.2 GiB)
+
+vif<A>.0   Link encap:Ethernet  HWaddr fe:ff:ff:ff:ff:ff  
+          inet6 addr: fe80::fcff:ffff:feff:ffff/64 Scope:Link
+          UP BROADCAST RUNNING PROMISC MULTICAST  MTU:1500  Metric:1
+          RX packets:43231611 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:39090744 errors:0 dropped:15 overruns:0 carrier:0
+          collisions:0 txqueuelen:32 
+          RX bytes:4212713774 (3.9 GiB)  TX bytes:4109200072 (3.8 GiB)
+
+vif<A>.1   Link encap:Ethernet  HWaddr fe:ff:ff:ff:ff:ff  
+          inet6 addr: fe80::fcff:ffff:feff:ffff/64 Scope:Link
+          UP BROADCAST RUNNING PROMISC MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:61 errors:0 dropped:921208 overruns:0 carrier:0
+          collisions:0 txqueuelen:32 
+          RX bytes:0 (0.0 B)  TX bytes:8112 (7.9 KiB)
+
+vif<A>.2   Link encap:Ethernet  HWaddr fe:ff:ff:ff:ff:ff  
+          inet6 addr: fe80::fcff:ffff:feff:ffff/64 Scope:Link
+          UP BROADCAST RUNNING PROMISC MULTICAST  MTU:1500  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:61 errors:0 dropped:921153 overruns:0 carrier:0
+          collisions:0 txqueuelen:32 
+          RX bytes:0 (0.0 B)  TX bytes:8262 (8.0 KiB)
 ```
+
+####**Important notes on ifconfig**
+* There may be several `vif*` interfaces, but here it is shown only one
+* There may be more interfaces than the ones at `/etc/xen/scripts/network-multi-bridge-vlan`. However, only the interfaces at this script will have its `peth` equivalent after XEN system is rebooted
 
 ##References
 * [1] <http://wiki.xensource.com/xenwiki/XenNet>
