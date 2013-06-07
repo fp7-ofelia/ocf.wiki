@@ -88,7 +88,10 @@ eth3		8000.00259033b3fe	no		peth3
 							vif<A>.2 # More vif* interfaces may follow below
 ```
 
-You should see the bridges defined in `/etc/xen/scripts/network-multi-bridge-vlan`.
+####**Important notes on `brctl show`**
+* You should see the bridges defined in `/etc/xen/scripts/network-multi-bridge-vlan`
+* Each bridge shall have as many `vif<A>.N` interfaces as the number of defined bridges (N = 0..#bridges-1)
+* XEN will generate one physical interface per bridge after system reboot
 
 ### Something went wrong?
 When `tmpbridge` or pan0 appear, revise the procedure specially concerning permissions in the scripts
@@ -264,9 +267,8 @@ vif<A>.2   Link encap:Ethernet  HWaddr fe:ff:ff:ff:ff:ff
           RX bytes:0 (0.0 B)  TX bytes:8262 (8.0 KiB)
 ```
 
-####**Important notes on ifconfig**
-* There may be several `vif*` interfaces, but here it is shown only one
-* There may be more interfaces than the ones at `/etc/xen/scripts/network-multi-bridge-vlan`. However, only the interfaces at this script will have its `peth` equivalent after XEN system is rebooted
+####**Important notes on `ifconfig -a`**
+* There may be several `vif<A>.N` interfaces, as many as the ones shown at `brctl show`
 
 If this didn't solve your problem you might be interested in checking [networking examples from XEN website][2].
 
