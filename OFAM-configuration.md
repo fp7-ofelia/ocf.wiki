@@ -61,7 +61,7 @@ First of all, thanks to Nick Bastin for gracefully supplying the base for this o
 
 2. git checkout foamintegration
 
-3. cd foam_repo/ocf/
+3. cd foam_repo/ocf/foam
 
 4. you will now see the main foam folder if the checkout was successful
 
@@ -97,7 +97,7 @@ if everything went ok you should see a foam folder under the /opt directory.
 sudo service nginx start (if not already running)
 sudo service foam start
 
-11. if everything went ok you should be able to see foam running: sudo service foam status will return that foam is running
+11. if everything went ok you should be able to see foam running: sudo service foam status will return that foam is running. Foam should be installed by now under the /opt/foam repository.
 
 12. now you can use the foamctl tool/cli to control foam, slice-allocation etc.
 for foamctl: just run foamctl and check the available calls. You can use it to set flowvisor-info for your island, etc. To access a configuration value: foamctl config:get-value --key ...
@@ -120,3 +120,11 @@ Reply-To:
 fix most major issues (/opt/foam/db backup is strongly recommended beforehand)**
 
 **MAIN FOAM home: https://openflow.stanford.edu/display/FOAM/Home**
+
+### GUI procedures
+
+#### Configuring connection with Expedient
+
+TBA (the procedure does not significantly differ from the classic Expedient-Optin AM interaction,
+since only the new credentials need to be put on the Expedient AM management page and the new URL needs
+to be configured)) 
