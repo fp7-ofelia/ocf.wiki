@@ -21,9 +21,9 @@ The communication between Expedient, the plugins and their corresponding AM is a
     ------------------------------------------------------          
           |                |                   | <----------- [1] calls to each AM plugin method 
           v                v                   v                  (get_ui_data) to retrieve data
-    --------------   ---------------    ------------------
-    | plugin<vt> |   | plugin <of> |    | plugin <yours> |
-    --------------   ---------------     -----------------
+    ---------------  ---------------    ------------------
+    | plugin <vt> |  | plugin <of> |    | plugin <yours> |
+    ---------------  ---------------    ------------------
           ^                ^                   ^
           |                |                   | <----------- [2] each AM returns nodes and links   
      ------------     ------------        -------------           through its internal implementation
@@ -39,9 +39,9 @@ The communication between Expedient, the plugins and their corresponding AM is a
 
 ### Folder location
 
-Folder must be placed under /opt/ofelia/expedient/src/python/plugins/
+Folder must be placed under `/opt/ofelia/expedient/src/python/plugins/`
 
-The folder's name will be used to designate the plugin name.
+The name of this folder will be used to designate the plugin.
 
 ### Folder structure
 
