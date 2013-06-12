@@ -185,40 +185,64 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
    Output should be similar to:
 ```
    Creating tables ...
-   Creating table sample_resource_xmlrpcserverproxy
    Creating table sample_resource_sampleresource_connections
    Creating table sample_resource_sampleresource
    Creating table sample_resource_sampleresourceaggregate
-   Adding baseline version for new models
+   Creating table sample_resource_xmlrpcserverproxy
    Installing custom SQL ...
    Installing indexes ...
    No fixtures found.
 ```
-3. Go to the SR AM folder and start the server:
+3. Restart Apache
+4. Go to the SR AM folder and start the server:
 ```
    cd /opt/ofelia/sr_manager/src/
    python server.py
 ```
     *Note: if by any chance you do use Python2.7 and find that your server crashed along with an error like `TypeError: shutdown() takes exactly 0 arguments (1 given)`, the werkzeug library needs to be fixed ([see AMsoil wiki](https://github.com/fp7-ofelia/AMsoil/wiki/Installation#configuration)).*
 
-    Go into `/usr/lib/python2.7/SocketServer.py` and change code around line 459 to the following:
+    Go into `/usr/lib/python2.7/SocketServer.py` and add the following below line 461:
   ```
-     try:
-         request.shutdown(socket.SHUT_WR)
-     except socket.error:
-         pass
-     except TypeError: # << add this
-         request.shutdown() # << add this
+        except TypeError: # << add this
+            pass # << add this
   ```
 
-4. Create a SampleResource aggregate in Expedient, add id to a project and then to a slice inside. You should find now five "sensors" conforming a pentagon-shaped topology
+    Resulting method will be as follows:
+  ```
+    def shutdown_request(self, request):
+        """Called to shutdown and close an individual request."""
+        try:
+            #explicitly shutdown.  socket.close() merely releases
+            #the socket and waits for GC to perform the actual close.
+            request.shutdown(socket.SHUT_WR)
+        except socket.error:
+            pass #some platforms may raise ENOTCONN here
+        except TypeError: # << add this
+            pass # << add this
+        self.close_request(request)
+  ```
+5. Create an aggregate manager with type `SampleResource` in Expedient. E.g.:
+```
+Name:			SR AM
+Description:		SampleResource Aggregate Manager
+Geographic Location:	Barcelona
+Sync resources?:	x
+Server URL:		https://<IP_OR_DOMAIN>:9445 # Default port in sr_manager/src/mySettings.py
+```
+6. Add this AM to a project and then to some slice within. You should find now five "sensors" conforming a pentagon-shaped topology
 
 ### How to disable it
 
-1. Delete any AM of the "SampleResource" type (via the Expedient welcome page, in the AM list). This shall delete also any SampleResource associated to it
+1. Delete any AM of the `SampleResource` type (via the Expedient welcome page, in the AM list). This shall delete every AM and also any SampleResource associated to it
 2. Stop the SR AM server
-3. Synchronize database (to remove *future* stale tables)
-4. Move the code back into their corresponding folders, under `/opt/ofelia/expedient/doc/plugins/samples/`
+3. **If you do not want to want to completely remove data for this plugin/<em>application</em> jump this step**. Otherwise type the following:
+```
+   cd /opt/ofelia/expedient/src/python/expedient/clearinghouse
+   python manage.py sqlclear sample_resource
+```
+and execute the code returned inside your MySQL engine to drop the corresponding tables
+5. Move the code back into their corresponding folders, under `/opt/ofelia/expedient/doc/plugins/samples/`
+6. Restart Apache
 
 *Note: if you do not follow the previous steps __before__ moving the sample plugin code you may find that the AM list in the Expedient welcome page is not loading. If so, place the code back in the plugin folder and follow these steps.*
 
