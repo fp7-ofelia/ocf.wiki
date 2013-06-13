@@ -235,12 +235,12 @@ Server URL:		https://<IP_OR_DOMAIN>:9445 # Default port in sr_manager/src/mySett
 
 1. Delete any AM of the `SampleResource` type (via the Expedient welcome page, in the AM list). This shall delete every AM and also any SampleResource associated to it
 2. Stop the SR AM server
-3. **If you do not want to want to completely remove data for this plugin/<em>application</em> jump this step**. Otherwise type the following:
+3. **If you do not want to completely remove data for this plugin/<em>application</em> jump this step**. Otherwise type the following:
 ```
    cd /opt/ofelia/expedient/src/python/expedient/clearinghouse
    python manage.py sqlclear sample_resource
 ```
-and execute the code returned inside your MySQL engine to drop the corresponding tables
+and execute the code returned inside your MySQL engine to drop the corresponding tables.
 5. Move the code back into their corresponding folders, under `/opt/ofelia/expedient/doc/plugins/samples/`
 6. Restart Apache
 
