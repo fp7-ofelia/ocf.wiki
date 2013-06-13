@@ -252,5 +252,15 @@ and execute the code returned inside your MySQL engine to drop the corresponding
 
 You might still have the old plugins (`openflow`, `vt_plugin`) under `/opt/ofelia/expedient/src/python`. Backup these into another directory or delete them, as you wish. Then reload Apache and try again.
 
+#### Errors: `'str' object has no attribute '_meta'`, `KeyError: 'request'`
+
+There is an Aggregate Manager that couldn't be removed from the MySQL database. Enter your MySQL engine and type the following (or look for it yourself) in order to delete the *stale* Aggregate Manager:
+
+```
+use expedient;
+select id from aggregate_aggregate where leaf_name = 'SampleResourceAggregate';
+delete from aggregate_aggregate where id = <previous_id>; # Type here the ID obtained previously
+```
+
 [1]: https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/expedient/src/python/expedient/common/utils/plugins/resources/node.py
 [2]: https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/expedient/src/python/expedient/common/utils/plugins/resources/link.py
