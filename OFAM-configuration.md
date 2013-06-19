@@ -155,6 +155,8 @@ These pages may be useful:
 
 ### GUI procedures - Configuring connection between FOAM and Expedient
 
+0. Make sure that nginx and foam are running properly.
+
 1. First, edit the `UNALLOWED VLANS` list under `/opt/foam/lib/foam/ofeliasettings/vlanset.py`, and put there (in the form of a list) the vlans that are not allowed at your installation site.
 
 2. On the main expedient administrative page, add a new Aggregate Manager of type OpenFlow, and on the consequent edit page supply its name, description, geographic location (attention: AMs within the same island must share the exact same location), whether the agregate is available or not, the username (default=foamadmin), FOAM's password, the FOAM API URL (e.g. `https://localhost:3626/core/legacyexpedientapi/xmlrpc/`), and disable the verify certs option. Then update the OFAM.
