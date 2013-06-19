@@ -51,22 +51,32 @@ If properly configured, Opt-in manager will send an email to the Root email once
 
 ---
 
-#development OFAM (FOAM)
+# Development OFAM (FOAM)
 First of all, thanks to Nick Bastin for gracefully supplying the base for this open-source OpenFlow Aggregate Manager. For info regarding the specific FOAM version that is developed for OFELIA, please contact me (Vasileios Kotronis). In the case of errors/omissions in this guide I take full responsibility and welcome your feedback for improving further.
 
-**Installation and Configuration of the development FOAM component**
+**Installation and configuration of the development FOAM component**
 
-1. `git clone` the OCF GitHub repo in a folder named e.g. "foam_repo"
+1. Clone the OCF GitHub repo in a folder named e.g. "foam_repo":
+```
+git clone git://github.com/fp7-ofelia/ocf.git foam_repo
+```
 
-2. `git checkout foamintegration`
+2. Choose the FOAM branch and move into the code
+```
+cd foam_repo
+git checkout foamintegration
+```
 
-3. `cd foam_repo/ocf/foam`
+  You will now see the main FOAM folder if the checkout was successful
+  ```
+cd foam
+  ```
 
-4. You will now see the main FOAM folder if the checkout was successful
-
-5. Now run `sudo install.py`
-
-6. Agree to install FOAM without verification:
+3. Install FOAM:
+```
+sudo python install.py
+```
+And agree ('y') to install required packages without verification:
 ```
 Reading package lists... Done
 Building dependency tree       
@@ -82,39 +92,48 @@ Need to get 1,550kB of archives.
 After this operation, 5,444kB of additional disk space will be used.
 Do you want to continue [Y/n]? 
 WARNING: The following packages cannot be authenticated!
-  foam
+foam
 Install these packages without verification [y/N]? y
 ```
-If everything went ok you should see the FOAM folder under `/opt`.
+    If everything went OK you should see the FOAM folder under `/opt`.
+    Otherwise make sure you install previously the required packages.
 
-7. Download the following root certificates and/or ant other you might need and place them all under `/opt/foam/etc/gcf-ca-certs/`:
+4. Download the following root certificates and/or ant other you might need and place them all under `/opt/foam/etc/gcf-ca-certs/`:
 ```
 sudo wget http://www.pgeni.gpolab.bbn.com/ca-cert/pgeni.gpolab.bbn.com.pem -O /opt/foam/etc/gcf-ca-certs/pgeni.gpolab.bbn.com.pem
 ```
 
-8. `sudo foamctl admin:bundle-certs`
-
-9. `sudo rm /etc/nginx/sites-enabled/default`
-
-10. Start the services
+5. Rebuild the nginx CA cert bundle:
 ```
-sudo service nginx start (if not already running)
+sudo foamctl admin:bundle-certs
+```
+
+6. Remove the following symlink:
+```
+sudo rm /etc/nginx/sites-enabled/default
+```
+
+7. Start the services
+```
+sudo service nginx start # (if not already running)
 sudo service foam start
 ```
 
-11. If everything went ok you should be able to:
-    * See FOAM running (`sudo service foam status`)
+8. If everything went OK you should be able to:
+    * See FOAM running: `sudo service foam status`
     * See it installed by now under `/opt/foam`
 
-12. Now you can use the foamctl `tool/cli` to control foam, slice-allocation etc.
-  * For foamctl: just run `foamctl` and check the available calls. You can use it to set flowvisor-info for your island, etc.
-  * To access a configuration value: `foamctl config:get-value --key ...`
-  * To set a configuration value: `foamctl config:set-value --key ... --value ...`
-  * To start with, you need to edit the geni.site-tag value as follows: `foamctl config:set-value --key geni.site-tag --value fp7-ofelia.eu:ocf`
+9. Now you can use the foamctl tool/cli to control FOAM, slice-allocation etc.
+  * For FOAM control: just run `foamctl` and check the available calls.
+  * Some commands allow to access and set configuration values:
+      * You can use it to set FlowVisor info for your island (`foamctl config:set-flowvisor-info`), etc
+      * To get a configuration value: `foamctl config:get-value --key ...`
+      * To set a configuration value: `foamctl config:set-value --key ... --value ...`
+  * **NOTE**: to start with, you need to edit the geni.site-tag value as follows: `foamctl config:set-value --key geni.site-tag --value fp7-ofelia.eu:ocf`
 
-13. For more configuration options see https://openflow.stanford.edu/display/FOAM/Configuration+Options
+10. For more configuration options see https://openflow.stanford.edu/display/FOAM/Configuration+Options
 
-14. [Optional] Setup email configuration: note that you don't have to set a value for _Reply-To:_ unless you want it to be different from the _From: address_ for some reason
+11. [Optional] Setup email configuration: note that you don't have to set a value for _Reply-To:_ unless you want it to be different from the _From: address_ for some reason
 ```
 foamctl config:setup-email
 Password: <admin password> 
