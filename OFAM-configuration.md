@@ -153,7 +153,7 @@ These pages may be useful:
 * FOAM FAQ: https://openflow.stanford.edu/display/FOAM/FAQ
 * The default FOAM installation: https://openflow.stanford.edu/pages/viewpage.action?pageId=7045226
 
-### GUI procedures - Configuring connection with Expedient
+### GUI procedures - Configuring connection between FOAM and Expedient
 
 1. First, edit the `UNALLOWED VLANS` list under `/opt/foam/lib/foam/ofeliasettings/vlanset.py`, and put there (in the form of a list) the vlans that are not allowed at your installation site.
 
