@@ -142,8 +142,7 @@ From:
 Reply-To:
 ```
 
-11. **Note**: make sure port 3626 is reachable by experimenters (i.e. isn't blocked by network firewalls, iptables, etc). In case of problems, first check the log files under `/opt/foam/log`, especially the `foam.log`. If needed, deletion of the `/opt/foam` repository and re-installation starting from step 5 will
-fix most major issues (`/opt/foam/db backup` is strongly recommended beforehand)
+11. **Note**: make sure port 3626 is reachable by experimenters (i.e. isn't blocked by network firewalls, iptables, etc). In case of problems, first check the log files under `/opt/foam/log`, especially the `foam.log`. If needed, deletion of the `/opt/foam` repository and re-installation starting from step 3 (after pulling  the latest git bug-fixes) will fix most major issues (backup of `/opt/foam/db` is strongly recommended beforehand).
 
 #### Want to know more about FOAM?
 
