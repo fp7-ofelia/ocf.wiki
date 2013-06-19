@@ -131,6 +131,7 @@ sudo service foam start
       * To get a configuration value: `foamctl config:get-value --key ...`
       * To set a configuration value: `foamctl config:set-value --key ... --value ...`
   * **Note**: to start with, you need to edit the geni.site-tag value as follows: `foamctl config:set-value --key geni.site-tag --value fp7-ofelia.eu:ocf`
+  * In case you are not sure about the arguments you can supply to foamctl command, please check the native script at `/usr/local/bin/foamctl`
 
 10. [Optional] Setup email configuration: note that you don't have to set a value for _Reply-To:_ unless you want it to be different from the _From: address_ for some reason
 ```
@@ -152,10 +153,13 @@ These pages may be useful:
 * FOAM FAQ: https://openflow.stanford.edu/display/FOAM/FAQ
 * The default FOAM installation: https://openflow.stanford.edu/pages/viewpage.action?pageId=7045226
 
-### GUI procedures
+### GUI procedures - Configuring connection with Expedient
 
-#### Configuring connection with Expedient
+1. First, edit the `UNALLOWED VLANS` list under `/opt/foam/lib/foam/ofeliasettings/vlanset.py`, and put there (in the form of a list) the vlans that are not allowed at your installation site.
 
-TBA: the procedure does not significantly differ from the classic Expedient <-> Opt-in AM interaction,
-since only the new credentials need to be put on the Expedient AM management page and the new URL needs
-to be configured.
+2. On the main expedient administrative page, add a new Aggregate Manager of type OpenFlow, and on the consequent edit page supply its name, description, geographic location (attention: AMs within the same island must share the exact same location), whether the agregate is available or not, the username (default=foamadmin), FOAM's password, the FOAM API URL (e.g. `https://localhost:3626/core/legacyexpedientapi/xmlrpc/'), and disable the verify certs option. Then update the OFAM.
+
+3. Now your users can add the FOAM OFAM in their projects and slices and use it to reserve OpenFlow resources. Creating, starting, updating, stopping and deleting slice functions have been tested in virtual testing environments. Using foamctl, you (the admin) can see these slices, approve or reject them and many other things. Right now, the old optin manager's functionality can be handled by OFAM, except for VLAN admin stamping (the OFELIA team will check if and how this should be implemented). Mail notifications are also enabled.
+Lastly, regarding the OpenFlow network topology callback, due to issues with FlowVisor the simplest thing to do for now as an admin is to periodically update your FOAM instance (this will pull the most recent topology that FlowVisor sees and will update the Expedient slice visualization page). The OFELIA team will look for a way around the async topology callback notification issue.
+
+4. More options for admins to handle slices will be added on demand. For more clarifications, stay tuned or feel free to contact me (kotronis@tik.ee.ethz.ch).
