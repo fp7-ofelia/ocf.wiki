@@ -54,7 +54,7 @@ If properly configured, Opt-in manager will send an email to the Root email once
 # Development OFAM (FOAM)
 First of all, thanks to Nick Bastin for gracefully supplying the base for this open-source OpenFlow Aggregate Manager. For info regarding the specific FOAM version that is developed for OFELIA, please contact me (Vasileios Kotronis). In the case of errors/omissions in this guide I take full responsibility and welcome your feedback for improving further.
 
-**Installation and configuration of the development FOAM component**
+### Installation and configuration of the development FOAM component
 
 1. Clone the OCF GitHub repo in a folder named e.g. "foam_repo":
 ```
@@ -108,7 +108,7 @@ sudo wget http://www.pgeni.gpolab.bbn.com/ca-cert/pgeni.gpolab.bbn.com.pem -O /o
 sudo foamctl admin:bundle-certs
 ```
 
-6. Remove the following symlink:
+6. Remove the symlink to the default nginx site (if you're not running it intentionally):
 ```
 sudo rm /etc/nginx/sites-enabled/default
 ```
@@ -125,15 +125,14 @@ sudo service foam start
 
 9. Now you can use the foamctl tool/cli to control FOAM, slice-allocation etc.
   * For FOAM control: just run `foamctl` and check the available calls.
+      * **Note**: default password is _admin_
   * Some commands allow to access and set configuration values:
       * You can use it to set FlowVisor info for your island (`foamctl config:set-flowvisor-info`), etc
       * To get a configuration value: `foamctl config:get-value --key ...`
       * To set a configuration value: `foamctl config:set-value --key ... --value ...`
-  * **NOTE**: to start with, you need to edit the geni.site-tag value as follows: `foamctl config:set-value --key geni.site-tag --value fp7-ofelia.eu:ocf`
+  * **Note**: to start with, you need to edit the geni.site-tag value as follows: `foamctl config:set-value --key geni.site-tag --value fp7-ofelia.eu:ocf`
 
-10. For more configuration options see https://openflow.stanford.edu/display/FOAM/Configuration+Options
-
-11. [Optional] Setup email configuration: note that you don't have to set a value for _Reply-To:_ unless you want it to be different from the _From: address_ for some reason
+10. [Optional] Setup email configuration: note that you don't have to set a value for _Reply-To:_ unless you want it to be different from the _From: address_ for some reason
 ```
 foamctl config:setup-email
 Password: <admin password> 
@@ -143,10 +142,16 @@ From:
 Reply-To:
 ```
 
-**NOTE:** Make sure port 3626 is reachable by experimenters (i.e. isn't blocked by network firewalls, iptables, etc). In case of problems, first check the log files under `/opt/foam/log`, especially the `foam.log`. If needed, deletion of the `/opt/foam` repository and re-installation starting from step 5 will
+11. **Note**: make sure port 3626 is reachable by experimenters (i.e. isn't blocked by network firewalls, iptables, etc). In case of problems, first check the log files under `/opt/foam/log`, especially the `foam.log`. If needed, deletion of the `/opt/foam` repository and re-installation starting from step 5 will
 fix most major issues (`/opt/foam/db backup` is strongly recommended beforehand)
 
-**MAIN FOAM home:** https://openflow.stanford.edu/display/FOAM/Home
+#### Want to know more about FOAM?
+
+These pages may be useful:
+* MAIN FOAM home: https://openflow.stanford.edu/display/FOAM/Home
+* For more configuration options: https://openflow.stanford.edu/display/FOAM/Configuration+Options
+* FOAM FAQ: https://openflow.stanford.edu/display/FOAM/FAQ
+* The default FOAM installation: https://openflow.stanford.edu/pages/viewpage.action?pageId=7045226
 
 ### GUI procedures
 
