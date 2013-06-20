@@ -56,18 +56,22 @@ First of all, thanks to Nick Bastin for gracefully supplying the base for this o
 
 ### Installation and configuration of the development FOAM component
 
-1. Clone the OCF GitHub repo in a folder named e.g. "foam_repo":
+1. Clone the OCF GitHub repo in a folder named e.g. "foam_git_repo":
 ```
-git clone git://github.com/fp7-ofelia/ocf.git foam_repo
+git clone git://github.com/fp7-ofelia/ocf.git foam_git_repo
 ```
 
 2. Choose the FOAM branch and move into the code
 ```
-cd foam_repo
+cd foam_git_repo
 git checkout foamintegration
 ```
+Note: this is the git repo copy with the most recent version of FOAM.
+In case something changes, pulling the alteration from git here and copying them
+to the main foam working folder (under /opt/foam) or simply reinstalling the software
+will suffice.
 
-  You will now see the main FOAM folder if the checkout was successful
+  You will now see the main FOAM folder if the git checkout was successful
   ```
 cd foam
   ```
@@ -121,17 +125,17 @@ sudo service foam start
 
 8. If everything went OK you should be able to:
     * See FOAM running: `sudo service foam status`
-    * See it installed by now under `/opt/foam`
+    * See it installed by now under `/opt/foam` (main working folder for FOAM)
 
 9. Now you can use the foamctl tool/cli to control FOAM, slice-allocation etc.
   * For FOAM control: just run `foamctl` and check the available calls.
       * **Note**: default password is _admin_
-  * Some commands allow to access and set configuration values:
-      * You can use it to set FlowVisor info for your island (`foamctl config:set-flowvisor-info`), etc
-      * To get a configuration value: `foamctl config:get-value --key ...`
-      * To set a configuration value: `foamctl config:set-value --key ... --value ...`
-  * **Note**: to start with, you need to edit the geni.site-tag value as follows: `foamctl config:set-value --key geni.site-tag --value fp7-ofelia.eu:ocf`
-  * In case you are not sure about the arguments you can supply to foamctl command, please check the native script at `/usr/local/bin/foamctl`
+  * The following commands allow to access and set configuration values and are needed to begin working :
+      * Set FlowVisor info for your island (`foamctl config:set-flowvisor-info`). First make sure that FlowVisor is running, this is needed so that you can use the FlowVisor methods (like ping) later.
+      * In general, to get a configuration value: `foamctl config:get-value --key ...`
+      * In general, to set a configuration value: `foamctl config:set-value --key ... --value ...`
+      * Next, edit the geni.site-tag value as follows: `foamctl config:set-value --key geni.site-tag --value fp7-ofelia.eu:ocf`
+  * In case you are not sure about the arguments you can supply to each foamctl command, please check the native script at `/usr/local/bin/foamctl`
 
 10. [Optional] Setup email configuration: note that you don't have to set a value for _Reply-To:_ unless you want it to be different from the _From: address_ for some reason
 ```
