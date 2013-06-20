@@ -131,9 +131,11 @@ sudo service foam start
   * For FOAM control: just run `foamctl` and check the available calls.
       * **Note**: default password is _admin_
   * The following commands allow to access and set configuration values and are needed to begin working :
-      * Set FlowVisor info for your island (`foamctl config:set-flowvisor-info`). First make sure that FlowVisor is running, this is needed so that you can use the FlowVisor methods (like ping) later.
       * In general, to get a configuration value: `foamctl config:get-value --key ...`
       * In general, to set a configuration value: `foamctl config:set-value --key ... --value ...`
+      * To start with, set FlowVisor info for your island (`foamctl config:set-flowvisor-info`). First make sure that FlowVisor is running, this is needed so that you can use the FlowVisor methods (like ping) later.
+The cli will ask the hostname (e.g. localhost), XML port (default=8080) and JSON port (default=8081) that FlowVisor listens to. For the hostname pinpoint the machine on which FlowVisor runs.
+      
       * Next, edit the geni.site-tag value as follows: `foamctl config:set-value --key geni.site-tag --value fp7-ofelia.eu:ocf`
   * In case you are not sure about the arguments you can supply to each foamctl command, please check the native script at `/usr/local/bin/foamctl`
 
