@@ -173,6 +173,10 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
 
 ### How to enable it
 
+0. **First, and temporarily**:
+  1. `git clone` the OCF repository into some different folder (other than your working copy)
+  2. `git checkout ofelia.development`
+  3. Copy the code from the Expedient sample folder in the corresponding place (see next step) of your OCF working copy or directly in the same place at the new cloned repository -- that's your choice
 1. Move the code from `/opt/ofelia/expedient/doc/plugins/samples/` as following:
   1. Move plugin (`plugin/sample_resource`) under `/opt/ofelia/expedient/src/python/plugins/`
   2. Move AM (`aggregate/sr_manager`) under `/opt/ofelia/`
