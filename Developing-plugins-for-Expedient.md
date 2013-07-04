@@ -194,7 +194,8 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
    No fixtures found.
 ```
 3. Restart Apache
-4. Go to the SR AM folder and start the server:
+4. Configure the SR AM if you need it (defaults are fine, though) in the file `/opt/ofelia/sr_manager/src/settings.py`.
+5. Go to the SR AM folder and start the server:
 ```
    cd /opt/ofelia/sr_manager/src/
    python server.py
@@ -221,15 +222,17 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
             pass # << add this
         self.close_request(request)
   ```
-5. Create an aggregate manager with type `SampleResource` in Expedient. E.g.:
+6. Create an aggregate manager with type `SampleResource` in Expedient. E.g.:
 ```
 Name:			SR AM
 Description:		SampleResource Aggregate Manager
 Geographic Location:	Barcelona
 Sync resources?:	x
-Server URL:		https://<IP_OR_DOMAIN>:9445 # Default port in sr_manager/src/mySettings.py
+User:			user # Default value
+Password:		password # Default value
+Server URL:		https://<IP_OR_DOMAIN>:9445 # Default port
 ```
-6. Add this AM to a project and then to some slice within. You should find now five "sensors" conforming a pentagon-shaped topology
+7. Add this AM to a project and then to some slice within. You should find now five "sensors" conforming a pentagon-shaped topology
 
 ### How to disable it
 
