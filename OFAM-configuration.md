@@ -172,3 +172,19 @@ These pages may be useful:
 Lastly, regarding the OpenFlow network topology callback, due to issues with FlowVisor the simplest thing to do for now as an admin is to periodically update your FOAM instance (this will pull the most recent topology that FlowVisor sees and will update the Expedient slice visualization page). The OFELIA team will look for a way around the async topology callback notification issue. The patch is on the way after we solve some credential handling issues.
 
 4. More options for admins to handle slices will be added on demand. For more clarifications, stay tuned or feel free to contact me (kotronis@tik.ee.ethz.ch).
+
+###Special process for administrators: migrating old slices allocated through opt-in to FOAM
+
+0. Add FOAM as the OFAM within your island.
+
+1. Check the vlans that are reserved from legacy opt-in slices. Put them within the foam `UNALLOWED VLANS` list under `/opt/foam/lib/foam/ofeliasettings/vlanset.py`. This will guarantee that even if vlan automation is enabled in FOAM, vlans that have been previously allocated will not be reused by FOAM before their actual de-allocation during step 3. For example: if you have a vlan in the legacy opt-in but foam does not know that, it will use it as free if the admin does not include it in the `UNALLOWED VLANS` list.
+Legacy-allocated vlans must not interfere with new ones assigned by FOAM. The list can be updated later during step 4 in order to put these vlan tags back in circulation.
+
+2. Ask the user to add FOAM to his/her projects(s) and slice(s), and to perform steps 3 and 4.
+
+3. The user then reserves the same flowspace as before using FOAM (exactly the same process
+as with the legacy opt-in).
+
+4. Afterwards, he/she removes the old opt-in manager, and updates the slice. This means that old vlans are deallocated, and now the admin can actually remove them from the `UNALLOWED VLANS` list allowing reuse of these tags, since they do not interfere with legacy slices any more. Afterwards the workflow from the user's side stays the same. New slices can be created exactly as before using foam. The reward for this extra effort from the user's side is the vlan assignment automation engine engulfed within the modified FOAM, allowing automated vlan stamping of the requested fs with available vlan tags. (note to admin: this function needs to be enabled within FOAM first). 
+
+The transition appears to be a bit manual, but the reward for both the users and the IMs is a better and more robust component for handling the OpenFlow resources of the OFELIA islands. FOAM can and will be refined and extended, so having it as the base for the OCF evolution is a nice way to proceed with island management and software development.
