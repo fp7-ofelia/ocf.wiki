@@ -54,7 +54,7 @@ If properly configured, Opt-in manager will send an email to the Root email once
 # Development OFAM (FOAM)
 First of all, thanks to Nick Bastin for gracefully supplying the base for this open-source OpenFlow Aggregate Manager. For info regarding the specific FOAM version that is developed for OFELIA, please contact me (Vasileios Kotronis). In the case of errors/omissions in this guide I take full responsibility and welcome your feedback for improving further.
 
-### Installation and configuration of the development FOAM component
+### Installation and configuration of the development FOAM component (tested)
 
 1. Clone the OCF GitHub repo in a folder named e.g. "foam_git_repo":
 ```
@@ -133,9 +133,9 @@ sudo service foam start
   * The following commands allow to access and set configuration values and are needed to begin working :
       * In general, to get a configuration value: `foamctl config:get-value --key ...`
       * In general, to set a configuration value: `foamctl config:set-value --key ... --value ...`
-      * To start with, set FlowVisor info for your island (`foamctl config:set-flowvisor-info`). First make sure that FlowVisor is running, this is needed so that you can use the FlowVisor methods (like ping) later.
+      * To start with (necessary step), set FlowVisor info for your island (`foamctl config:set-flowvisor-info`). First make sure that FlowVisor is running, this is needed so that you can use the FlowVisor methods (like ping) later.
 The cli will ask the hostname (e.g. localhost), XML port (default=8080) and JSON port (default=8081) that FlowVisor listens to. For the hostname simply pinpoint the machine on which FlowVisor runs.
-      * Next, edit the geni.site-tag value as follows: 
+      * Next (also necessary step), edit the geni.site-tag value as follows: 
 `foamctl config:set-value --key geni.site-tag --value fp7-ofelia.eu:ocf` . This is needed for the production of OFELIA-compatibe rspecs within our FOAM version, and it identifies that FOAM is installed
 on an OFELIA island running OCF. If this is not the case, contact us for more details on how to proceed.
       * In case you are not sure about the arguments you can supply to each foamctl command, please check the native script at `/usr/local/bin/foamctl`
@@ -160,20 +160,30 @@ These pages may be useful:
 * FOAM FAQ: https://openflow.stanford.edu/display/FOAM/FAQ
 * The default FOAM installation: https://openflow.stanford.edu/pages/viewpage.action?pageId=7045226
 
-### GUI procedures - Configuring connection between FOAM and Expedient
+### GUI procedures - Configuring connection between FOAM and Expedient (tested)
 
 0. Make sure that nginx and foam are running properly.
 
 1. First, edit the `UNALLOWED VLANS` list under `/opt/foam/lib/foam/ofeliasettings/vlanset.py`, and put there (in the form of a list) the vlans that are not allowed at your installation site. Afterwards, restart the foam service.
 
 2. On the main expedient administrative page, add a new Aggregate Manager of type OpenFlow, and on the consequent edit page supply its name, description, geographic location (attention: AMs within the same island must share the exact same location), whether the agregate is available or not, the username (default=foamadmin), FOAM's password, the FOAM API URL (e.g. `https://localhost:3626/core/legacyexpedientapi/xmlrpc/`), and disable the verify certs option. Then update the OFAM.
+**Note**: In case you face any problems with the authentication between FOAM and Expedient, make sure that the lines 5-7 of the foam.conf file under `/etc/nginx/sites-enabled` correspond to your correct configuration. An example of an apache2-based site configuration (with the corresponding lines 5-7 replaced) is the following:
+```
+ssl_certificate /etc/apache2/ssl.crt/server.crt;
+ssl_certificate_key /etc/apache2/ssl.key/server.key;
+ssl_client_certificate /etc/apache2/ssl.crt/ca.crt;
+```
+In general, make sure that what FOAM gets from the authentication process is what is expected.
+For problems regarding potential collisions with the AMSoil conf files, please contact the developers.
+If you change the configuration, make sure that you restart both nginx and foam.
 
 3. Now your users can add the FOAM OFAM in their projects and slices and use it to reserve OpenFlow resources. Creating, starting, updating, stopping and deleting slice functions have been tested in virtual testing environments. Using foamctl, you (the admin) can see these slices, approve or reject them and many other things. Note, that using the geni terminology applied on FOAM you handle everything as "slivers", meaning that you need to use the geni methods for handling slivers. For more information per sliver, corresponding to a slice, check the method for showing per sliver info. Right now, the old optin manager's functionality can be fully handled by OFAM, including VLAN admin stamping. Mail notifications are also enabled.
 Lastly, regarding the OpenFlow network topology callback, due to issues with FlowVisor the simplest thing to do for now as an admin is to periodically update your FOAM instance (this will pull the most recent topology that FlowVisor sees and will update the Expedient slice visualization page). The OFELIA team will look for a way around the async topology callback notification issue. The patch is on the way after we solve some credential handling issues.
+**NOTE**: in case slice handling does not work at all and slice functions fail with exceptions, please make sure that FlowVisor is running in your installation. This is the most frequent cause why FOAM will not talk correctly with Expedient.
 
 4. More options for admins to handle slices will be added on demand. For more clarifications, stay tuned or feel free to contact me (kotronis@tik.ee.ethz.ch).
 
-###Special process for administrators: migrating old slices allocated through opt-in to FOAM
+###Special process for administrators: migrating old slices allocated through opt-in AM to FOAM (under evaluation)
 
 0. Add FOAM as the OFAM within your island.
 
