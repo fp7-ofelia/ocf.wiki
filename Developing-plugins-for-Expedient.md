@@ -177,10 +177,14 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
   1. `git clone` the OCF repository into some different folder (other than your working copy)
   2. `git checkout ofelia.development`
   3. Copy the code from the Expedient sample folder in the corresponding place (see next step) of your OCF working copy or directly in the same place at the new cloned repository -- that's your choice
-1. Move the code from `/opt/ofelia/expedient/doc/plugins/samples/` as following:
+1. Install dependencies
+```
+    apt-get install python-lxml
+```
+2. Move the code from `/opt/ofelia/expedient/doc/plugins/samples/` as following:
   1. Move plugin (`plugin/sample_resource`) under `/opt/ofelia/expedient/src/python/plugins/`
   2. Move AM (`aggregate/sr_manager`) under `/opt/ofelia/`
-2. Synchronize database:
+3. Synchronize database:
 ```
    cd /opt/ofelia/expedient/src/python/expedient/clearinghouse
    python manage.py syncdb
@@ -197,9 +201,9 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
    Installing indexes ...
    No fixtures found.
 ```
-3. Restart Apache
-4. Configure the SR AM if you need it (defaults are fine, though) in the file `/opt/ofelia/sr_manager/src/settings.py`.
-5. Go to the SR AM folder and start the server:
+4. Restart Apache
+5. Configure the SR AM if you need it (defaults are fine, though) in the file `/opt/ofelia/sr_manager/src/settings.py`.
+6. Go to the SR AM folder and start the server:
 ```
    cd /opt/ofelia/sr_manager/src/
    python server.py
