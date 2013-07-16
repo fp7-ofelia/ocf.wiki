@@ -273,5 +273,12 @@ select id from aggregate_aggregate where leaf_name = 'SampleResourceAggregate';
 delete from aggregate_aggregate where id = <previous_id>; # Type here the ID obtained previously
 ```
 
+#### Error `Unknown column 'username' in 'field list'`
+
+This may happen because you installed the version from the `ofelia.stable` branch and your Expedient database contains some stalled tables that were later modified. You should delete your old tables structure and synchronize again. For that:
+
+1. Follow step #3 **only** from the [disable section](https://github.com/fp7-ofelia/ocf/wiki/Developing%20plugins%20for%20Expedient#how-to-disable-it)
+2. Follow step #4 **and onwards** from the [enable section](https://github.com/fp7-ofelia/ocf/wiki/Developing%20plugins%20for%20Expedient#how-to-enable-it)
+
 [1]: https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/expedient/src/python/expedient/common/utils/plugins/resources/node.py
 [2]: https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/expedient/src/python/expedient/common/utils/plugins/resources/link.py
