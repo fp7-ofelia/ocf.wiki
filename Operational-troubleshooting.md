@@ -17,6 +17,29 @@ In addition, MySQL engine _can_ be configured to avoid reverse lookups (it can i
 
 Remember that this change will only take effect after MySQL engine restarts.
 
+#### (≤ v0.5) Stalled VMs in Expedient and/or in VT AM.
+
+Stalled VMs can be identified by an endless "loading" animation in the status cell.
+
+If you find VMs that are stalled at VT AM, get the ID for the VM and delete it:
+  * Go to the server page and scroll down to the VM list. Right click on the VM name and select "Inspect Element"
+  * A frame with HTML code will appear. Write down the *number* at the code, which would be something similar to: _id="tr_vm<strong>1299</strong>"_
+  * Open a terminal in the OCF machine and type the following:
+    ```
+    cd /opt/ofelia/vt_manager/src/python/vt_manager/tests/
+    python deleteVM.py <vm_id>
+    ```
+
+If you find VMs that are stalled at Expedient, get the ID for the Expedient cached VM and delete it:
+  * Go to slice detail page and scroll down to the VM list. Right click on the VM name and select "Inspect Element"
+  * A frame with HTML code will appear. Write down the *number* at the code, which would be something similar to: _id="tr_vm<strong>1299</strong>"_
+  * Open a terminal in the OCF machine and type the following:
+    ```
+    cd /opt/ofelia/expedient/src/python/vt_plugin/tests/             # OCF < 0.5
+    cd /opt/ofelia/expedient/src/python/plugins/vt_plugin/tests/     # OCF = 0.5
+    python deleteVM.py <vm_id>
+    ```
+
 ## Expedient
 #### (v0.5) I have just installed OCF and see that the log error shows that some tables do not exist. 
 If you got an error similar to this:
