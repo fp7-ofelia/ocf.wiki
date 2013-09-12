@@ -17,6 +17,12 @@ In addition, MySQL engine _can_ be configured to avoid reverse lookups (it can i
 
 Remember that this change will only take effect after MySQL engine restarts.
 
+## Expedient
+
+#### (v0.6) I get this error when creating a Spirent VM: 'Action create on VM *** failed: : HD type not yet supported by XEN agent'
+
+Spirent VM template is not distributed yet in this version. Once that is done, this error won't appear anymore.
+
 #### (≤ v0.5) Stalled VMs in Expedient and/or in VT AM.
 
 Stalled VMs can be identified by an endless "loading" animation in the status cell.
@@ -40,7 +46,6 @@ If you find VMs that are stalled at Expedient, get the ID for the Expedient cach
     python deleteVM.py <vm_id>
     ```
 
-## Expedient
 #### (v0.5) I have just installed OCF and see that the log error shows that some tables do not exist. 
 If you got an error similar to this:
 ```
