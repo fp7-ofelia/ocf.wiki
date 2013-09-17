@@ -7,6 +7,7 @@ The present document describes how to install the whole OFELIA Control Framework
 ##Requirements
 
 * One (or more) GNU/Linux Debian-based distros
+  * Developed and ensured to work under Debian 6.0 (<em>Squeeze</em>)
 * One (or more) GNU/Linux Debian-based distros to be virtualized by XEN (Virtualization Manager installations only)
 * FlowVisor 0.8.1 (in any case **must be < 1.0**) to obtain the switches topology (Opt-in Manager installations only)
 * The following packages:
