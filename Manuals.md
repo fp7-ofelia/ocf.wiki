@@ -9,7 +9,7 @@
 ### Setup, operation and configuration
 * Control framework components
    * [Frontend (Expedient)](frontend-configuration)
-   * [OF AM (Optin)](ofam-configuration)
+   * [OF AM (Legacy-Optin, New-FOAM)](ofam-configuration)
    * [VM AM (VTAM)](vmam-configuration)
 * Virtualized server configuration
    * [XEN server ](XEN-server-configuration)
