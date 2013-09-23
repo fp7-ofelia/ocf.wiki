@@ -56,6 +56,8 @@ First of all, thanks to Nick Bastin for gracefully supplying the base for this o
 
 ### Installation and configuration of the development FOAM component (tested)
 
+0. In case a previous version of FOAM is already installed on your system (under `/opt/ofelia/ofam`), please backup the contents of the `/opt/ofelia/ofam/db` folder and the file `/opt/ofelia/ofam/lib/foam/ofeliasettings/vlanset.py`. After the installation, reinstate those folders and files to their original location. **This should take place after resolving any git conflicts by preferring the new changes from the remote repo to take place**. The ofver script will be modified by the OFELIA team to automate the backup in next OCF versions.
+
 1. Clone the OCF GitHub repo in a folder named e.g. "foam_git_repo":
 ```
 git clone git://github.com/fp7-ofelia/ocf.git foam_git_repo
@@ -67,17 +69,16 @@ cd foam_git_repo
 git checkout foamintegration
 ```
 Note: this is the git repo copy with the most recent version of FOAM.
-In case something changes, pulling the alteration from git here and copying them
-to the main foam working folder (under /opt/ofelia/ofam) or simply reinstalling the software
-will suffice.
+In case something changes, pulling the alteration from git here and 
+simply reinstalling the software will suffice (FOAM creates the main working folder
+from scratch based on this source).
 
   You will now see the main FOAM folder if the git checkout was successful
   ```
 cd foam
   ```
 
-3. **Attention: in case a previous version of FOAM is already installed on your system (under `/opt/ofelia/ofam`), please backup the contents of the `/opt/ofelia/ofam/db` folder and the file `/opt/ofelia/ofam/lib/foam/ofeliasettings/vlanset.py`. After the installation, reinstate those folders and files to their original location. This should take place after resolving any git conflicts by preferring the new changes from the remote repo to take place. The ofver script will be modified by the OFELIA team to automate the backup in next OCF versions.**
-Install FOAM:
+3. Install FOAM:
 ```
 sudo python install.py
 ```
