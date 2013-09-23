@@ -76,7 +76,8 @@ will suffice.
 cd foam
   ```
 
-3. Install FOAM:
+3. **Attention: in case a previous version of FOAM is already installed on your system (under `/opt/ofelia/ofam`), please backup the contents of the `/opt/ofelia/ofam/db` folder and the file `/opt/ofelia/ofam/lib/foam/ofeliasettings/vlanset.py`. After the installation, reinstate those folders and files to their original location. This should take place after resolving any git conflicts by preferring the new changes from the remote repo to take place. The ofver script will be modified by the OFELIA team to automate the backup in next OCF versions.**
+Install FOAM:
 ```
 sudo python install.py
 ```
@@ -164,7 +165,7 @@ These pages may be useful:
 
 0. Make sure that nginx and foam are running properly.
 
-1. First, edit the `UNALLOWED VLANS` list under `/opt/ofelia/ofam/lib/foam/ofeliasettings/vlanset.py`, and put there (in the form of a list) the vlans that are not allowed at your installation site. Afterwards, restart the foam service.
+1. First, edit the `UNALLOWED VLANS` list under `/opt/ofelia/ofam/lib/foam/ofeliasettings/vlanset.py`, and put there (in the form of a list) the vlans that are not allowed at your installation site. Afterwards, **restart the foam service**.
 
 2. On the main expedient administrative page, add a new Aggregate Manager of type OpenFlow, and on the consequent edit page supply its name, description, geographic location (attention: AMs within the same island must share the exact same location), whether the agregate is available or not, the username (default=foamadmin), FOAM's password, the FOAM API URL (e.g. `https://localhost:3626/core/legacyexpedientapi/xmlrpc/`), and disable the verify certs option. Then update the OFAM.
 **Note**: In case you face any problems with the authentication between FOAM and Expedient, make sure that the lines 5-7 of the foam.conf file under `/etc/nginx/sites-enabled` correspond to your correct configuration. An example of an apache2-based site configuration (with the corresponding lines 5-7 replaced) is the following:
@@ -185,10 +186,10 @@ Lastly, regarding the OpenFlow network topology callback, due to issues with Flo
 
 ###Special process for administrators: migrating old slices allocated through opt-in AM to FOAM (under evaluation)
 
-0. Add FOAM as the OFAM within your island.
+0. Add FOAM as the OFAM within your island (see installation instructions two sections above).
 
 1. Check the vlans that are reserved from legacy opt-in slices. Put them within the foam `UNALLOWED VLANS` list under `/opt/ofelia/ofam/lib/foam/ofeliasettings/vlanset.py`. This will guarantee that even if vlan automation is enabled in FOAM, vlans that have been previously allocated will not be reused by FOAM before their actual de-allocation during step 3. For example: if you have a vlan in the legacy opt-in but foam does not know that, it will use it as free if the admin does not include it in the `UNALLOWED VLANS` list.
-Legacy-allocated vlans must not interfere with new ones assigned by FOAM. The list can be updated later during step 4 in order to put these vlan tags back in circulation.
+Legacy-allocated vlans must not interfere with new ones assigned by FOAM. The list can be updated later during step 4 in order to put these vlan tags back in circulation. **Always restart FOAM after updating the list!**
 
 2. Ask the user to add FOAM to his/her projects(s) and slice(s), and to perform steps 3 and 4.
 
