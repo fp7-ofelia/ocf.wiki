@@ -56,7 +56,7 @@ First of all, thanks to Nick Bastin for gracefully supplying the base for this o
 
 ### Installation and configuration of the development FOAM component (tested)
 
-0. In case a previous version of FOAM is already installed on your system (under `/opt/ofelia/ofam`), please backup the contents of the `/opt/ofelia/ofam/db` folder and the file `/opt/ofelia/ofam/lib/foam/ofeliasettings/vlanset.py`. After the installation, reinstate those folders and files to their original location. **This should take place after resolving any git conflicts by preferring the new changes from the remote repo to take place**. The ofver script will be modified by the OFELIA team to automate the backup in next OCF versions.
+0. In case a previous version of FOAM is already installed on your system (under `/opt/ofelia/ofam/local`), please backup the contents of the `/opt/ofelia/ofam/local/db` folder and the file `/opt/ofelia/ofam/local/lib/foam/ofeliasettings/vlanset.py`. After the installation, reinstate those folders and files to their original location. **This should take place after resolving any git conflicts by preferring the new changes from the remote repo to take place**. The ofver script will be modified by the OFELIA team to automate the backup in next OCF versions.
 
 1. Clone the OCF GitHub repo in a folder named e.g. "foam_git_repo":
 ```
@@ -71,11 +71,12 @@ git checkout foamintegration
 Note: this is the git repo copy with the most recent version of FOAM.
 In case something changes, pulling the alteration from git here and 
 simply reinstalling the software will suffice (FOAM creates the main working folder
-from scratch based on this source).
+from scratch based on this source). As explained before, the integration with the main ofelia.stable 
+branch will automate the process.
 
-  You will now see the main FOAM folder if the git checkout was successful
+  You will now see the main FOAM src folder if the git checkout was successful
   ```
-cd foam
+cd ofam/src
   ```
 
 3. Install FOAM:
@@ -104,9 +105,9 @@ Install these packages without verification [y/N]? y
     If everything went OK you should see the FOAM folder under `/opt/ofelia`.
     Otherwise make sure you install previously the required packages.
 
-4. Download the following root certificates and/or ant other you might need and place them all under `/opt/ofelia/ofam/etc/gcf-ca-certs/`:
+4. Download the following root certificates and/or ant other you might need and place them all under `/opt/ofelia/ofam/local/etc/gcf-ca-certs/`:
 ```
-sudo wget http://www.pgeni.gpolab.bbn.com/ca-cert/pgeni.gpolab.bbn.com.pem -O /opt/ofelia/ofam/etc/gcf-ca-certs/pgeni.gpolab.bbn.com.pem
+sudo wget http://www.pgeni.gpolab.bbn.com/ca-cert/pgeni.gpolab.bbn.com.pem -O /opt/ofelia/ofam/local/etc/gcf-ca-certs/pgeni.gpolab.bbn.com.pem
 ```
 
 5. Rebuild the nginx CA cert bundle:
@@ -127,7 +128,7 @@ sudo service foam start
 
 8. If everything went OK you should be able to:
     * See FOAM running: `sudo service foam status`
-    * See it installed by now under `/opt/ofelia/ofam` (main working folder for FOAM)
+    * See it installed by now under `/opt/ofelia/ofam/local` (main working folder for FOAM)
 
 9. Now you can use the foamctl tool/cli to control FOAM, slice-allocation etc.
   * For FOAM control: just run `foamctl` and check the available calls.
@@ -152,7 +153,7 @@ From:
 Reply-To:
 ```
 
-11. **Note**: make sure port 3626 is reachable by experimenters (i.e. isn't blocked by network firewalls, iptables, etc). In case of problems, first check the log files under `/opt/ofelia/ofam/log`, especially the `foam.log`. If needed, deletion of the `/opt/ofelia/ofam` repository and re-installation starting from step 3 (after pulling  the latest git bug-fixes) will fix most major issues (backup of `/opt/ofelia/ofam/db` is strongly recommended beforehand).
+11. **Note**: make sure port 3626 is reachable by experimenters (i.e. isn't blocked by network firewalls, iptables, etc). In case of problems, first check the log files under `/opt/ofelia/ofam/local/log`, especially the `foam.log`. If needed, deletion of the `/opt/ofelia/ofam/local` repository and re-installation starting from step 3 (after pulling  the latest git bug-fixes) will fix most major issues (backup of `/opt/ofelia/ofam/local/db` is strongly recommended beforehand).
 
 #### Want to know more about FOAM?
 
@@ -166,7 +167,7 @@ These pages may be useful:
 
 0. Make sure that nginx and foam are running properly.
 
-1. First, edit the `UNALLOWED VLANS` list under `/opt/ofelia/ofam/lib/foam/ofeliasettings/vlanset.py`, and put there (in the form of a list) the vlans that are not allowed at your installation site. Afterwards, **restart the foam service**.
+1. First, edit the `UNALLOWED VLANS` list under `/opt/ofelia/ofam/local/lib/foam/ofeliasettings/vlanset.py`, and put there (in the form of a list) the vlans that are not allowed at your installation site. Afterwards, **restart the foam service**.
 
 2. On the main expedient administrative page, add a new Aggregate Manager of type OpenFlow, and on the consequent edit page supply its name, description, geographic location (attention: AMs within the same island must share the exact same location), whether the agregate is available or not, the username (default=foamadmin), FOAM's password, the FOAM API URL (e.g. `https://localhost:3626/core/legacyexpedientapi/xmlrpc/`), and disable the verify certs option. Then update the OFAM.
 **Note**: In case you face any problems with the authentication between FOAM and Expedient, make sure that the lines 5-7 of the foam.conf file under `/etc/nginx/sites-enabled` correspond to your correct configuration. An example of an apache2-based site configuration (with the corresponding lines 5-7 replaced) is the following:
@@ -189,7 +190,7 @@ Lastly, regarding the OpenFlow network topology callback, due to issues with Flo
 
 0. Add FOAM as the OFAM within your island (see installation instructions two sections above).
 
-1. Check the vlans that are reserved from legacy opt-in slices. Put them within the foam `UNALLOWED VLANS` list under `/opt/ofelia/ofam/lib/foam/ofeliasettings/vlanset.py`. This will guarantee that even if vlan automation is enabled in FOAM, vlans that have been previously allocated will not be reused by FOAM before their actual de-allocation during step 3. For example: if you have a vlan in the legacy opt-in but foam does not know that, it will use it as free if the admin does not include it in the `UNALLOWED VLANS` list.
+1. Check the vlans that are reserved from legacy opt-in slices. Put them within the foam `UNALLOWED VLANS` list under `/opt/ofelia/ofam/local/lib/foam/ofeliasettings/vlanset.py`. This will guarantee that even if vlan automation is enabled in FOAM, vlans that have been previously allocated will not be reused by FOAM before their actual de-allocation during step 3. For example: if you have a vlan in the legacy opt-in but foam does not know that, it will use it as free if the admin does not include it in the `UNALLOWED VLANS` list.
 Legacy-allocated vlans must not interfere with new ones assigned by FOAM. The list can be updated later during step 4 in order to put these vlan tags back in circulation. **Always restart FOAM after updating the list!**
 
 2. Ask the user to add FOAM to his/her projects(s) and slice(s), and to perform steps 3 and 4.
