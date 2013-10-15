@@ -57,6 +57,11 @@ First of all, thanks to Nick Bastin for gracefully supplying the base for this o
 ### Installation and configuration of the development FOAM component (tested)
 
 0. In case a previous version of FOAM is already installed on your system (under `/opt/ofelia/ofam/local`), please backup the contents of the `/opt/ofelia/ofam/local/db` folder and the file `/opt/ofelia/ofam/local/lib/foam/ofeliasettings/vlanset.py`. After the installation, reinstate those folders and files to their original location. **This should take place after resolving any git conflicts by preferring the new changes from the remote repo to take place**. The ofver script will be modified by the OFELIA team to automate the backup in next OCF versions.
+Generally, this OFAM comes with three folders:
+  * bin   (git versioned, according to OCF structure) --> /opt/ofelia/ofam/bin
+  * src   (git versioned, all src files, to be modified by hand only through git) --> /opt/ofelia/ofam/src
+  * local (not git versioned, created on first installation) --> /opt/ofelia/ofam/local
+After integration with the main ofelia branch, most of the installation functionality will be handled by the ofver tool.
 
 1. Clone the OCF GitHub repo in a folder named e.g. "foam_git_repo":
 ```
