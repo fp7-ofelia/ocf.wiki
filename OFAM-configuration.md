@@ -124,6 +124,8 @@ sudo rm /etc/nginx/sites-enabled/default
 ```
 sudo service nginx start # (if not already running)
 sudo service foam start
+sudo service nginx restart # (to make sure)
+sudo service foam restart  # (to make sure)
 ```
 
 8. If everything went OK you should be able to:
