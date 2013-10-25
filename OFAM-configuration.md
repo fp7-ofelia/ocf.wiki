@@ -56,12 +56,12 @@ First of all, thanks to Nick Bastin for gracefully supplying the base for this o
 
 ### Installation and configuration of the development FOAM component (tested)
 
-0. In case a previous version of FOAM is already installed on your system (under `/opt/ofelia/ofam/local`), please backup the contents of the `/opt/ofelia/ofam/local/db` folder and the file `/opt/ofelia/ofam/local/lib/foam/ofeliasettings/vlanset.py`. After the installation, reinstate those folders and files to their original location. **This should take place after resolving any git conflicts by preferring the new changes from the remote repo to take place**. The ofver script will be modified by the OFELIA team to automate the backup in next OCF versions.
+0. In case a previous version of FOAM is already installed on your system (under `/opt/ofelia/ofam/local`), the installation script will automatically backup the contents of the `/opt/ofelia/ofam/local/db` and `/opt/ofelia/ofam/local/etc` folders and the file `/opt/ofelia/ofam/local/lib/foam/ofeliasettings/vlanset.py`. After the installation, it will reinstate those folders and files to their original location. The ofver script will be modified by the OFELIA team to include the installation script (together with the automated backup) in next OCF versions.
 Generally, this OFAM comes with three folders:
   * bin   (git versioned, according to OCF structure) --> /opt/ofelia/ofam/bin
   * src   (git versioned, all src files, to be modified by hand only through git) --> /opt/ofelia/ofam/src
   * local (not git versioned, created on first installation) --> /opt/ofelia/ofam/local
-After integration with the main ofelia branch, most of the installation functionality will be handled by the ofver tool.
+After integration with the main ofelia branch, most of the installation functionality will be handled by the ofver tool. Next steps are only required in case you install this OFAM for the first time.
 
 1. Clone the OCF GitHub repo in a folder named e.g. "foam_git_repo":
 ```
@@ -160,7 +160,7 @@ From:
 Reply-To:
 ```
 
-11. **Note**: make sure port 3626 is reachable by experimenters (i.e. isn't blocked by network firewalls, iptables, etc). In case of problems, first check the log files under `/opt/ofelia/ofam/local/log`, especially the `foam.log`. If needed, deletion of the `/opt/ofelia/ofam/local` repository and re-installation starting from step 3 (after pulling  the latest git bug-fixes) will fix most major issues (backup of `/opt/ofelia/ofam/local/db` is strongly recommended beforehand).
+11. **Note**: make sure port 3626 is reachable by experimenters (i.e. isn't blocked by network firewalls, iptables, etc). In case of problems, first check the log files under `/opt/ofelia/ofam/local/log`, especially the `foam.log`. If needed, rerunning the installation script (after pulling  the latest git bug-fixes) will fix most major issues (and no other steps are required from your side).
 
 #### Want to know more about FOAM?
 
