@@ -147,7 +147,7 @@ sudo service foam restart  # (to make sure)
 The cli will ask the hostname (e.g. localhost), XML port (default=8080) and JSON port (default=8081) that FlowVisor listens to. For the hostname simply pinpoint the machine on which FlowVisor runs.
       * Next (also necessary step), edit the geni.site-tag value as follows: 
 `foamctl config:set-value --key geni.site-tag --value fp7-ofelia.eu:ocf` . This is needed for the production of OFELIA-compatibe rspecs within our FOAM version, and it identifies that FOAM is installed
-on an OFELIA island running OCF. If this is not the case, contact us for more details on how to proceed.
+on an OFELIA island running OCF. If this is not the case (OFELIA island), contact us for more details on how to proceed. After setting the tag, please restart foam.
       * In case you are not sure about the arguments you can supply to each foamctl command, please check the native script at `/usr/local/bin/foamctl`
 
 10. [Optional] Setup email configuration: note that you don't have to set a value for _Reply-To:_ unless you want it to be different from the _From: address_ for some reason
