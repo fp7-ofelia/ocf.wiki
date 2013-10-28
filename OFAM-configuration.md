@@ -125,12 +125,10 @@ sudo foamctl admin:bundle-certs
 sudo rm /etc/nginx/sites-enabled/default
 ```
 
-7. Start the services
+7. (Re)start the services
 ```
-sudo service nginx start # (if not already running)
-sudo service foam start
-sudo service nginx restart # (to make sure)
-sudo service foam restart  # (to make sure)
+sudo service nginx restart # (if not already running it will just start)
+sudo service foam restart  # (if not already running it will just start)
 ```
 
 8. If everything went OK you should be able to:
