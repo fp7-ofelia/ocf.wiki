@@ -24,6 +24,7 @@ OCF is currently deployed in [OFELIA FP7](http://www.fp7-ofelia.eu) project test
 * [Development wiki](wiki/Development) 
 * [Issue tracker](issues) and [Roadmap](https://github.com/fp7-ofelia/ocf/issues/milestones)
 * [Plugin development for Expedient](wiki/Developing plugins for Expedient)
+* [VM Template development](wiki/VM Template development)
 
 ## Authorship
 OFELIA Control Framework is being actively developed and used as the production CF by [OFELIA](http://www.fp7-ofelia.eu) FP7 project's testbed, within the WP5 activities.
