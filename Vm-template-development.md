@@ -1,5 +1,56 @@
 This guide considers that the code of Expedient, VT AM and Agent was already modified accordingly. In order to integrate a new VM template with OFELIA LDAP and address schema, these are the steps to follow:
+##  In Expedient (vt_plugin)
+* In src/python/plugins/vt_plugin/controller/VMcontroller/VMcontroller.py add the new VM case:
+``` 
+       if instance.disc_image == 'IMAGE_NAME':
+            instance.operatingSystemType = 'GNU/Linux'
+            instance.operatingSystemVersion = '7.0'
+            instance.operatingSystemDistribution = 'Debian'
+            instance.hdOriginPath = "PATH_TO_TAMPLATE_IMAGE"
+            instance.virtualization_setup_type = "hvm"
+```
+* In ./src/python/plugins/vt_plugin/models/VM.py:
+Change de following definitions accordingly
+```
+DISC_IMAGE_CHOICES = (
+                        ('default','Default'),
+                        ('spirent','Spirent'),
+                        ('irati','IRATI'),
+                      )
+HD_SETUP_TYPE_CHOICES = (
+                        ('file-image','File Image'),
+                        #('logical-volume-image','Logical Volume'),
+                        ('full-file-image','File Image with Partitions'),
+                      )
+VIRTUALIZATION_SETUP_TYPE_CHOICES = (
+                        ('paravirtualization','Paravirtualization'),
+                        ('hvm','HVM'),
+                      )
+```
+* In ./views/templates/default/vt_plugin_aggregate_add_virtualmachines.html:
+If you need to restrict the available options for the new vm add a case for it:
+```
+                        } else if ($("#id_disc_image").val() == "irati") {
+                                $("#id_hdSetupType").val("full-file-image");
+                                $("#id_virtualizationSetupType").val("hvm");
+                                $("#id_memory").val("1024");
+                                $("#id_hdSetupType").prop("disabled","disabled");
+                                $("#id_virtualizationSetupType").prop("disabled","disabled");
+```
+## In VT Manager
+* ./src/python/vt_manager/models/XenVM.py:
+Add the configurator if an specific one is needed:
+IMAGE_CONFIGURATORS = {
+                        'default/default.tar.gz':'',
+                        'irati/irati.img':'IratiDebianVMConfigurator',
+                        'spirent/spirentSTCVM.img':'SpirentCentOSVMConfigurator',
+                        }
 
+##In the OFELIA XEN AGENT (OXA)
+* /src/python/agent/xen/provisioning/hdmanagers/
+Develope or modify a ne HD Manager (/src/python/agent/xen/provisioning/hdmanagers/) and/or VM configurator (/src/python/agent/xen/provisioning/configurators/)
+
+## VM integration
 1. Mount the VM image.
 2. apt-get install pam_ldap
 3. replace the following files of the new image with the ones of a default OFELIA image:
