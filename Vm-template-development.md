@@ -48,7 +48,7 @@ IMAGE_CONFIGURATORS = {
 
 ##In the OFELIA XEN AGENT (OXA)
 * /src/python/agent/xen/provisioning/hdmanagers/
-Develope or modify a ne HD Manager (/src/python/agent/xen/provisioning/hdmanagers/) and/or VM configurator (/src/python/agent/xen/provisioning/configurators/)
+Develope or modify a ne HD Manager (/src/python/agent/xen/provisioning/hdmanagers/) and/or VM configurator and Xen config template file (/src/python/agent/xen/provisioning/configurators/)
 
 ## VM integration
 1. Mount the VM image.
