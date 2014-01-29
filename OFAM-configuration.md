@@ -56,7 +56,7 @@ First of all, thanks to Nick Bastin for gracefully supplying the base for this o
 
 ### Installation and configuration of the development FOAM component (tested)
 
-0. In case a previous version of FOAM is already installed on your system (under `/opt/ofelia/ofam/local`), the installation script will automatically backup the contents of the `/opt/ofelia/ofam/local/db` and `/opt/ofelia/ofam/local/etc` folders and the file `/opt/ofelia/ofam/local/lib/foam/ofeliasettings/vlanset.py`. After the installation, it will reinstate those folders and files to their original location. The ofver script will be modified by the OFELIA team to include the installation script (together with the automated backup) in next OCF versions.
+0. In case a previous version of FOAM is already installed on your system (under `/opt/ofelia/ofam/local`), the installation script will automatically backup the contents of the `/opt/ofelia/ofam/local/db` and `/opt/ofelia/ofam/local/etc` folders and the file `/opt/ofelia/ofam/local/lib/foam/ofeliasettings/localsettings.py`. After the installation, it will reinstate those folders and files to their original location. The ofver script will be modified by the OFELIA team to include the installation script (together with the automated backup) in next OCF versions.
 Generally, this OFAM comes with three folders:
   * bin   (git versioned, according to OCF structure) --> /opt/ofelia/ofam/bin
   * src   (git versioned, all src files, to be modified by hand only through git) --> /opt/ofelia/ofam/src
@@ -172,7 +172,7 @@ These pages may be useful:
 
 0. Make sure that nginx and foam are running properly.
 
-1. First, edit the `UNALLOWED VLANS` list under `/opt/ofelia/ofam/local/lib/foam/ofeliasettings/vlanset.py`, and put there (in the form of a list) the vlans that are not allowed at your installation site. Afterwards, **restart the foam service**.
+1. First, edit the `UNALLOWED VLANS` list under `/opt/ofelia/ofam/local/lib/foam/ofeliasettings/localsettings.py`, and put there (in the form of a list) the VLANs that are not allowed at your installation site. Afterwards, **restart the foam service**.
 
 2. On the main expedient administrative page, add a new Aggregate Manager of type OpenFlow, and on the consequent edit page supply its name, description, geographic location (attention: AMs within the same island must share the exact same location), whether the agregate is available or not, the username (default=foamadmin), FOAM's password, the FOAM API URL (e.g. `https://localhost:3626/core/legacyexpedientapi/xmlrpc/`), and disable the verify certs option. Then update the OFAM.
 **Note**: In case you face any problems with the authentication between FOAM and Expedient, make sure that the lines 5-7 of the foam.conf file under `/etc/nginx/sites-enabled` correspond to your correct configuration. An example of an apache2-based site configuration (with the corresponding lines 5-7 replaced) is the following:
@@ -195,14 +195,14 @@ Lastly, regarding the OpenFlow network topology callback, due to issues with Flo
 
 0. Add FOAM as the OFAM within your island (see installation instructions two sections above).
 
-1. Check the vlans that are reserved from legacy opt-in slices. Put them within the foam `UNALLOWED VLANS` list under `/opt/ofelia/ofam/local/lib/foam/ofeliasettings/vlanset.py`. This will guarantee that even if vlan automation is enabled in FOAM, vlans that have been previously allocated will not be reused by FOAM before their actual de-allocation during step 3. For example: if you have a vlan in the legacy opt-in but foam does not know that, it will use it as free if the admin does not include it in the `UNALLOWED VLANS` list.
-Legacy-allocated vlans must not interfere with new ones assigned by FOAM. The list can be updated later during step 4 in order to put these vlan tags back in circulation. **Always restart FOAM after updating the list!**
+1. Check the VLANs that are reserved from legacy opt-in slices. Put them within the foam `UNALLOWED VLANS` list under `/opt/ofelia/ofam/local/lib/foam/ofeliasettings/ofeliasettings.py`. This will guarantee that even if VLAN automation is enabled in FOAM, VLANs that have been previously allocated will not be reused by FOAM before their actual de-allocation during step 3. For example: if you have a VLAN in the legacy opt-in but foam does not know that, it will use it as free if the admin does not include it in the `UNALLOWED VLANS` list.
+Legacy-allocated VLANs must not interfere with new ones assigned by FOAM. The list can be updated later during step 4 in order to put these VLAN tags back in circulation. **Always restart FOAM after updating the list!**
 
 2. Ask the user to add FOAM to his/her projects(s) and slice(s), and to perform steps 3 and 4.
 
 3. The user then reserves the same flowspace as before using FOAM (exactly the same process
 as with the legacy opt-in).
 
-4. Afterwards, he/she removes the old opt-in manager, and updates the slice. This means that old vlans are deallocated, and now the admin can actually remove them from the `UNALLOWED VLANS` list allowing reuse of these tags, since they do not interfere with legacy slices any more. Afterwards the workflow from the user's side stays the same. New slices can be created exactly as before using foam. The reward for this extra effort from the user's side is the vlan assignment automation engine engulfed within the modified FOAM, allowing automated vlan stamping of the requested fs with available vlan tags. (note to admin: this function needs to be enabled within FOAM first). 
+4. Afterwards, he/she removes the old opt-in manager, and updates the slice. This means that old VLANs are deallocated, and now the admin can actually remove them from the `UNALLOWED VLANS` list allowing reuse of these tags, since they do not interfere with legacy slices any more. Afterwards the workflow from the user's side stays the same. New slices can be created exactly as before using foam. The reward for this extra effort from the user's side is the VLAN assignment automation engine engulfed within the modified FOAM, allowing automated VLAN stamping of the requested fs with available VLAN tags. (note to admin: this function needs to be enabled within FOAM first). 
 
 The transition appears to be a bit manual, but the reward for both the users and the IMs is a better and more robust component for handling the OpenFlow resources of the OFELIA islands. FOAM can and will be refined and extended, so having it as the base for the OCF evolution is a nice way to proceed with island management and software development.
