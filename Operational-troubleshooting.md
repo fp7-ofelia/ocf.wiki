@@ -113,9 +113,9 @@ This happens because the pyPElib library is not installed for your default Pytho
 
     ln -s /usr/lib/python2.6/pypelib/ /usr/lib/python2.7/pypelib
 
-#### VMs are not created and the log complains about a refused connection
+#### Error 111: Connection refused
 
-If your VM log shows this:
+If your VMs are not being created and your VT AM log shows this:
 
     XMLRPC Client error: can't connect to method send at https://***:9229/ [Errno 111] Connection refused
 
@@ -135,7 +135,7 @@ Have a look to the [Manuals](manuals) for more details on configuration.
 
 ##OXA (Ofelia XEN Agent) and XEN server
 
-#### OXA: 'Directory not empty' error
+#### Error 39: Directory not empty
 If users experience this error during VM creation:
 
     Action create on VM test failed: : [Errno 39] Directory not empty: '/tmp/oxa/hdtest_3382/'
@@ -153,6 +153,22 @@ It is most likely due to a wrong configuration of the server, specially `/etc/mo
     loop max_loop=64
 
 Remember that changes in `/etc/modules` will not take effect until you reboot the system
+
+#### Error 113: No route to host
+
+If your OXA log (`/opt/ofelia/oxa/log/error.log`) complains about a a host it cannot route to:
+
+    error: [Errno 113] No route to host
+
+then check that the variables `VTAM_IP`, `VTAM_PORT`, `XMLRPC_USER`, `XMLRPC_PASS` at the file [`/opt/ofelia/oxa/repository/vt_manager/src/python/agent/mySettings.py`](https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/vt_manager/src/python/agent/mySettings-example.py#L21-L24) are correct. You may test that those are correct by pinging the VT AM from the OXA:
+
+```
+~# python
+>>> import xmlrpclib
+>>> server = xmlrpclib.Server("https://<XMLRPC_USER>:<XMLRPC_PASS>@<VTAM_IP>:<VTAM_PORT>/xmlrpc/plugin")
+>>> server.ping("test")
+'test'
+```
 
 #### XEN server networking: interconnection between two VMs in the same server through data-path is possible, without any OF rule.
 Although not _desired_, this is known limitation of the current XEN server network configuration. This is due to the fact that XEN bridges(one per physical interface) are shared among the VMs and are normal Linux bridges (learning switches).
