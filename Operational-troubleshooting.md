@@ -27,21 +27,52 @@ Spirent VM template is not distributed yet in this version. Once that is done, t
 
 Stalled VMs can be identified by an endless "loading" animation in the status cell.
 
+**Step 1**
+
+In case the VM was stalled *after being created*:
+
+* Open a terminal in the server where the VM was created and search for the folder where the physical files for the VM are located:
+    
+    ```
+    cd /opt/ofelia/oxa
+    find cache/vms/ -name "<vm_name>.conf" && find remote/vms/ -name "<vm_name>.conf"
+    ``` 
+    * If there are different machines with the same name in different folders:
+        * enter each VM configuration file and check the *uuid* (<vm_uuid>) of the VM:
+        ```
+        vim <find_path_N>/<vm_name>.conf
+        ```
+        * then search for the VM uuid in the VT AM that corresponds to <vm_uuid>. Open a terminal in the OCF machine and type the following:
+        ```
+        cd /opt/ofelia/vt_manager/src/python/vt_manager/
+        python manage.py shell
+        >>> from models import VirtualMachine
+        >>> VirtualMachine.objects.get(uuid="<vm_uuid>")
+        ```
+    * If there is only one resulting folder after the search -- or *you know the VM uuid and have checked that it corresponds to the data inside the <vm_name>.conf file*, remove the 3 physical files for the VM:
+
+        ```
+        cd <find_path>
+        rm <vm_name>.conf <vm_name>.img <vm_name>_swap.img
+        ```
+
+**Step 2**
+
 If you find VMs that are stalled at VT AM, get the ID for the VM and delete it:
   * Go to the server page and scroll down to the VM list. Right click on the VM name and select "Inspect Element"
   * A frame with HTML code will appear. Write down the *number* at the code, which would be something similar to: _id="tr_vm<strong>1299</strong>"_
   * Open a terminal in the OCF machine and type the following:
-
 ```
 cd /opt/ofelia/vt_manager/src/python/vt_manager/tests/
 python deleteVM.py <vm_id>
 ```
 
+**Step 3**
+
 If you find VMs that are stalled at Expedient, get the ID for the Expedient cached VM and delete it:
   * Go to slice detail page and scroll down to the VM list. Right click on the VM name and select "Inspect Element"
   * A frame with HTML code will appear. Write down the *number* at the code, which would be something similar to: _id="tr_vm<strong>1299</strong>"_
   * Open a terminal in the OCF machine and type the following:
-
 ```
 cd /opt/ofelia/expedient/src/python/vt_plugin/tests/             # OCF < 0.5
 cd /opt/ofelia/expedient/src/python/plugins/vt_plugin/tests/     # OCF = 0.5
