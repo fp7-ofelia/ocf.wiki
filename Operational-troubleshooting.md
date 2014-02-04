@@ -23,7 +23,7 @@ Remember that this change will only take effect after MySQL engine restarts.
 
 Spirent VM template is not distributed yet in this version. Once that is done, this error won't appear anymore.
 
-#### (≤ v0.5) Stalled VMs in Expedient and/or in VT AM.
+#### Stalled VMs in Expedient and/or in VT AM.
 
 Stalled VMs can be identified by an endless "loading" animation in the status cell.
 
