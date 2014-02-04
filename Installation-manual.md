@@ -78,7 +78,7 @@ In order for XEN servers to be managed you need to install the OFELIA XEN Agent 
 
     ```
     mkdir -p /opt/ofelia/oxa
-    git clone https://github.com/fp7-ofelia/ocf.git repository
+    git clone https://github.com/fp7-ofelia/ocf.git /opt/ofelia/oxa/repository
     ```
 
     The tree should look like:
