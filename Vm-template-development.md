@@ -1,17 +1,19 @@
 This guide considers that the code of Expedient, VT AM and Agent was already modified accordingly. In order to integrate a new VM template with OFELIA LDAP and address schema, these are the steps to follow:
 ##  In Expedient (vt_plugin)
-* In src/python/plugins/vt_plugin/controller/VMcontroller/VMcontroller.py add the new VM case:
-``` 
+* In `src/python/plugins/vt_plugin/controller/VMcontroller/VMcontroller.py` add the new VM case:
+    ``` 
        if instance.disc_image == 'IMAGE_NAME':
             instance.operatingSystemType = 'GNU/Linux'
             instance.operatingSystemVersion = '7.0'
             instance.operatingSystemDistribution = 'Debian'
             instance.hdOriginPath = "PATH_TO_TAMPLATE_IMAGE"
             instance.virtualization_setup_type = "hvm"
-```
-* In ./src/python/plugins/vt_plugin/models/VM.py:
+    ```
+
+* In `./src/python/plugins/vt_plugin/models/VM.py`:
 Change de following definitions accordingly
-```
+    
+    ```
 DISC_IMAGE_CHOICES = (
                         ('default','Default'),
                         ('spirent','Spirent'),
@@ -26,40 +28,66 @@ VIRTUALIZATION_SETUP_TYPE_CHOICES = (
                         ('paravirtualization','Paravirtualization'),
                         ('hvm','HVM'),
                       )
-```
-* In ./views/templates/default/vt_plugin_aggregate_add_virtualmachines.html:
+    ```
+
+* In `./views/templates/default/vt_plugin_aggregate_add_virtualmachines.html`:
 If you need to restrict the available options for the new vm add a case for it:
-```
+
+    ```
                         } else if ($("#id_disc_image").val() == "irati") {
                                 $("#id_hdSetupType").val("full-file-image");
                                 $("#id_virtualizationSetupType").val("hvm");
                                 $("#id_memory").val("1024");
                                 $("#id_hdSetupType").prop("disabled","disabled");
                                 $("#id_virtualizationSetupType").prop("disabled","disabled");
-```
+    ```
+
 ## In VT Manager
-* ./src/python/vt_manager/models/XenVM.py:
+* In `./src/python/vt_manager/models/XenVM.py`:
 Add the configurator if an specific one is needed:
+
+    ```
 IMAGE_CONFIGURATORS = {
                         'default/default.tar.gz':'',
                         'irati/irati.img':'IratiDebianVMConfigurator',
                         'spirent/spirentSTCVM.img':'SpirentCentOSVMConfigurator',
                         }
+    ```
 
 ##In the OFELIA XEN AGENT (OXA)
-* /src/python/agent/xen/provisioning/hdmanagers/
-Develope or modify a ne HD Manager (/src/python/agent/xen/provisioning/hdmanagers/) and/or VM configurator and Xen config template file (/src/python/agent/xen/provisioning/configurators/)
+* In `/src/python/agent/xen/provisioning/hdmanagers/`
+Develope or modify a new HD Manager (/src/python/agent/xen/provisioning/hdmanagers/) and/or VM configurator and Xen config template file (/src/python/agent/xen/provisioning/configurators/)
+* Update the VMConfigurator file `(xen/provisioning/VMConfigurator.py)` with your new Configurator:
+
+    ```
+if configurator and configurator != "":
+    if configurator == MediacatVMConfigurator.getIdentifier():
+        return MediacatVMConfigurator;
+    elif configurator == IratiDebianVMConfigurator.getIdentifier():
+        return IratiDebianVMConfigurator;
+    elif configurator == SpirentCentOSVMConfigurator.getIdentifier():
+        return SpirentCentOSVMConfigurator;
+    elif configurator == DebianWheezyVMConfigurator.getIdentifier():
+        return DebianWheezyVMConfigurator
+    ```
+
+* If the image you want add is using the FileFullHdManager `(xen/provisioning/hdmanagers/FileFullHdManager.py)`, you may want to configure the offset of your image:
+
+    ```
+if vm.xen_configuration.configurator == IratiDebianVMConfigurator.getIdentifier():
+                        FileFullHdManager.subprocessCall('/bin/mount -o loop,offset=44040192 '+str(vm_path)+" "+str(path))
+    ```
 
 ## VM integration
 1. Mount the VM image.
 2. apt-get install pam_ldap
 3. replace the following files of the new image with the ones of a default OFELIA image:
-  * /etc/pam.d
-  * /etc/pam.conf
-  * /etc/nsswitch.conf
-  * /etc/nslcd.conf (this one may be missing)
-  * /etc/nscd.conf
-4. mkdir -p /ofelia/users
-5. edit /etc/resolv.conf to have only https://ldap.ibbt.fp7-ofelia.eu
+  * `/etc/pam.d`
+  * `/etc/pam.conf`
+  * `/etc/nsswitch.conf`
+  * `/etc/nslcd.conf` (this one may be missing)
+  * `/etc/nscd.conf`
+4. `mkdir -p /ofelia/users`
+5. edit `/etc/resolv.conf` to have only https://ldap.ibbt.fp7-ofelia.eu
 6. Empty any logs or existing users if desired
 
