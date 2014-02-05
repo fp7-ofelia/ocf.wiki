@@ -148,7 +148,12 @@ The cli will ask the hostname (e.g. localhost), XML port (default=8080) and JSON
 on an OFELIA island running OCF. If this is not the case (OFELIA island), contact us for more details on how to proceed. After setting the tag, please restart foam. Note: SITE_DOMAIN is the domain you are using for identifying your particular island site.
       * In case you are not sure about the arguments you can supply to each foamctl command, please check the native script at `/usr/local/bin/foamctl`
 
-10. [Optional] Setup email configuration: note that you don't have to set a value for _Reply-To:_ unless you want it to be different from the _From: address_ for some reason
+10. Restart FOAM
+```
+sudo service foam restart
+```
+
+11. [Optional] Setup email configuration: note that you don't have to set a value for _Reply-To:_ unless you want it to be different from the _From: address_ for some reason
 ```
 foamctl config:setup-email
 Password: <admin password> 
