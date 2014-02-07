@@ -171,19 +171,38 @@ If users experience this error during VM creation:
 
     Action create on VM test failed: : [Errno 39] Directory not empty: '/tmp/oxa/hdtest_3382/'
 
-It is most likely due to a wrong configuration of the server, specially `/etc/modules` file. Please, revise XEN installation manual and note that loop module must have `max_loop=64` or higher.
+It is most likely due to a wrong configuration of the server, specially `/etc/modules` file. Please, revise XEN installation manual and note that loop module must have `max_loop=64` (default value) or higher.
 
-    root@node04:/etc# cat modules 
+    root@node04:~# cat /etc/modules 
     # /etc/modules: kernel modules to load at boot time.
     #
     # This file contains the names of kernel modules that should be loaded
     # at boot time, one per line. Lines beginning with "#" are ignored.
     # Parameters can be specified after the module name.
 
-    8021q
     loop max_loop=64
+    8021q
 
-Remember that changes in `/etc/modules` will not take effect until you reboot the system
+Remember that changes in `/etc/modules` will not take effect until you reboot the system.
+
+#### Cannot create VMs on server
+
+If Expedient shows something similar to:
+```
+Action create on VM <X> failed: : Could not clone image to working directory project:<Y>, slice:<Z>, name:<X>
+```
+
+if Agent error log shows something similar to:
+```
+Error: Device 51713 (vbd) could not be connected. Failed to find an unused loop device
+```
+
+this is because the total number of loop devices (`/dev/loop*` files) is being used. More info [here](http://forum.likg.org.ua/xen/xen-dom0-not-enough-free-loop-devices-starting-a-new-domu-t387.html) and [here](http://en.wikipedia.org/wiki/Loop_device).
+
+You may choose between:
+
+1. Stopping started, not needed VMs at Xen to free them
+1. Increasing the `max_loop` value (default=`64`) to allow more VMs running at a time. Refer to [this section](#wiki-error-39-directory-not-empty).
 
 #### Error 113: No route to host
 
