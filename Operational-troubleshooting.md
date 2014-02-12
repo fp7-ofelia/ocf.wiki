@@ -90,9 +90,9 @@ After deleting the VM it is time to free the associated addresses to its interfa
     cd /opt/ofelia/vt_manager/src/python/vt_manager/
     python manage.py shell
     >>> from models import Ip4Slot
-    >>> Ip4Slot.objects.get(ip="<vm_ip>")
+    >>> Ip4Slot.objects.get(ip="<vm_ip>").delete()
     >>> from models import MacSlot
-    >>> MacSlot.objects.get(mac="<vm_mac_i>") # Repeat N times (N = #MACs(VM))
+    >>> MacSlot.objects.get(mac="<vm_mac_i>").delete() # Repeat N times (N = #MACs(VM))
     ```
 
 #### (v0.5) I have just installed OCF and see that the log error shows that some tables do not exist. 
