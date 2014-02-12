@@ -58,24 +58,42 @@ find cache/vms/ -name "<vm_name>.conf" && find remote/vms/ -name "<vm_name>.conf
 
 If you find VMs that are stalled at VT AM, get the ID for the VM and delete it:
   * Go to the server page and scroll down to the VM list. Right click on the VM name and select "Inspect Element"
-  * A frame with HTML code will appear. Write down the *number* at the code, which would be something similar to: _id="tr_vm<strong>1299</strong>"_
+  * A frame with HTML code will appear. Write down the *number* at the code, which would be something similar to: <em>id="tr_vm<strong>1299</strong>"</em>
   * Open a terminal in the OCF machine and type the following:
-```
-cd /opt/ofelia/vt_manager/src/python/vt_manager/tests/
-python deleteVM.py <vm_id>
-```
+
+    ```
+    cd /opt/ofelia/vt_manager/src/python/vt_manager/tests/
+    python deleteVM.py <vm_id>
+    ```
 
 **Step 3**
 
 If you find VMs that are stalled at Expedient, get the ID for the Expedient cached VM and delete it:
   * Go to slice detail page and scroll down to the VM list. Right click on the VM name and select "Inspect Element"
-  * A frame with HTML code will appear. Write down the *number* at the code, which would be something similar to: _id="tr_vm<strong>1299</strong>"_
+  * A frame with HTML code will appear. Write down the *number* at the code, which would be something similar to: <em>id="tr_vm<strong>1299</strong>"</em>
   * Open a terminal in the OCF machine and type the following:
-```
-cd /opt/ofelia/expedient/src/python/vt_plugin/tests/             # OCF < 0.5
-cd /opt/ofelia/expedient/src/python/plugins/vt_plugin/tests/     # OCF = 0.5
-python deleteVM.py <vm_id>
-```
+
+    ```
+    cd /opt/ofelia/expedient/src/python/vt_plugin/tests/             # OCF < 0.5
+    cd /opt/ofelia/expedient/src/python/plugins/vt_plugin/tests/     # OCF = 0.5
+    python deleteVM.py <vm_id>
+    ```
+
+**Step 4**
+
+After deleting the VM it is time to free the associated addresses to its interface(s).
+
+  * Look for the ranges sections within the VT AM GUI and write down each IP and MAC address related to the VM you just deleted
+  * Open a terminal in the OCF machine and type the following:
+
+    ```
+    cd /opt/ofelia/vt_manager/src/python/vt_manager/
+    python manage.py shell
+    >>> from models import Ip4Slot
+    >>> Ip4Slot.objects.get(ip="<vm_ip>")
+    >>> from models import MacSlot
+    >>> MacSlot.objects.get(mac="<vm_mac_i>") # Repeat N times (N = #MACs(VM))
+    ```
 
 #### (v0.5) I have just installed OCF and see that the log error shows that some tables do not exist. 
 If you got an error similar to this:
