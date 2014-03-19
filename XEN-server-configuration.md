@@ -38,14 +38,39 @@ Example will setup a bridge (eth1.999 in the example) to transparently tag/untag
     loop max_loop=64
     ```
 
-1. Edit xend file configuration at `/etc/xen/xend-config.sxp`, and enable (uncomment) following lines:
+1. Tune the maximum virtual memory to be used by XEN (*e.g. 1G, 512Mb, etc.*), as preferred.
 
+  1. Edit `/etc/default/grub` to set it:
+
+      ```
+      # Xen boot parameters for all Xen boots
+      GRUB_CMDLINE_XEN="dom0_mem=1G,max:1G"
     ```
-    (xend-http-server yes)
-    (xend-port 8000)
-    #...
-    (network-script 'network-multi-bridge-vlan')
-    ```
+
+  1. Run `update-grub` to update the GRUB configuration file with the previous changes.
+
+1. Edit the XEN file configuration at `/etc/xen/xend-config.sxp`:
+
+  1. Uncomment the following lines:
+
+      ```
+      (xend-http-server yes)
+      (xend-port 8000)
+      #...
+      (network-script 'network-multi-bridge-vlan')
+      ```
+
+  1. Set the minimum virtual memory to be used by XEN (you can take previous step as reference). For instance:
+
+      ```
+      (dom0-min-mem 1024)
+      ```
+
+  1. Disable the ballooning [so as to avoid undesired reboots](http://wiki.xen.org/wiki/Xen_Best_Practices#Xen_dom0_dedicated_memory_and_preventing_dom0_memory_ballooning) when VM requests are attended after the host's virtual memory capacity is exceeded.
+      ```
+      (enable-dom0-ballooning no)
+      ```
+    See the procedure in [Xen wiki at Debian](https://wiki.debian.org/Xen/#Configure_Domain_0_Memory).
 
 1. Copy [`network-bridge-vlan`][3] and [`network-multi-bridge-vlan`][4] to `/etc/xen/scripts`.
 
