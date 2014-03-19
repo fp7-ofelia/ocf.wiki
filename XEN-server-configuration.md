@@ -40,18 +40,18 @@ Example will setup a bridge (eth1.999 in the example) to transparently tag/untag
 
 1. Tune the maximum virtual memory to be used by XEN (*e.g. 1G, 512Mb, etc.*), as preferred.
 
-  1. Edit `/etc/default/grub` to set it:
+    1. Edit `/etc/default/grub` to set it:
 
       ```
       # Xen boot parameters for all Xen boots
       GRUB_CMDLINE_XEN="dom0_mem=1G,max:1G"
-    ```
+      ```
 
-  1. Run `update-grub` to update the GRUB configuration file with the previous changes.
+    1. Run `update-grub` to update the GRUB configuration file with the previous changes.
 
 1. Edit the XEN file configuration at `/etc/xen/xend-config.sxp`:
 
-  1. Uncomment the following lines:
+    1. Uncomment the following lines:
 
       ```
       (xend-http-server yes)
@@ -60,7 +60,7 @@ Example will setup a bridge (eth1.999 in the example) to transparently tag/untag
       (network-script 'network-multi-bridge-vlan')
       ```
 
-  1. Set the minimum virtual memory to be used by XEN (you can take previous step as reference). For instance:
+    1. Set the minimum virtual memory to be used by XEN (you can take previous step as reference). For instance:
 
       ```
       (dom0-min-mem 1024)
