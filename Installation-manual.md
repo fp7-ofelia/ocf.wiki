@@ -6,57 +6,36 @@ The present document describes how to install the whole OFELIA Control Framework
 
 ##Requirements
 
-* One (or more) GNU/Linux Debian-based distros
+* One (or more) GNU/Linux Debian-based distros (see `Note1`)
   * Developed and ensured to work under Debian 6.0 (<em>Squeeze</em>)
 * One (or more) GNU/Linux Debian-based distros to be virtualized by XEN (Virtualization Manager installations only)
-* FlowVisor 0.8.1 (in any case **must be < 1.0**) to obtain the switches topology (Opt-in Manager installations only)
+* _FlowVisor (Opt-in Manager installations only)_ (automatically installed)
 * The following packages:
   * Python 2.6
-  * Django 1.2.3
-  * MySQL server
+  * _Django 1.2.3_ (automatically installed)
+  * _MySQL server_ (automatically installed)
 
-Note: for non Debian-based distros you shall install components manually since the installation scripts for the OCF upgrading system (a.k.a. OFVER) [1] supports Debian-based distros only.
+  _`Note1`: the OCF upgrading system (OFVER) [1] supports Debian-based distros only. For other distros you shall install the components manually._
 
-##Installation procedure for Expedient, Optin and VM Manager
+##Installing
 
-1. Install MySQL server
-
-    ```
-    apt-get install mysql-server
-    ```
-
-1. For each component create (e.g. expedient) its own database. Use strong passwords.
+1. Clone the OCF repository under folder `/opt`:
 
     ```
-    mysql -p
-    ```
-    ```
-    mysql> CREATE DATABASE expedient;
-    Query OK, 1 row affected (0.00 sec)
-    mysql> GRANT ALL ON expedient.* to userName@127.0.0.1 IDENTIFIED BY 'password';
-    Query OK, 0 rows affected (0.00 sec)
-    ```
-
-1. If not done already, clone the OCF repository under folder `/opt`:
-
-    ```
-    cd /opt
-    git clone https://github.com/fp7-ofelia/ocf.git ofelia
+    git clone https://github.com/fp7-ofelia/ocf.git /opt/ofelia
     ```
    
-    Alternatively you can download the tarball and uncompress it to `/opt`
+    Alternatively you can download the tarball and uncompress it there
 
-1. Trigger `OFVER`[1] installation by performing the following as a root user for each component:
-
+1. For Expedient, Opt-in, VT manager: choose the components to install as a root user. This will implicitly trigger OFVER:
     ```
-    cd /opt/ofelia/{COMPONENT_NAME}/bin
-    ./ofver install
+    cd /opt/ofelia/deploy
+    python install.py
     ```
-    Where `{COMPONENT_NAME}` is either: `expedient`, `optin_manager` or `vt_manager`
 
     The following actions will take place: 
     * Install dependencies
-    * Build Certificates (see Note 1)
+    * Build Certificates (see `Note 2`)
     * Configure Apache
     * Set file permissions
     * Modify the `localsettings.py` or `mySettings.py` depending on the component being installed
@@ -64,18 +43,11 @@ Note: for non Debian-based distros you shall install components manually since t
     
     When installation starts, ofver will ask if it is an OFELIA project installation or not. Select No (`N`) for non OFELIA testbeds.
 
-    _Note1: When installing the component, you will need to create the certificates for the Certification Authority (CA) first and for the server later. Do not use the same Common Name (CN) for both of them, and make sure that the CN you use in the server later certificate (you can use an IP) is the same you then set in the `SITE_DOMAIN` field in the `localsettings.py` file._
+    _`Note2`: When installing the component, you will need to create the certificates for the Certification Authority (CA) first and for the server later. Do not use the same Common Name (CN) for both of them, and make sure that the CN you use in the server later certificate (you can use an IP) is the same you then set in the `SITE_DOMAIN` field in the `localsettings.py` file._
 
+1. For OXAD (XEN agent for virtualization purposes):
 
-##Additional steps per component 
-###VM Manager
-
-In order for XEN servers to be managed you need to install the OFELIA XEN Agent Daemon (OXAD) in each an every single server. 
-
-####Procedure to install OXAD
-
-1. Create the directory and clone the repository:
-
+    Create the directory and clone the repository:
     ```
     mkdir -p /opt/ofelia/oxa
     git clone https://github.com/fp7-ofelia/ocf.git /opt/ofelia/oxa/repository
@@ -88,14 +60,30 @@ In order for XEN servers to be managed you need to install the OFELIA XEN Agent 
     └── repository    
     ```
 
-1. Trigger `OFVER`[1] upgrade by performing the following as a root user:
+    Trigger `OFVER`[1] install by performing the following as a root user (see `Note 3`):
 
     ```
     cd /opt/ofelia/oxa/repository/vt_manager/src/python/agent/tools
     ./ofver install
     ```
 
-Note1: When installation starts, `ofver` will ask if it is an OFELIA project installation or not, and accordingly `ofver` will download the VMs templates from the proper storage.
+    _`Note3`: When installation starts, `ofver` will ask if it is an OFELIA project installation or not, and accordingly `ofver` will download the VMs templates from the proper storage._
+
+##Upgrading
+
+1. For Expedient, Opt-in, VT manager: choose the components to install as a root user. This will implicitly trigger OFVER:
+
+    ```
+    cd /opt/ofelia/deploy
+    python upgrade.py
+    ```
+
+1. For OXAD (XEN agent for virtualization purposes):
+
+    ```
+    cd /opt/ofelia/oxa/repository/vt_manager/src/python/agent/tools
+    ./ofver upgrade
+    ```
 
 ##Additional notes
 
