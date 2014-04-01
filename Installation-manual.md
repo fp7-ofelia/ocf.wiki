@@ -2,9 +2,9 @@
 
 ---
 
-The present document describes how to install the whole OFELIA Control Framework package, including Expedient, Opt-in manager, VT AM (including XEN agent). 
+The present document describes how to install the whole OFELIA Control Framework package, including Expedient, Opt-in manager, VT AM (and its XEN agent). 
 
-##Requirements
+## Requirements
 
 * One (or more) GNU/Linux Debian-based distros (see `Note1`)
   * Developed and ensured to work under Debian 6.0 (<em>Squeeze</em>)
@@ -17,7 +17,7 @@ The present document describes how to install the whole OFELIA Control Framework
 
   _`Note1`: the OCF upgrading system (OFVER) [1] supports Debian-based distros only. For other distros you shall install the components manually._
 
-##Installing
+## Installing
 
 1. Clone the OCF repository under folder `/opt`:
 
@@ -69,28 +69,12 @@ The present document describes how to install the whole OFELIA Control Framework
 
     _`Note3`: When installation starts, `ofver` will ask if it is an OFELIA project installation or not, and accordingly `ofver` will download the VMs templates from the proper storage._
 
-##Upgrading
-
-1. For Expedient, Opt-in, VT manager: choose the components to install as a root user. This will implicitly trigger OFVER:
-
-    ```
-    cd /opt/ofelia/deploy
-    python upgrade.py
-    ```
-
-1. For OXAD (XEN agent for virtualization purposes):
-
-    ```
-    cd /opt/ofelia/oxa/repository/vt_manager/src/python/agent/tools
-    ./ofver upgrade
-    ```
-
-##Additional notes
+## Additional notes
 
 Please have a look to [Manuals](Manuals) for further component configuration.
 
 You can use `-f` force flag on OFVER to force installations/upgrades. Take a look at `./ofver -h` for more details.
 
-##References
+## References
 
 * [1] <https://github.com/fp7-ofelia/pypelib/wiki/>
