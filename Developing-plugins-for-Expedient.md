@@ -243,15 +243,26 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
 ### How to disable it
 
 1. Delete any AM of the `SampleResource` type (via the Expedient welcome page, in the AM list). This shall delete every AM and also any SampleResource associated to it
-2. Stop the SR AM server
-3. **If you do not want to completely remove data for this plugin/<em>application</em> jump this step**. Otherwise type the following:
-```
-   cd /opt/ofelia/expedient/src/python/expedient/clearinghouse
-   python manage.py sqlclear sample_resource
-```
-and execute the code returned inside your MySQL engine to drop the corresponding tables.
-5. Move the code back into their corresponding folders, under `/opt/ofelia/expedient/doc/plugins/samples/`
-6. Restart Apache
+1. Stop the SR AM server
+1. **If you do not want to completely remove data for this plugin/<em>application</em> jump this step**. 
+
+    Otherwise type the following:
+
+    ```
+    cd /opt/ofelia/expedient/src/python/expedient/clearinghouse
+    python manage.py sqlclear sample_resource
+    ```
+
+    and execute the code returned inside your MySQL engine to drop the corresponding tables.
+
+    ```
+    cd /opt/ofelia/expedient/src/python/expedient/clearinghouse
+    python manage.py dbshell
+    mysql> (paste previous SQL code here)
+    ```
+
+1. Move the code back into their corresponding folders, under `/opt/ofelia/expedient/doc/plugins/samples/`
+1. Restart Apache
 
 *Note: if you do not follow the previous steps __before__ moving the sample plugin code you may find that the AM list in the Expedient welcome page is not loading. If so, place the code back in the plugin folder and follow these steps.*
 
