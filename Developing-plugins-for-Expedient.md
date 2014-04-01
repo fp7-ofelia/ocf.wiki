@@ -162,6 +162,7 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
 ### Known limitations
 
 * The templates for every plugin are tried in order from the paths defined in the Django setting `TEMPLATE_DIRS`, so if two templates with the same name exist in different plugins only the one in the first path will be loaded. To avoid this and to establish a common style, **prepend your plugin name to every template** (e.g. plugin "sample_resource" with template "add_resources.html" would be renamed to "sample_resource_add_resources.html")
+* The monitoring of each aggregate manager' status is done by retrieving its address from the aggregate model (defined at the time of its creation). This **requires at least the `url` field from the [xmlrpcServerProxy](https://github.com/fp7-ofelia/ocf/blob/ofelia.stable/expedient/src/python/plugins/vt_plugin/models/xmlrpcServerProxy.py#L25-L26)** model to be present
 
 ### TODO list
 
@@ -173,25 +174,21 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
 
 ### How to enable it
 
-0. **First, and temporarily**:
-  1. `git clone` the OCF repository into some different folder (other than your working copy)
-  2. `git checkout ofelia.development`
-  3. Copy the code from the Expedient sample folder in the corresponding place (see next step) of your OCF working copy or directly in the same place at the new cloned repository -- that's your choice
 1. Install dependencies
-```
+    ```
     apt-get install python-lxml
-```
-2. Move the code from `/opt/ofelia/expedient/doc/plugins/samples/` as following:
+    ```
+1. Move the code from `/opt/ofelia/expedient/doc/plugins/samples/` as following:
   1. Move plugin (`plugin/sample_resource`) under `/opt/ofelia/expedient/src/python/plugins/`
-  2. Move AM (`aggregate/sr_manager`) under `/opt/ofelia/`
-3. Synchronize database:
-```
+  1. Move AM (`aggregate/sr_manager`) under `/opt/ofelia/`
+1. Synchronize database:
+    ```
    cd /opt/ofelia/expedient/src/python/expedient/clearinghouse
    python manage.py syncdb
-```
+    ```
 
    Output should be similar to:
-```
+    ```
    Creating tables ...
    Creating table sample_resource_sampleresource_connections
    Creating table sample_resource_sampleresource
@@ -200,24 +197,24 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
    Installing custom SQL ...
    Installing indexes ...
    No fixtures found.
-```
-4. Restart Apache
-5. Configure the SR AM if you need it (defaults are fine, though) in the file `/opt/ofelia/sr_manager/src/settings.py`.
-6. Go to the SR AM folder and start the server:
-```
+    ```
+1. Restart Apache
+1. Configure the SR AM if you need it (defaults are fine, though) in the file `/opt/ofelia/sr_manager/src/settings.py`.
+1. Go to the SR AM folder and start the server:
+    ```
    cd /opt/ofelia/sr_manager/src/
    python server.py
-```
+    ```
     *Note: if by any chance you do use Python2.7 and find that your server crashed along with an error like `TypeError: shutdown() takes exactly 0 arguments (1 given)`, the werkzeug library needs to be fixed ([see AMsoil wiki](https://github.com/fp7-ofelia/AMsoil/wiki/Installation#configuration)).*
 
     Go into `/usr/lib/python2.7/SocketServer.py` and add the following below line 461:
-  ```
+      ```
         except TypeError: # << add this
             pass # << add this
-  ```
+      ```
 
     Resulting method will be as follows:
-  ```
+      ```
     def shutdown_request(self, request):
         """Called to shutdown and close an individual request."""
         try:
@@ -229,18 +226,19 @@ You can add any other file and logic to your plugin. Just keep in mind to fill t
         except TypeError: # << add this
             pass # << add this
         self.close_request(request)
-  ```
-6. Create an aggregate manager with type `SampleResource` in Expedient. E.g.:
-```
-Name:			SR AM
-Description:		SampleResource Aggregate Manager
-Geographic Location:	Barcelona
-Sync resources?:	x
-User:			user # Default value
-Password:		password # Default value
-Server URL:		https://<IP_OR_DOMAIN>:9445 # Default port
-```
-7. Add this AM to a project and then to some slice within. You should find now five "sensors" conforming a pentagon-shaped topology
+      ```
+1. Create an aggregate manager with type `SampleResource` in Expedient. E.g.:
+
+    ```
+    Name:					SR AM
+    Description:			SampleResource Aggregate Manager
+    Geographic Location:	Barcelona
+    Sync resources?:		x
+    User:					user # Default value
+    Password:				password # Default value
+    Server URL:				https://<IP_OR_DOMAIN>:9445 # Default port
+    ```
+1. Add this AM to a project and then to some slice within. You should find now five "sensors" conforming a pentagon-shaped topology
 
 ### How to disable it
 
