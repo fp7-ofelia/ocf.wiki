@@ -2,22 +2,21 @@
 
 ---
 
-## Upgrade procedure
+## Upgrading
 
-For all the common components {`expedient`, `optin_manager`, `vt_manager`}:
+1. For Expedient, Opt-in, VT manager: choose the components to install as a root user. This will implicitly trigger OFVER:
 
-```
-cd /opt/ofelia/{COMPONENT_NAME}/bin
-./ofver upgrade 
-```
+    ```
+    cd /opt/ofelia/deploy
+    python upgrade.py
+    ```
 
-or for the OXAD (XEN agent for virtualization purposes):
+1. For OXAD (XEN agent for virtualization purposes):
 
-```
-cd /opt/ofelia/oxa/repository/vt_manager/src/python/agent/tools
-./ofver upgrade 
-```
-
+    ```
+    cd /opt/ofelia/oxa/repository/vt_manager/src/python/agent/tools
+    ./ofver upgrade
+    ```
 
 ## Additional notes
 
