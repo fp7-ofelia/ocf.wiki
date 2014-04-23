@@ -79,15 +79,17 @@ if vm.xen_configuration.configurator == IratiDebianVMConfigurator.getIdentifier(
     ```
 
 ## VM integration
-1. Mount the VM image.
-2. apt-get install pam_ldap
-3. replace the following files of the new image with the ones of a default OFELIA image:
+1. Convert the VM image to `.img` format
+1. Mount the VM image, i.e. run it through Xen
+1. Install ldap module: `apt-get install pam_ldap`
+1. Replace the following files of the new image with the ones of a default OFELIA image:
   * `/etc/pam.d`
   * `/etc/pam.conf`
   * `/etc/nsswitch.conf`
   * `/etc/nslcd.conf` (this one may be missing)
   * `/etc/nscd.conf`
-4. `mkdir -p /ofelia/users`
-5. edit `/etc/resolv.conf` to have only https://ldap.ibbt.fp7-ofelia.eu
-6. Empty any logs or existing users if desired
-
+1. Create ofelia/users folder: `mkdir -p /ofelia/users`
+1. Edit `/etc/resolv.conf` to have only https://ldap.ibbt.fp7-ofelia.eu
+1. Empty any logs or existing users if desired
+1. Unmount, i.e. stop the image at Xen
+1. Use the existing `.img` file as your new template
