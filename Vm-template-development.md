@@ -80,7 +80,23 @@ if vm.xen_configuration.configurator == IratiDebianVMConfigurator.getIdentifier(
 
 ## VM integration
 1. Convert the VM image to `.img` format
-1. Mount the VM image, i.e. run it through Xen
+  1. If you want to use some Debian distro, you may [create it through Xen](https://wiki.debian.org/Xen#Installation_as_a_DomU_.28guest.29)...:
+  ```
+  xen-create-image --hostname <hostname> --ip <ip> [ --vcpus 2 --pygrub --dist <lenny|squeeze|maverick|whatever> \
+--size=<size>Gb --swap=<size>Gb --netmask=<netmask> --memory=<size>Mb --gateway=<gateway> --force ]
+  ```
+  1. ...And convert with the `dd` tool:
+  ```
+  dd if=/dev/vserv/<vm_name>-disk of=<vm_name>.img
+  ```
+1. Mount the VM image
+  1. If you want to run it through Xen:
+    
+    ```
+    xm create /etc/xen/<vm_name>.cfg
+    ```
+    
+    For the config file to work you shall define the routes to the physical files `<vm_name>.img` and `<vm_name>_swap.img` first. You can use the config file generated in step _1.i_ for inspiration
 1. Install ldap module: `apt-get install pam_ldap`
 1. Replace the following files of the new image with the ones of a default OFELIA image:
   * `/etc/pam.d`
