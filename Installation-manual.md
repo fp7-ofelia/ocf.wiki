@@ -67,7 +67,20 @@ The present document describes how to install the whole OFELIA Control Framework
     ./ofver install
     ```
 
+    Finally, the tree should look like:
+    
+    ```
+    marc@foix:/opt/ofelia/oxa$ tree . -L 1  
+    ├── bin -> /opt/ofelia/oxa//repository/vt_manager/src/python/agent/
+    ├── cache
+    ├── log
+    ├── remote (see Note 4)
+    └── repository
+
+    ```
     _`Note3`: When installation starts, `ofver` will ask if it is an OFELIA project installation or not, and accordingly `ofver` will download the VMs templates from the proper storage._
+
+    _`Note4`: A [Network File System](http://en.wikipedia.org/wiki/Network_File_System) (NFS) can be mounted on the `remote` folder, replacing it. This is useful if you have limited disk space on your server, since any VM image not being currently used by users is stored under that path._
 
 ## Additional notes
 
