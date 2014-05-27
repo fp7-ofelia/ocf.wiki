@@ -148,10 +148,10 @@ auto eth1
 auto eth2
 auto eth3
 
-auto eth1.999
+auto eth1.999 # User experimentation interface
 iface eth1.999 inet manual
 
-auto eth1.1000
+auto eth1.1000 # Control interface
 iface eth1.1000 inet static
         address www.xxx.yyy.zzz # Set your own IP
         netmask www3.xxx3.yyy3.zzz3 # Set your own network mask
