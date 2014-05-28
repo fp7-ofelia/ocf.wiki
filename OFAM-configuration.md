@@ -45,7 +45,11 @@ From the Manage Website button two actions should be performed:
   * _Password_: Password to use to access the FlowVisor (set during FlowVisor installation)
   * _Server URL_: URL of the FlowVisor's XMLRPC interface. It should be `https://DOMAIN_NAME:PORT/xmlrpc/`, default port is 8080. Notice that `DOMAIN_NAME` can be an IP address as long as it matches the certificate's Common Name of the server where FlowVisor is running.
 
-### Auto-approving FlowSpaces
+### Handling Expedient Flowspace requests
+
+If properly configured, Opt-in manager will send an email to the Root email once a new request comes from the Expedient.
+
+#### Automatically
 
 Starting from release 0.8, Opt-in can be configured to:
 
@@ -56,9 +60,7 @@ To get to the options, go to _Manage Website_ > _Auto-Approve Settings_. Once in
   * _Grant VLANs automatically_: automatically establishes a connection against other OF AMs involved in the experiment. 
   * _Approve Flowspace automatically_: <u>in conjunction with the previous option</u> it allows to automatically approve the FlowSpace at the island
 
-### Handling Expedient Flowspace requests
-
-If properly configured, Opt-in manager will send an email to the Root email once a new request comes from the Expedient.
+#### Manually
 
 If the automatic approval has not been enabled on the island, FlowSpace requests must be handled manually. Requests coming from Expedient do **NOT** appear on the "Request list". To see them you have to go to _Administrate Flowspace_ > _Add rule_.
 
