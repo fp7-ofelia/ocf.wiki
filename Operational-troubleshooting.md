@@ -242,3 +242,15 @@ then check that the variables `VTAM_IP`, `VTAM_PORT`, `XMLRPC_USER`, `XMLRPC_PAS
 Although not _desired_, this is known limitation of the current XEN server network configuration. This is due to the fact that XEN bridges(one per physical interface) are shared among the VMs and are normal Linux bridges (learning switches).
 
 There are plans to deploy openvswitch to do some l2 filtering / enable OF in those bridges, as well as to prevent spoofing, but this is still under discussion inside of OFELIA.
+
+## Miscellaneous
+
+### (v0.8) Apache2 processes block host machine
+
+It is possible that the host machine processes big amounts of data bursts, which are sent in the context of the periodic monitoring data exchange between islands. As a direct effect, Apache2 processes produce high peaks of CPU and virtual memory consumption. Limiting the latter is the solution to this problem.
+
+For that, go to the `/etc/default/apache2` and add the following:
+
+    # Set maximum virtual memory to your preferred size (in bytes)
+    # We recommend around 50% of your host's memory (e.g. 1Gb)
+    ulimit -v 1048576
