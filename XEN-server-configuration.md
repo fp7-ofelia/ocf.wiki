@@ -86,7 +86,7 @@ Example will setup a bridge (eth1.999 in the example) to transparently tag/untag
 
 1. If some of those dom0 interfaces should have an IP, simply edit `/etc/network/interfaces` normally (note that [renaming on interfaces][1], e.g. eth1->peth1, is applied **after** `/etc/network/interfaces` configuration is set).
 
-1. [optional] You **can** disable VM state saving/restore at boot time if you desire, by editing file: `/etc/defaults/domains`, and disable `XENDOMAINS_SAVE`, and put false value to `XENDOMAINS_RESTORE`
+1. [optional] You **can** disable VM state saving/restore at boot time if you desire, by editing file: `/etc/default/domains`, and disable `XENDOMAINS_SAVE`, and put false value to `XENDOMAINS_RESTORE`
 
     ```
     XENDOMAINS_SAVE=””
