@@ -243,6 +243,19 @@ Although not _desired_, this is known limitation of the current XEN server netwo
 
 There are plans to deploy openvswitch to do some l2 filtering / enable OF in those bridges, as well as to prevent spoofing, but this is still under discussion inside of OFELIA.
 
+#### Error: shutdown() takes exactly 0 arguments (1 given)
+
+If you detect an error similar to `TypeError: shutdown() takes exactly 0 arguments (1 given)`, then you are probably using Python2.7. You may need to fix the werkzeug library. For that, open the file `/usr/lib/python2.7/SocketServer.py` and add the following under the `shutdown_request` method of the `TCPServer` class (line ~465):
+
+```
+try:
+  request.shutdown(socket.SHUT_WR)
+except socket.error:
+  pass
+except TypeError: # << add this
+  request.shutdown() # << add this
+```
+
 ## Miscellaneous
 
 ### (v0.8) Apache2 processes block host machine
