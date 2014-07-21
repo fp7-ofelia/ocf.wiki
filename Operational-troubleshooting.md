@@ -267,3 +267,5 @@ For that, go to the `/etc/default/apache2` and add the following:
     # Set maximum virtual memory to your preferred size (in bytes)
     # We recommend around 50% of your host's memory (e.g. 1Gb)
     ulimit -v 1048576
+
+If this did not work, use `xm destroy` and then `xm create <vm_config_file>` on the affected machine.
