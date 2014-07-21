@@ -245,7 +245,7 @@ There are plans to deploy openvswitch to do some l2 filtering / enable OF in tho
 
 #### Error: shutdown() takes exactly 0 arguments (1 given)
 
-If you detect an error similar to `TypeError: shutdown() takes exactly 0 arguments (1 given)`, then you are probably using Python2.7. You may need to fix the werkzeug library. For that, open the file `/usr/lib/python2.7/SocketServer.py` and add the following under the `shutdown_request` method of the `TCPServer` class (line ~465):
+If you detect an error similar to `TypeError: shutdown() takes exactly 0 arguments (1 given)`, then you are probably using Python2.7. You may need to fix this [known bug in the werkzeug library](https://github.com/mitsuhiko/werkzeug/issues/249). For that, open the file `/usr/lib/python2.7/SocketServer.py` and add the following under the `shutdown_request` method of the `TCPServer` class (line ~465):
 
 ```
 try:
