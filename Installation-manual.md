@@ -6,6 +6,8 @@ The present document describes how to install the whole OFELIA Control Framework
 
 ## Requirements
 
+Please <u>meet the following requirements strictly</u>, or you may find several and unknown problems (e.g. in Ubuntu 12.04):
+
 * One (or more) GNU/Linux Debian-based distros (see `Note1`)
   * Developed and ensured to work under Debian 6.0 (<em>Squeeze</em>)
 * One (or more) GNU/Linux Debian-based distros to be virtualized by XEN (Virtualization Manager installations only)
