@@ -14,7 +14,14 @@ SFA, [GENIv2](http://groups.geni.net/geni/wiki/GAPI_AM_API_V2) and [GENIv3](http
 
 ## Quick introduction to OMNI
 
-[OMNI](http://trac.gpolab.bbn.com/gcf/wiki/Omni) is a command-line interface that allows reserving resources at GENI aggregate managers. After [configuring](http://trac.gpolab.bbn.com/gcf/wiki/OmniConfigure/Manual) it, you will be able to send requests against the GENI APIs of the OFELIA AMs as follows (take care to change `$am_address/xmlrpc/geni/3/` by the URI of each OFELIA AM -- you can find this information in the previous documentation):
+[OMNI](http://trac.gpolab.bbn.com/gcf/wiki/Omni) is a command-line interface that allows reserving resources at GENI aggregate managers. After [configuring](http://trac.gpolab.bbn.com/gcf/wiki/OmniConfigure/Manual) it, you will be able to send requests against the GENI APIs of the OFELIA AMs as follows.
+
+Also, take care to change `$am_address/$endpoint` by:
+
+1. `$am_address`: the URI of each OFELIA AM. This information is provided in the previous documentation
+1. `$endpoint`: path for each GENI version:
+ * GENIv2: `/xmlrpc/sfa/`
+ * GENIv3: `/xmlrpc/geni/3/`
 
 ### GENIv2
 
