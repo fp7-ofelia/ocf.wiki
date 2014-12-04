@@ -20,19 +20,19 @@ SFA, [GENIv2](http://groups.geni.net/geni/wiki/GAPI_AM_API_V2) and [GENIv3](http
 
 ```
 # Retrieve version and meta information of the AM
-python src/omni.py -o -a $am_address/xmlrpc/geni/3/ -V 2 --debug getversion
+python src/omni.py -o -a $am_address/xmlrpc/sfa/ -V 2 --debug getversion
 # Retrieve list of resources provided by the AM (e.g. servers for VTAM, switches for OFAM)
-python src/omni.py -o -a $am_address/xmlrpc/geni/3/ -V 2 --debug --no-compress listresources
+python src/omni.py -o -a $am_address/xmlrpc/sfa/ -V 2 --debug --no-compress listresources
 # Create slivers in a slice
-python src/omni.py -o -a $am_address/xmlrpc/geni/3/ -V 2 --debug createsliver slicename rspec-req.xml
+python src/omni.py -o -a $am_address/xmlrpc/sfa/ -V 2 --debug createsliver slicename rspec-req.xml
 # Renew time where resources from reservation/allocation are kept from other users
-python src/omni.py -o -a $am_address/xmlrpc/geni/3/ -V 2 --debug renewsliver slicename 2013-02-07T15:00:50.52Z
+python src/omni.py -o -a $am_address/xmlrpc/sfa/ -V 2 --debug renewsliver slicename 2013-02-07T15:00:50.52Z
 # Retrieve status of a given slice
-python src/omni.py -o -a $am_address/xmlrpc/geni/3/ -V 2 --debug sliverstatus slicename
+python src/omni.py -o -a $am_address/xmlrpc/sfa/ -V 2 --debug sliverstatus slicename
 # Delete a given slice and all its contents
-python src/omni.py -o -a $am_address/xmlrpc/geni/3/ -V 2 --debug deletesliver slicename
+python src/omni.py -o -a $am_address/xmlrpc/sfa/ -V 2 --debug deletesliver slicename
 # Shut down a given slice and all its contents. Intended for admin/operator use, not user's
-python src/omni.py -o -a $am_address/xmlrpc/geni/3/ -V 2 --debug shutdown slicename
+python src/omni.py -o -a $am_address/xmlrpc/sfa/ -V 2 --debug shutdown slicename
 ```
 
 ### GENIv3
