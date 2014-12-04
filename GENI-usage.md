@@ -8,7 +8,7 @@ SFA, [GENIv2](http://groups.geni.net/geni/wiki/GAPI_AM_API_V2) and [GENIv3](http
 
 ## Guides
 
-| [GENIv3 manual](https://github.com/fp7-ofelia/ocf/raw/gh-pages/doc/of_geni_tutorial.pptx) | [GENIv3 manual](https://github.com/fp7-ofelia/ocf/raw/gh-pages/doc/of_geni_tutorial.zip) | [GENIv2 manual](https://github.com/fp7-ofelia/ocf/raw/gh-pages/doc/geniv2_manual.pdf) |
+| [GENIv2 manual](https://github.com/fp7-ofelia/ocf/raw/gh-pages/doc/of_geni_tutorial.pptx) | [GENIv2 RSpecs](https://github.com/fp7-ofelia/ocf/raw/gh-pages/doc/of_geni_tutorial.zip) | [GENIv2 manual](https://github.com/fp7-ofelia/ocf/raw/gh-pages/doc/geniv2_manual.pdf) |
 |:-------------:|:-------------:|:-----:|
 | [![GENIv3 tutorial](https://github.com/fp7-ofelia/ocf/blob/gh-pages/images/wiki/ppt-download.png)](https://github.com/fp7-ofelia/ocf/raw/gh-pages/doc/of_geni_tutorial.pptx) | [![GENIv3 RSpecs](https://github.com/fp7-ofelia/ocf/blob/gh-pages/images/wiki/zip-download.png)](https://github.com/fp7-ofelia/ocf/raw/gh-pages/doc/of_geni_tutorial.zip) | [![GENIv2 manual](https://github.com/fp7-ofelia/ocf/blob/gh-pages/images/wiki/pdf-download.png)](https://github.com/fp7-ofelia/ocf/raw/gh-pages/doc/geniv2_manual.pdf) |
 
