@@ -4,7 +4,7 @@
 
 ## Introduction
 
-SFA, [GENIv2](http://groups.geni.net/geni/wiki/GAPI_AM_API_V2) and [GENIv3](http://groups.geni.net/geni/wiki/GAPI_AM_API_V3) APIs are currently used to standardize the access to several kind of resources provided by experimental testbeds. The Aggregate Managers in OFELIA are compatible with this APIs.
+SFA, [GENIv2](http://groups.geni.net/geni/wiki/GAPI_AM_API_V2) and [GENIv3](http://groups.geni.net/geni/wiki/GAPI_AM_API_V3) APIs are currently used to _standardize_ the access to several kind of resources provided by experimental testbeds. The Aggregate Managers in OFELIA are compatible with this APIs (source code currently available on the [`ofelia.development`](https://github.com/fp7-ofelia/ocf/tree/ofelia.development) branch.
 
 ## Guides
 
