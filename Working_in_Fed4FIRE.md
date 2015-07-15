@@ -63,7 +63,7 @@ You probably want to use a sample OFAM RSpec (see *Sample GENIv3 RSpecs* section
 * **Description**
  * The <u>description</u> of the experiment and the main experimenter's <u>e-mail address</u>.
 
-**NOTE**: _**After sending your OpenFlow request to OFAM, you must wait for the administrator to approve it. If this does not happen in a reasonable time frame, please refer to the contact details in the [Contact section](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#contact) and provide us with your slice name and details on the request**_.
+<font color="#f00">**NOTE**: _**After sending your OpenFlow request to OFAM, you must wait for the administrator to approve it. If this does not happen in a reasonable time frame, please refer to the contact details in the [Contact section](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#contact) and provide us with your slice name and details on the request**_.</font>
 
 ## OMNI
 
@@ -71,10 +71,10 @@ The experimenter shall properly [configure](http://trac.gpolab.bbn.com/gcf/wiki/
 
 After setting up the GCF (Clearinghouse and OMNI) environment, the experimenter shall:
 
-1. Prepare the RSpec file
-  * See the _RSpecs_ section for examples for both AMs
-2. Using OMNI CLI, send a request to an specific AM with i) a slice name and ii) the RSpec
-  * See the _AM endpoint information_ and the [sample GENI calls through OMNI](https://github.com/fp7-ofelia/ocf/wiki/GENI-usage#quick-introduction-to-omni)
+1. Prepare the RSpec file.
+  * See the _RSpecs_ section for examples for both AMs.
+2. Using OMNI CLI, send a request to an specific AM with i) a slice name and ii) the RSpec.
+  * See the _AM endpoint information_ and the [sample GENI calls through OMNI](https://github.com/fp7-ofelia/ocf/wiki/GENI-usage#quick-introduction-to-omni).
 
 **NOTE:** using the GENIv3 endpoint is highly encouraged at this time.
 
