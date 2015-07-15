@@ -27,7 +27,7 @@ In order to request the OFELIA resources, a GENI-compliant client shall be used.
 * [jFed](http://jfed.iminds.be): GUI tool (support drag 'n drop for VTAM, RSpec editor for OFAM)
 * [OMNI](https://github.com/fp7-ofelia/ocf/wiki/GENI-usage#quick-introduction-to-omni): CLI tool (explicit command-line passing with RSpec passing)
 
-For a detailed user manual, you may have a look at the [OFELIA GENI guides](https://github.com/fp7-ofelia/ocf/wiki/GENI-usage#guides) or the [UnivBris F4F user manual](http://univbrisofeliaf4f.blogs.ilrt.org/user-manual-introduction/).
+For a detailed user manual for GENIv2 (*note that the encouraged version is **GENIv3***), you may have a look at the [OFELIA GENI guides](https://github.com/fp7-ofelia/ocf/wiki/GENI-usage#guides) or the [UnivBris F4F user manual](http://univbrisofeliaf4f.blogs.ilrt.org/user-manual-introduction/).
 
 ### jFed
 
@@ -41,7 +41,7 @@ You may choose a specific name for your machine and select an specific server un
 
 ### Requesting OpenFlow resources in jFed
 
-Since the OpenFlow resources are no supported yet through the graphical panel, proceed to the *RSpec Editor* tab in the top and paste/edit there the resource specification according to your needs. Use the *[Sample OFAM GENIv3 RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#OFAM_GENIv3_RSpec)* section for a sample RSpec that requests two ports per datapath/switch, effectively connecting the switches in a linear topology.
+Since the OpenFlow resources are no supported yet through the graphical panel, proceed to the *RSpec Editor* tab in the top and paste/edit there the resource specification according to your needs. Use the *[Sample OFAM GENIv3 RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#ofam-geniv3-rspec)* section for a sample RSpec that requests two ports per datapath/switch, effectively connecting the switches in a linear topology.
 
 #### Editing the RSpec
 
@@ -89,11 +89,11 @@ To have a look on the syntax of the OMNI commands, check [this page](https://git
 
 ### Requesting virtualisation nodes in OMNI
 
-The virtual machines (VMs) are requested through a simple RSpec which is passed to OMNI. Refer to the *[Sample VTAM GENIv3 RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#VTAM_GENIv3_RSpec)* section for a sample RSpec that requests two virtual machines, each in a different server.
+The virtual machines (VMs) are requested through a simple RSpec which is passed to OMNI. Refer to the *[Sample VTAM GENIv3 RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#vtam-geniv3-rspec)* section for a sample RSpec that requests two virtual machines, each in a different server.
 
 ### Requesting OpenFlow resources in OMNI
 
-Similarly as in jFed, the OpenFlow resources shall be requested by means of an RSpec file. Use the *[Sample OFAM GENIv3 RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#OFAM_GENIv3_RSpec)* section for a sample RSpec that requests two ports per datapath/switch, effectively connecting the switches in a linear topology. Afterwards, refer to the *[editing the RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#Editing_the_RSpec)* section to know which fields should be modified.
+Similarly as in jFed, the OpenFlow resources shall be requested by means of an RSpec file. Use the *[Sample OFAM GENIv3 RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#ofam-geniv3-rspec)* section for a sample RSpec that requests two ports per datapath/switch, effectively connecting the switches in a linear topology. Afterwards, refer to the *[editing the RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#Editing_the_RSpec)* section to know which fields should be modified.
 
 ### Sample GENIv3 RSpecs
 
