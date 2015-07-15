@@ -6,17 +6,25 @@
 
 Fed4FIRE is an European project integrating different FIRE+ infrastructures. Among them, you can find the i2CAT and Bristol islands.
 
-## First-Level Support (FLS)
+### Contact
+
+You may contact us via e-mail for any Fed4FIRE-related queries on the i2CAt island to any of the following addresses:
+
+```
+{ carlos.bermudo | oscar.moya | carolina.fernandez } @ i2cat.net
+```
+
+### First-Level Support (FLS)
 
 The availability status of the OFELIA AMs, among others, can be checked in the Fed4FIRE [FLS monitoring page](https://flsmonitor.fed4fire.eu/).
 
-## Topology of the OFELIA i2CAT island
+### Topology of the OFELIA i2CAT island
 
 Here you can find the physical topology offered by the OFELIA island in i2CAT.
 
-**NOTE**: Following this topology, you may select **appropriate switches and ports** to connect with **other islands** or **specific virtualisation servers**.
+**NOTE**: Following this topology, you may select **appropriate switches and ports** to connect with **other islands** or **specific virtualisation servers**. Click to zoom the image.
 
-![OFELIA's i2CAT topology](https://github.com/fp7-ofelia/ocf/blob/gh-pages/images/wiki/ofelia_i2cat_topology.png)
+<a href="https://github.com/fp7-ofelia/ocf/blob/gh-pages/images/wiki/ofelia_i2cat_topology.png" target="_blank"><img src="https://github.com/fp7-ofelia/ocf/blob/gh-pages/images/wiki/ofelia_i2cat_topology.png" alt="OFELIA's i2CAT topology"/></a>
 
 ## Requesting resources
 
@@ -27,7 +35,7 @@ In order to request the OFELIA resources, a GENI-compliant client shall be used.
 * [jFed](http://jfed.iminds.be): GUI tool (support drag 'n drop for VTAM, RSpec editor for OFAM)
 * [OMNI](https://github.com/fp7-ofelia/ocf/wiki/GENI-usage#quick-introduction-to-omni): CLI tool (explicit command-line passing with RSpec passing)
 
-For a detailed user manual for GENIv2 (*note that the encouraged version is **GENIv3***), you may have a look at the [OFELIA GENI guides](https://github.com/fp7-ofelia/ocf/wiki/GENI-usage#guides) or the [UnivBris F4F user manual](http://univbrisofeliaf4f.blogs.ilrt.org/user-manual-introduction/).
+For a detailed user manual for GENIv2 (_note that the encouraged version is **GENIv3**_), you may have a look at the [OFELIA GENI guides](https://github.com/fp7-ofelia/ocf/wiki/GENI-usage#guides) or the [UnivBris F4F user manual](http://univbrisofeliaf4f.blogs.ilrt.org/user-manual-introduction/).
 
 ### jFed
 
@@ -43,17 +51,19 @@ You may choose a specific name for your machine and select an specific server un
 
 Since the OpenFlow resources are no supported yet through the graphical panel, proceed to the *RSpec Editor* tab in the top and paste/edit there the resource specification according to your needs. Use the *[Sample OFAM GENIv3 RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#ofam-geniv3-rspec)* section for a sample RSpec that requests two ports per datapath/switch, effectively connecting the switches in a linear topology.
 
-#### Editing the RSpec
+#### Editing the OFAM RSpec
 
 You probably want to use a sample OFAM RSpec (see *Sample GENIv3 RSpecs* section below) and edit the following:
 * **Datapaths** (switches)
- * Choose specific <u>switches</u> and <u>ports</u> from them
+ * Choose specific <u>switches</u> and <u>ports</u> from them.
 * **Matching** conditions
- * A <u>VLAN</u> must be chosen. Further matching headers may be used
+ * A <u>VLAN</u> must be chosen. Further matching headers may be used.
 * **Controller**
- * The <u>IP address</u> and <u>port</u> where the controller is running
+ * The <u>IP address</u> and <u>port</u> where the controller is running.
 * **Description**
- * The <u>description</u> of the experiment and the main experimenter's <u>e-mail address</u>
+ * The <u>description</u> of the experiment and the main experimenter's <u>e-mail address</u>.
+
+**NOTE**: _**After sending your OpenFlow request to OFAM, you must wait for the administrator to approve it. If this does not happen in a reasonable time frame, please refer to the contact details in the [Contact section](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#contact) and provide us with your slice name and details on the request**_.
 
 ## OMNI
 
@@ -79,13 +89,13 @@ The AMs expose different XMLRPC APIs that offer either GENIv2 or **GENIv3** meth
 | i2CAT | VTAM | v2 | https://137.222.204.27:5001/xmlrpc/sfa/ |
 | i2CAT | VTAM | v3 | https://137.222.204.27:5001/xmlrpc/geni/3/ |
 | UnivBris | OFAM | v2 | https://137.222.204.27:3626/sfa/2/ |
-| UnivBris | OFAM | v3 | ---------------------------------- |
+| UnivBris | OFAM | v3 | *--- Unavailable ---* |
 | UnivBris | VTAM | v2 | https://137.222.204.27:8445/xmlrpc/sfa/ |
 | UnivBris | VTAM | v3 | https://137.222.204.27:8445/xmlrpc/geni/3/ |
 
 ### Sample OMNI calls
 
-To have a look on the syntax of the OMNI commands, check [this page](https://github.com/fp7-ofelia/ocf/wiki/GENI-usage#quick-introduction-to-omni). Note that using commands and RSpecs for [GENIv3](https://github.com/fp7-ofelia/ocf/wiki/GENI-usage#geniv3) is highly encouraged.
+To have a look on the syntax of the OMNI commands, check [the quick introduction to OMNI](https://github.com/fp7-ofelia/ocf/wiki/GENI-usage#quick-introduction-to-omni) wiki page. Note that using commands and [RSpecs for GENIv3](https://github.com/fp7-ofelia/ocf/wiki/GENI-usage#geniv3) is highly encouraged.
 
 ### Requesting virtualisation nodes in OMNI
 
@@ -93,7 +103,7 @@ The virtual machines (VMs) are requested through a simple RSpec which is passed 
 
 ### Requesting OpenFlow resources in OMNI
 
-Similarly as in jFed, the OpenFlow resources shall be requested by means of an RSpec file. Use the *[Sample OFAM GENIv3 RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#ofam-geniv3-rspec)* section for a sample RSpec that requests two ports per datapath/switch, effectively connecting the switches in a linear topology. Afterwards, refer to the *[editing the RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#Editing_the_RSpec)* section to know which fields should be modified.
+Similarly as in jFed, the OpenFlow resources shall be requested by means of an RSpec file. Use the *[Sample OFAM GENIv3 RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#ofam-geniv3-rspec)* section for a sample RSpec that requests two ports per datapath/switch, effectively connecting the switches in a linear topology. Afterwards, refer to the *[editing the RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#editing-the-ofam-rspec)* section to know which fields should be modified.
 
 ### Sample GENIv3 RSpecs
 
