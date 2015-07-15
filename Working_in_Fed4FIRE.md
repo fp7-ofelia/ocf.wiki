@@ -63,7 +63,7 @@ You probably want to use a sample OFAM RSpec (see *Sample GENIv3 RSpecs* section
 * **Description**
  * The <u>description</u> of the experiment and the main experimenter's <u>e-mail address</u>.
 
-<font color="#f00">**NOTE**: _**After sending your OpenFlow request to OFAM, you must wait for the administrator to approve it. If this does not happen in a reasonable time frame, please refer to the contact details in the [Contact section](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#contact) and provide us with your slice name and details on the request**_.</font>
+**NOTE**: _**After sending your OpenFlow request to OFAM, you must wait for the administrator to approve it. If this does not happen in a reasonable time frame, please refer to the contact details in the [Contact section](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#contact) and provide us with your slice name and details on the request.**_
 
 ## OMNI
 
