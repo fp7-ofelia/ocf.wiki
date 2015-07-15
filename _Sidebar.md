@@ -2,6 +2,7 @@
 * **Experimenting**
     * [User guide](https://alpha.fp7-ofelia.eu/doc/index.php/Working_with_the_OFELIA_Control_Framework)
     * [Using GENI](https://github.com/fp7-ofelia/ocf/wiki/GENI-usage)
+    * [In Fed4FIRE](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE)
 * **Administering**
     * [Installing](https://github.com/fp7-ofelia/ocf/wiki/Installation%20manual)
     * [Upgrading](https://github.com/fp7-ofelia/ocf/wiki/Upgrade%20manual)
