@@ -24,7 +24,7 @@ Here you can find the physical topology offered by the OFELIA island in i2CAT.
 
 **NOTE**: Following this topology, you may select **appropriate switches and ports** to connect with **other islands** or **specific virtualisation servers**. Click to zoom the image.
 
-<a href="https://github.com/fp7-ofelia/ocf/blob/gh-pages/images/wiki/ofelia_i2cat_topology.png" target="_blank"><img src="https://github.com/fp7-ofelia/ocf/blob/gh-pages/images/wiki/ofelia_i2cat_topology.png" alt="OFELIA's i2CAT topology"/></a>
+<a href="https://raw.githubusercontent.com/fp7-ofelia/ocf/gh-pages/images/wiki/ofelia_i2cat_topology.png" target="_blank"><img src="https://github.com/fp7-ofelia/ocf/blob/gh-pages/images/wiki/ofelia_i2cat_topology.png" alt="OFELIA's i2CAT topology"/></a>
 
 ## Requesting resources
 
@@ -104,6 +104,8 @@ The virtual machines (VMs) are requested through a simple RSpec which is passed 
 ### Requesting OpenFlow resources in OMNI
 
 Similarly as in jFed, the OpenFlow resources shall be requested by means of an RSpec file. Use the *[Sample OFAM GENIv3 RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#ofam-geniv3-rspec)* section for a sample RSpec that requests two ports per datapath/switch, effectively connecting the switches in a linear topology. Afterwards, refer to the *[editing the RSpec](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#editing-the-ofam-rspec)* section to know which fields should be modified.
+
+**NOTE**: _**After sending your OpenFlow request to OFAM, you must wait for the administrator to approve it. If this does not happen in a reasonable time frame, please refer to the contact details in the [Contact section](https://github.com/fp7-ofelia/ocf/wiki/Working_in_Fed4FIRE#contact) and provide us with your slice name and details on the request**_.
 
 ### Sample GENIv3 RSpecs
 
