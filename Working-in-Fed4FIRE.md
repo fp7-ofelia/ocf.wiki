@@ -11,7 +11,7 @@ Fed4FIRE is an European project integrating different FIRE+ infrastructures. Amo
 You may contact us via e-mail for any Fed4FIRE-related queries on the i2CAt island to any of the following addresses:
 
 ```
-{ carlos.bermudo | oscar.moya | carolina.fernandez } @ i2cat.net
+{ carlos.bermudo | carolina.fernandez | oscar.moya } @ i2cat.net
 ```
 
 ### First-Level Support (FLS)
@@ -88,8 +88,8 @@ The AMs expose different XMLRPC APIs that offer either GENIv2 or **GENIv3** meth
 | i2CAT | OFAM | v3 | https://137.222.204.27:5005/xmlrpc/geni/3/ |
 | i2CAT | VTAM | v2 | https://137.222.204.27:5001/xmlrpc/sfa/ |
 | i2CAT | VTAM | v3 | https://137.222.204.27:5001/xmlrpc/geni/3/ |
-| UnivBris | OFAM | v2 | https://137.222.204.27:3626/sfa/2/ |
-| UnivBris | OFAM | v3 | *--- Unavailable ---* |
+| UnivBris | FOAM | v2 | https://137.222.204.27:3626/sfa/2/ |
+| UnivBris | FOAM | v3 | *--- Unavailable ---* |
 | UnivBris | VTAM | v2 | https://137.222.204.27:8445/xmlrpc/sfa/ |
 | UnivBris | VTAM | v3 | https://137.222.204.27:8445/xmlrpc/geni/3/ |
 
