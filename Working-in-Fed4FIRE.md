@@ -11,7 +11,7 @@ Fed4FIRE is an European project integrating different FIRE+ infrastructures. Amo
 You may contact us via e-mail for any Fed4FIRE-related queries on the i2CAt island to any of the following addresses:
 
 ```
-{ carlos.bermudo | carolina.fernandez | oscar.moya } @ i2cat.net
+{ carolina.fernandez | carlos.bermudo | oscar.moya } @ i2cat.net
 ```
 
 ### First-Level Support (FLS)
