@@ -87,3 +87,23 @@ Create a server from the _Add a server_ link in the Dashboard or in the _Adminis
 * _OS Version_: Server's OS version
 * _Virtualization Technology_: hypervisor running in the server
 * _URL of the Server Agent_: URL where the Agent daemon in the Server is listening. It should be `https://DOMAIN_NAME:PORT/`, default PORT is `9229`.
+
+## GENIv3
+
+### Statistics of free VMs per server
+
+The advertisement RSpec of VTAM returns a list of free VMs (or "*slots*") per server. This requires direct SSH connection to the virtualization servers where XEN and OXAD are installed.
+
+**Requirements**:
+* Generate pair of public/private keys and copy private key (default file under `$OCF_PATH`: "*/opt/ofelia/server_id_rsa*"):
+
+    ```
+    ssh-keygen -t rsa # Interact with program to generate keys
+    cp -p ~/id_rsa /opt/ofelia/server_id_rsa
+    ```
+* Ensure proper configuration in file "*vt_manager/src/python/vt_manager/communication/geni/v3/utils/server_stats.py*" (location of the server's private key and SSH port of virtualization servers):
+
+    ```
+    server_ssh_port = 7373
+    priv_key_path = "/opt/ofelia/server_id_rsa"
+    ``` 
