@@ -2,6 +2,12 @@
 
 ---
 
+## Important
+
+### Fed4FIRE has finished. You can find [updated documentation](http://lab.i2cat.net/testbed-openflow/) on Fed4FIRE+.
+
+---
+
 ## Introduction
 
 Fed4FIRE is an European project integrating different FIRE+ infrastructures. Among them, you can find the i2CAT and Bristol islands.
