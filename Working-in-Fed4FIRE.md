@@ -4,7 +4,7 @@
 
 ## Important
 
-### Fed4FIRE has finished. You can find [updated documentation](http://lab.i2cat.net/testbed-openflow/) on Fed4FIRE+.
+### Fed4FIRE has finished. You can find [updated documentation](http://lab.i2cat.net/testbed-openflow-wired/) on Fed4FIRE+.
 
 ---
 
